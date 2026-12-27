@@ -57,7 +57,7 @@ def markdown(text):
 
 TOKEN = SITE['cloudflare_token']
 # Visitors are counted on the live site only. Without a token nothing is loaded.
-COUNT = f"""<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{TOKEN}"}}'></script>""" if TOKEN and not DRAFT else ''
+COUNT = f"""<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{TOKEN}"}}'></script>""" if TOKEN and not DRAFT else ''
 COUNT_CSP = ("script-src 'self' https://static.cloudflareinsights.com; ", ' https://cloudflareinsights.com') if COUNT else ('', '')
 
 
