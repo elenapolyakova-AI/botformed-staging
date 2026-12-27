@@ -55,6 +55,19 @@ def markdown(text):
     return '\n'.join(out)
 
 
+TOKEN = SITE['cloudflare_token']
+# Visitors are counted on the live site only. Without a token nothing is loaded.
+COUNT = f"""<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{TOKEN}"}}'></script>""" if TOKEN and not DRAFT else ''
+COUNT_CSP = ("script-src 'self' https://static.cloudflareinsights.com; ", ' https://cloudflareinsights.com') if COUNT else ('', '')
+
+
+def counted(text):
+    # The privacy notice follows the token, so it always matches what the site does.
+    drop = 'nocount' if TOKEN else 'count'
+    text = re.sub(rf'<!--{drop}-->.*?<!--/{drop}-->\n?', '', text, flags=re.S)
+    return re.sub(r'<!--/?(no)?count-->', '', text)
+
+
 def page(slug, p):
     file = 'index.html' if slug == 'home' else f'{slug}.html'
     url = BASE if slug == 'home' else BASE + file
@@ -63,7 +76,7 @@ def page(slug, p):
     title = p['title'] if slug == 'home' else f"{p['title']} | Botformed"
     body = p.get('body', '')
     if 'md' in p:
-        body = f'<article class="wrap prose page-top"><h1>{p["title"]}</h1>{markdown((ROOT / "_src" / "pages" / p["md"]).read_text())}{p.get("after", "")}</article>'
+        body = f'<article class="wrap prose page-top"><h1>{p["title"]}</h1>{markdown(counted((ROOT / "_src" / "pages" / p["md"]).read_text()))}{p.get("after", "")}</article>'
     body = body.replace('[launch date]', SITE['launch_date'])
     drop = 'live' if DRAFT else 'hold'   # <!--hold--> blocks are staging only, <!--live--> blocks replace them
     body = re.sub(rf'<!--{drop}-->.*?<!--/{drop}-->', '', body, flags=re.S)
@@ -78,7 +91,7 @@ def page(slug, p):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; {COUNT_CSP[0]}connect-src https://api.web3forms.com{COUNT_CSP[1]}; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{e(title)}</title>
 <meta name="description" content="{e(p['desc'])}">
@@ -122,6 +135,7 @@ def page(slug, p):
 <ul><li><a href="what-to-expect.html">What to expect</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>{legal}</ul></nav>
 <p class="fine">Botformed is not a law firm and does not give legal advice. The people in the illustrations are invented and the illustrations were made with AI. © 2026 Botformed Inc.</p>
 </div></footer>
+{COUNT}
 </body>
 </html>
 '''

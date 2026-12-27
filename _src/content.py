@@ -3,6 +3,7 @@
 SITE = {
     'launch_date': 'December 27, 2026',  # shown on the legal pages
     'web3forms_key': '5110f06a-afde-493e-9fbd-8e0dd40a23b8',   # paste the Web3Forms access key here; it is not a secret
+    'cloudflare_token': '',   # Cloudflare Web Analytics token; when set, the live site counts visits and the privacy notice says so
     'story': 'When someone asks what your AI did, have the answer.',
 }
 STORY_H1 = 'When someone asks what your AI did, <em>have the answer.</em>'

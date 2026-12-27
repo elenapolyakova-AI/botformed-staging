@@ -14,7 +14,10 @@ This notice explains what Botformed Inc. ("Botformed", "we") collects through bo
 
 **The ten-question checklist.** It runs in your browser. Your answers are not sent to us or to anyone else.
 
-We do not use analytics or advertising trackers on this site, and we do not set cookies.
+<!--nocount-->We do not use analytics or advertising trackers on this site, and we do not set cookies.<!--/nocount-->
+<!--count-->**Visitor counts.** We use Cloudflare Web Analytics to see how many visits each page gets, which site or search engine visitors came from, their country, and their type of browser and device. It does not use cookies or store anything in your browser. Your browser connects to Cloudflare to send the count, so Cloudflare receives your IP address. Cloudflare says it does not use it to fingerprint visitors.
+
+We do not use advertising trackers, and we do not set cookies.<!--/count-->
 
 ## Please do not send confidential information
 
@@ -28,6 +31,7 @@ We use what you send to reply to you, to discuss work you have asked about, and 
 
 - **Web3Forms** (operated by Web3Creative, based in India) receives form messages, stores them and forwards them to our email. It uses its own suppliers for hosting and spam filtering, in the United States, the European Union and elsewhere. See its [privacy and data terms](https://web3forms.com/dpa).
 - **Google Workspace** provides our email, where your message arrives and is kept.
+<!--count-->- **Cloudflare** counts visits for us. See the [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/).<!--/count-->
 - **GitHub** hosts this site. See the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 We may also disclose information if the law requires it, for example in response to a court order.
