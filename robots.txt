@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elenapolyakova-ai.github.io/botformed-staging/sitemap.xml
