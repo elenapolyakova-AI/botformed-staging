@@ -64,6 +64,10 @@ def page(slug, p):
     body = p.get('body', '')
     if 'md' in p:
         body = f'<article class="wrap prose page-top"><h1>{p["title"]}</h1>{markdown((ROOT / "_src" / "pages" / p["md"]).read_text())}{p.get("after", "")}</article>'
+    body = body.replace('[launch date]', SITE['launch_date'])
+    drop = 'live' if DRAFT else 'hold'   # <!--hold--> blocks are staging only, <!--live--> blocks replace them
+    body = re.sub(rf'<!--{drop}-->.*?<!--/{drop}-->', '', body, flags=re.S)
+    body = re.sub(r'<!--/?(hold|live)-->', '', body)
     nav = ''.join(f'<li><a href="{s}.html"{" aria-current=page" if s == slug else ""}>{n}</a></li>' for s, n in NAV)
     robots = '<meta name="robots" content="noindex, nofollow">' if DRAFT or slug == '404' else ''
     draft = '<aside class="draft" aria-label="Draft notice">Draft for review. Not the live site.</aside>' if DRAFT else ''
@@ -127,6 +131,8 @@ def page(slug, p):
     return url, slug
 
 
+if not DRAFT:
+    PAGES = {s: p for s, p in PAGES.items() if not p.get('hold')}
 urls = [page(s, p) for s, p in PAGES.items()]
 listed = [u for u, s in urls if s != '404']
 (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in listed) + '</urlset>\n')

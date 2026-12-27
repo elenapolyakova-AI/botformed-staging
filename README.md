@@ -5,3 +5,4 @@ Staging copy of botformed.com for review before going live.
 - Build the draft: `python3 _src/build.py staging`
 - Build the live files: `python3 _src/build.py live <folder>`
 - Previous version: `_superseded/2026-10-28`
+- `hold=True` pages and `<!--hold-->` blocks appear on staging only

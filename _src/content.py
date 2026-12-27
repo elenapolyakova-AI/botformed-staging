@@ -1,6 +1,7 @@
 """All words on the site. Change the text here, then run build.py."""
 
 SITE = {
+    'launch_date': 'December 27, 2026',  # shown on the legal pages
     'web3forms_key': '',   # paste the Web3Forms access key here; it is not a secret
     'story': 'When someone asks what your AI did, have the answer.',
 }
@@ -99,7 +100,7 @@ SERVICES = [
     ('ai-check', 'The AI check', 'Two weeks', 'Start here. We find out what AI is in use and what it can reach.',
      ['A list of the AI tools in use and what each one can open', 'Whether each vendor may train on your data', 'How long prompts, answers and logs are kept', 'The ten most important fixes, in order']),
     ('records', 'AI records and dispute readiness', 'Three to four weeks, with your lawyer', 'For companies that want their records in order before a dispute begins.',
-     ['A map of where AI records are kept', 'Retention settings changed as your lawyer instructs', 'Working instructions for staff', 'A practice run: “A dispute starts today. What do we save?”']),
+     ['A map of where AI records are kept', 'A list of retention settings, for your administrator to change as your lawyer instructs', 'Working instructions for staff', 'A practice run: “A dispute starts today. What do we save?”']),
     ('research', 'Research workspace', 'Four to eight weeks', 'For teams that want AI on their research without mixing secrets, facts and guesses.',
      ['Research files sorted by sensitivity', 'Approved AI for each level', 'Sources ranked by reliability', 'A test set of questions with known answers']),
     ('oversight', 'Monthly oversight', 'Month by month', 'AI tools change often. We keep watch after the first work is done.',
@@ -132,9 +133,9 @@ PAGES['home'] = dict(title='Botformed | AI setup and records for technology comp
 
 PAGES['law'] = dict(title='Law and disputes', desc='Put AI records in order before a dispute: what to list, what to keep, and what belongs to your lawyer.',
     body=hero('Before a dispute, know what your AI kept', 'AI chats and logs are records. It is easier to put them in order before anyone asks for them.', pic('reading-at-dusk', 'Illustration: a lawyer reads a letter at his desk at sunset.', eager=True))
-    + f'''<section class="band white"><div class="wrap split"><div><h2>What courts began to ask in 2026</h2><p>These are trial-level rulings, and courts do not all agree. Our guide explains the rulings and links to the orders.</p><p><a href="when-ai-opens-your-files.html">Read “When AI opens your files”</a></p></div>{rows([('What was the AI allowed to open?', 'In a Kansas case, letting an AI agent work in a folder counted as “submitting” the documents in it.'), ('Can the other side ask for your AI chats?', 'They can ask. Courts have split on what must be handed over.'), ('What do you have to keep?', 'In a Florida case, a judge ordered a consent so that AI companies could report whether chats had been deleted.')])}</div></section>
-<section class="band"><div class="wrap"><h2>Our part, and your lawyer’s part</h2><p class="intro">Botformed is not a law firm and does not give legal advice. We work on the technical side: tools, settings, records. Your lawyer decides what the law requires. If a dispute is already expected, we work only through your lawyer.</p><div class="two"><div><h3>We can</h3><ul><li>List the AI tools and where their records sit</li><li>Explain how a tool handles your data</li><li>Change retention and access settings on instruction</li><li>Prepare a technical checklist for a legal hold</li></ul></div><div><h3>Your lawyer decides</h3><ul><li>When the duty to preserve records has begun</li><li>What must be kept or handed over</li><li>What a legal hold notice says</li><li>Whether something is privileged or a trade secret</li></ul></div></div></div></section>'''
-    + cta('Is a dispute already under way?', 'Then please speak to your lawyer first. We work only through them.', 'Contact us', 'contact.html'))
+    + f'''<section class="band white"><div class="wrap split"><!--hold--><div><h2>What courts began to ask in 2026</h2><p>These are trial-level rulings, and courts do not all agree. Our guide explains the rulings and links to the orders.</p><p><a href="when-ai-opens-your-files.html">Read “When AI opens your files”</a></p></div>{rows([('What was the AI allowed to open?', 'In a Kansas case, letting an AI agent work in a folder counted as “submitting” the documents in it.'), ('Can the other side ask for your AI chats?', 'They can ask. Courts have split on what must be handed over.'), ('What do you have to keep?', 'In a Florida case, a judge ordered a consent so that AI companies could report whether chats had been deleted.')])}<!--/hold--><!--live--><div><h2>Three questions to settle early</h2><p>They are easier to answer on a quiet day than in the first week of a dispute.</p></div>{rows([('What was the AI allowed to open?', 'The folders, mail and shared drives each tool can reach, and who approved it.'), ('Which chats and logs exist?', 'Where each tool keeps them, on whose account, and for how long.'), ('Who may change or delete them?', 'One named person, who speaks to your lawyer first.')])}<!--/live--></div></section>
+<section class="band"><div class="wrap"><h2>Our part, and your lawyer’s part</h2><p class="intro">Botformed is not a law firm and does not give legal advice. We work on the technical side: tools, settings, records. Your lawyer decides what the law requires. If a dispute is already expected, we work only through your lawyer.</p><div class="two"><div><h3>We can</h3><ul><li>List the AI tools and where their records sit</li><li>Explain how a tool handles your data</li><li>Show your administrator which settings control access and retention</li><li>Prepare a technical checklist for a legal hold</li></ul></div><div><h3>Your lawyer decides</h3><ul><li>When the duty to preserve records has begun</li><li>What must be kept or handed over</li><li>What a legal hold notice says</li><li>Whether something is privileged or a trade secret</li></ul></div></div></div></section>'''
+    + cta('Is a dispute already under way?', 'Then please speak to your lawyer first. We work only through your lawyer.', 'Contact us', 'contact.html'))
 
 PAGES['science'] = dict(title='Science and R&amp;D', desc='Use AI on research while protecting secrets and keeping facts apart from guesses.',
     body=hero('Use AI on research without giving the research away', 'Research files mix trade secrets, proven results and early guesses. An AI tool treats them all the same unless someone sorts them first.', pic('in-the-archive', 'Illustration: an engineer with a laptop looks up at shelves of files.', 1200, 445, True))
@@ -168,8 +169,8 @@ PAGES['what-to-expect'] = dict(title='What to expect', desc='How work with Botfo
 PAGES['guides'] = dict(title='Guides', desc='Plain-English guides to using AI with confidential information.',
     body=f'''<section class="page-top"><div class="wrap"><h1>Guides</h1><p class="lede">Plain-English reading for people who are responsible for how their company uses AI.</p></div></section><section class="band white"><div class="wrap guides">
 <a href="checklist.html"><h2>Ten questions about your company’s AI</h2><p>Answer them in five minutes and get a list of what to fix first. Your answers stay on your own device.</p></a>
-<a href="when-ai-opens-your-files.html"><h2>When AI opens your files</h2><p>What U.S. courts began to decide in 2026 about AI agents, AI chats and what you have to keep.</p></a>
-<a href="2026-court-rulings-on-ai.html"><h2>Four 2026 rulings on AI and company information</h2><p>Trade secrets, legal questions, a chief executive’s chats and a shared folder, with a question from each for your own company.</p></a>
+<!--hold--><a href="when-ai-opens-your-files.html"><h2>When AI opens your files</h2><p>What U.S. courts began to decide in 2026 about AI agents, AI chats and what you have to keep.</p></a>
+<a href="2026-court-rulings-on-ai.html"><h2>Four 2026 rulings on AI and company information</h2><p>Trade secrets, legal questions, a chief executive’s chats and a shared folder, with a question from each for your own company.</p></a><!--/hold-->
 <a href="https://www.linkedin.com/pulse/real-case-can-still-wrong-answer-grounding-ai-law-botformed-qgnoc/"><h2>A real case can still be the wrong answer</h2><p>How legal AI goes wrong, and what courts expect from anyone who uses it. Published on LinkedIn.</p></a>
 </div></section>''')
 
@@ -186,7 +187,8 @@ SOURCES = [
     ('K&amp;L Gates on AI content and discovery, February 12, 2026', 'https://www.klgates.com/thought-leadership/Litigation-Minute-Is-AI-Generated-Content-Discoverable-What-Companies-Need-to-Know-in-2026-2-12-2026'),
     ('Damien Charlotin’s list of AI discovery rulings', 'https://www.damiencharlotin.com/ai-discovery/'),
 ]
-PAGES['when-ai-opens-your-files'] = dict(title='When AI opens your files', desc='What U.S. courts began to decide in 2026 about AI agents, AI chats and what you have to keep.',
+# hold=True: shown on staging only, until Elena releases it. Remove it to publish the page.
+PAGES['when-ai-opens-your-files'] = dict(hold=True, title='When AI opens your files', desc='What U.S. courts began to decide in 2026 about AI agents, AI chats and what you have to keep.',
     body=f'''<article class="wrap prose page-top"><h1>When AI opens your files</h1><p class="lede">AI made your work faster. In a lawsuit, who gets to read what you gave it?</p>
 {pic('stop-before-you-delete', 'Illustration: a chief executive reaches for a laptop and her analyst raises a hand to stop her.', eager=True)}
 <p>People who used to paste a paragraph into a chatbot now connect a folder, a project or a shared drive. An AI agent then opens files by itself. You have not read them all.</p>
@@ -205,7 +207,7 @@ PAGES['when-ai-opens-your-files'] = dict(title='When AI opens your files', desc=
 <h2>Sources</h2><ul class="sources">{''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in SOURCES)}</ul>
 <p class="hint">These are trial-level rulings and do not bind other courts. The steps are our own summary, not an official standard. This is general information, not legal advice. Last checked December 25, 2026.</p>{SHARE}</article>''')
 
-PAGES['2026-court-rulings-on-ai'] = dict(title='Four 2026 rulings on AI and company information', desc='Four U.S. decisions from 2026 on AI and company information, and a question from each for your own company.',
+PAGES['2026-court-rulings-on-ai'] = dict(hold=True, title='Four 2026 rulings on AI and company information', desc='Four U.S. decisions from 2026 on AI and company information, and a question from each for your own company.',
     md='guide-2026-court-rulings-on-ai.md', after=SHARE)
 
 PAGES['about'] = dict(title='About', desc='Botformed is a consultancy that sets up AI for companies with confidential information.',

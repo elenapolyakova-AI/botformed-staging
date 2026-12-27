@@ -34,7 +34,7 @@ We may also disclose information if the law requires it, for example in response
 
 ## How long we keep it
 
-Web3Forms is set to delete form messages after 30 days. Deletion can take several more days. Copies in our email stay until we delete them. We delete enquiries that do not lead to work within 12 months, unless we must keep them for legal reasons.
+Web3Forms is set to delete form messages after 30 days. Deletion can take several more days. Copies in our email stay until we delete them. We delete enquiries when we no longer need them, unless we must keep them for legal reasons.
 
 ## Your choices
 
