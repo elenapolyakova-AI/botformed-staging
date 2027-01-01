@@ -114,7 +114,7 @@ def page(slug, p):
 <link rel="manifest" href="{prefix}site.webmanifest">
 <link rel="preload" href="{prefix}assets/fonts/oxanium-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}assets/site.css">
-<script src="{prefix}assets/site.js" defer></script>
+<script src="{prefix}assets/site.js" defer></script>{'<script src="assets/map.js" defer></script>' if slug == "ai-rulings" else ""}
 </head>
 <body data-form-key="{SITE['web3forms_key']}">
 <a class="skip" href="#main">Skip to the text</a>

@@ -1,0 +1,374 @@
+"""The AI rulings map: one entry per ruling or rule. Add a new ruling at the top of ENTRIES, then run build.py.
+
+slug, date (YYYY-MM-DD or YYYY-MM), level ('federal'/'state'), kind ('ruling'/'rule'), states (map), topic, court, case,
+head (the finding in one sentence), result (short label), what, decided, open, ask (a question for a company), src [(label, url)]
+"""
+import json
+from datetime import date
+from pathlib import Path
+
+UPDATED = 'January 1, 2027'
+CITE = {  # full citation for every ruling, shown on its page (no links to legal databases)
+    'ai-art-copyright': 'Allen v. Perlmutter, Case No. 1:24-cv-02665-WJM, United States District Court for the District of Colorado, December 31, 2026',
+    'florida-claude-chats': 'Tavares v. Pazinatto, Adversary No. 26-01114-CAP, Bankruptcy Case No. 25-22823-CAP, Docket No. 76, United States Bankruptcy Court for the Southern District of Florida, signed December 29, 2026, entered December 30, 2026',
+    'florida-expert-ai-outputs': 'In re MKZ Distribution LLC, Case No. 26-19255, United States Bankruptcy Court for the Southern District of Florida, December 14, 2026',
+    'maryland-ai-chats': 'Holmes v. NewRez, LLC, Case No. 1:25-cv-03238-BAH, 2026 WL 3782002, United States District Court for the District of Maryland, December 8, 2026',
+    'ohio-ai-ban-case': 'Rapport v. Chapiro, Case No. 1:25-cv-02071, United States District Court for the Northern District of Ohio, December 7, 2026',
+    'kansas-ai-agent-folder': 'Airbnb, Inc. v. Tillman, Case No. 2:25-cv-02702, United States District Court for the District of Kansas, December 2, 2026',
+    'connecticut-expert-prompts': 'Conservation Law Foundation, Inc. v. Equilon Enterprises LLC, Case No. 3:21-cv-00933 (VDO), 2026 WL 3571573, United States District Court for the District of Connecticut, November 20, 2026',
+    'nevada-expert-must-say': 'Smothermon v. Hodge, Case No. 2:25-cv-01858-APG-BNW, United States District Court for the District of Nevada, November 16, 2026',
+    'florida-ai-subpoenas': 'Fontainebleau Florida Hotel, LLC v. Jacob, Case No. 1:25-cv-20251, 2026 WL 3151630, United States District Court for the Southern District of Florida, October 21, 2026',
+    'nevada-expert-prompts': 'Villanueva v. Las Vegas Metropolitan Police Department, Case No. 2:24-cv-00125, United States District Court for the District of Nevada, September 29, 2026',
+    'colorado-ai-terms': 'Dunn v. LexisNexis Risk Solutions, Inc., Case No. 1:26-cv-01249-GPG-MDB, United States District Court for the District of Colorado, August 31, 2026',
+    'pennsylvania-claude-sealing': 'Fry v. Fry, Case No. 2:26-cv-03469-KSM, United States District Court for the Eastern District of Pennsylvania, August 27, 2026',
+    'massachusetts-chatgpt-partner': 'Shealy v. Seaside Investments, LLC, Civil Action No. 2684CV00799-BLS2, Massachusetts Superior Court, Suffolk County, June 2026',
+    'new-york-openai-subpoena': 'Assini v. Hayward, Index No. 607683/2024, 2026 NY Slip Op 26086, Supreme Court of the State of New York, Nassau County, June 4, 2026',
+    'texas-business-court-chat-log': 'Tate Group Automotive, LLC v. Legacy Automotive Capital, LLC, Cause No. 25-BC11B-0020, Business Court of Texas, Eleventh Division, June 3, 2026',
+    'michigan-chatgpt-deposition': 'Jones v. Delta Air Lines, Inc., Case No. 2:24-cv-11224, United States District Court for the Eastern District of Michigan, April 22, 2026',
+    'colorado-name-the-tool': 'Morgan v. V2X, Inc., Case No. 1:25-cv-01991-SKC-MDB, 2026 WL 864223, United States District Court for the District of Colorado, March 30, 2026',
+    'kansas-open-closed-ai': 'Jeffries v. Harcros Chemicals Inc., Case Nos. 2:25-cv-02352-KHV-ADM and 25-2569-KHV-ADM, United States District Court for the District of Kansas, March 25, 2026',
+    'new-york-heppner': 'United States v. Heppner, Case No. 1:25-cr-00503, 820 F. Supp. 3d 292, United States District Court for the Southern District of New York, February 17, 2026',
+    'michigan-tool-not-person': 'Warner v. Gilbarco, Inc., Case No. 2:24-cv-12333, 820 F. Supp. 3d 629, United States District Court for the Eastern District of Michigan, February 10, 2026',
+}
+TOPICS = {
+    'chats': ('AI chats as evidence', 'Can the other side ask for what you typed into an AI tool?'),
+    'files': ('Confidential files', 'What happens when confidential papers go into an AI tool?'),
+    'experts': ('Experts', 'Does an expert witness have to show how AI was used?'),
+    'filing': ('Court filings', 'May AI be used to write what is filed in court, and must anyone be told?'),
+    'owner': ('Ownership', 'Who owns what the AI made?'),
+}
+NAMES = dict(AL='Alabama', AK='Alaska', AZ='Arizona', AR='Arkansas', CA='California', CO='Colorado', CT='Connecticut', DE='Delaware', DC='District of Columbia', FL='Florida', GA='Georgia', HI='Hawaii', ID='Idaho', IL='Illinois', IN='Indiana', IA='Iowa', KS='Kansas', KY='Kentucky', LA='Louisiana', ME='Maine', MD='Maryland', MA='Massachusetts', MI='Michigan', MN='Minnesota', MS='Mississippi', MO='Missouri', MT='Montana', NE='Nebraska', NV='Nevada', NH='New Hampshire', NJ='New Jersey', NM='New Mexico', NY='New York', NC='North Carolina', ND='North Dakota', OH='Ohio', OK='Oklahoma', OR='Oregon', PA='Pennsylvania', RI='Rhode Island', SC='South Carolina', SD='South Dakota', TN='Tennessee', TX='Texas', UT='Utah', VT='Vermont', VA='Virginia', WA='Washington', WV='West Virginia', WI='Wisconsin', WY='Wyoming')
+
+
+def R(slug, day, level, states, topic, court, case, result, head, what, decided, open_, ask, src, kind='ruling'):
+    return dict(slug=slug, date=day, level=level, states=states.split(), topic=topic, court=court, case=case, result=result,
+                head=head, what=what, decided=decided, open=open_, ask=ask, src=src, kind=kind)
+
+
+TRIAL = 'This is a trial-level decision. Other courts do not have to follow it.'
+ENTRIES = [
+R('ai-art-copyright', '2026-12-31', 'federal', 'CO', 'owner', 'U.S. District Court, Colorado', 'Allen v. Perlmutter', 'Registration refused',
+  'Writing prompts did not make this artist the author of an AI picture',
+  'An artist used Midjourney to make “Théâtre D’opéra Spatial” and then edited it in Photoshop. The Copyright Office refused to register the picture as he submitted it, and he went to court.',
+  'The judge upheld the refusal. Copyright needs a human author, and on this record the artist’s prompts did not make him the author of the parts Midjourney generated. He had declined to exclude those parts from his claim.',
+  'The judge did not say that work made with AI can never be protected, or how much human work is enough. Whether the Photoshop edits could be protected on their own was also left open.',
+  'If your designs or texts were made with AI, can you show which parts a person created?',
+  []),
+R('florida-claude-chats', '2026-12-29', 'federal', 'FL', 'chats', 'U.S. Bankruptcy Court, Southern District of Florida', 'Tavares v. Pazinatto', 'Mostly protected',
+  'A man without a lawyer kept most of his AI chats private',
+  'A defendant without a lawyer used Claude and ChatGPT to translate papers, understand procedure and organize his defense. The other side asked for all of those exchanges.',
+  'The judge said the chats were not covered by attorney-client privilege, because an AI tool is not a lawyer. But notes, analysis and drafts prepared to defend the case were protected as work product, meaning material prepared for a lawsuit. He had to hand over the translations, identify certain uploaded files and keep all of his AI exchanges.',
+  'The judge did not decide what would happen if he offers AI-generated material as evidence.',
+  'Would your people know that AI exchanges may have to be kept once a dispute begins?',
+  []),
+R('florida-expert-ai-outputs', '2026-12-14', 'federal', 'FL', 'experts', 'U.S. Bankruptcy Court, Southern District of Florida', 'In re MKZ Distribution LLC', 'Partly handed over',
+  'An expert had to show the AI results he reviewed, even those he did not use',
+  'An expert witness used AI tools while forming his opinions in a bankruptcy case. The other side asked to see that work.',
+  'The judge ordered a list of everything uploaded to the AI, and every AI answer with facts, data or analysis that the expert had reviewed. Prompts telling the tool to calculate, sort or select data were also covered. Draft text of the opinions could be held back if it was listed.',
+  'The judge called the rules on an expert’s prompts “unsettled”, and reserved the question of how much the expert’s opinion is worth.',
+  'If you hire an expert, have you agreed how AI use will be recorded?',
+  []),
+R('maryland-ai-chats', '2026-12-08', 'federal', 'MD', 'chats', 'U.S. District Court, Maryland', 'Holmes v. NewRez, LLC', 'Protected, with a list',
+  'AI chats prepared for a lawsuit can stay private, but they must be listed',
+  'A company asked a man who was suing it without a lawyer for his AI prompts and the answers he received.',
+  'The judge refused the request for chats prepared because of the lawsuit. Putting information into an AI tool did not mean that the other side was likely to get it. The man still had to identify what he was holding back, so that the company could challenge it.',
+  TRIAL, 'Could you list your AI exchanges about a matter if a court asked for the list?',
+  []),
+R('ohio-ai-ban-case', '2026-12-07', 'federal', 'OH', 'filing', 'U.S. District Court, Northern District of Ohio', 'Rapport v. Chapiro', 'Filing struck',
+  'Under a judge’s AI ban, careful review was no excuse',
+  'A client used AI to prepare a 222-page filing. His lawyer signed it and submitted it to a judge who bans AI in filings.',
+  'The judge struck the filing for breaking the page limit, and found that it also broke the AI ban. The ban has no exception for filings that a lawyer says were reviewed. The lawyer must explain why he should not be penalized.',
+  'No penalty has been decided. The hearing was moved to March 23, 2027.',
+  'Does your lawyer know which of your drafts were written with AI?',
+  []),
+R('kansas-ai-agent-folder', '2026-12-02', 'federal', 'KS', 'files', 'U.S. District Court, Kansas', 'Airbnb, Inc. v. Tillman', 'Order broken',
+  'Letting an AI tool read files on your own computer can still break a court order',
+  'A man without a lawyer let an AI program read the other side’s confidential files. He argued that the files never left his computer, so nothing had been uploaded.',
+  'The judge found that this broke the court’s confidentiality order, because he had not given the required notice first. He was barred from using AI on those files, had to list what the AI had seen, and must pay part of the other side’s costs.',
+  'The judge refused to ban all AI use in the case, and said it was not clear that any actual harm had resulted.',
+  'Which folders can your AI tools open right now, and does a contract or court order limit any of them?',
+  []),
+R('connecticut-expert-prompts', '2026-11-20', 'federal', 'CT', 'experts', 'U.S. District Court, Connecticut', 'Conservation Law Foundation v. Equilon Enterprises', 'Handed over',
+  'An expert’s ChatGPT prompts had to be handed over',
+  'A researcher working with an expert witness used ChatGPT to find relevant documents. The team had not kept complete logs, and said that the prompts did not exist.',
+  'The judge ordered the prompts produced, because they were part of the basis for the expert’s opinions. Sworn testimony showed that prompts had existed.',
+  'A Nevada judge had gone the other way on prompts two months earlier. ' + TRIAL,
+  'Do your researchers keep a record of their prompts?',
+  []),
+R('nevada-expert-must-say', '2026-11-16', 'federal', 'NV', 'experts', 'U.S. District Court, Nevada', 'Smothermon v. Hodge', 'Must answer',
+  'An expert’s side must say whether AI was used for the report',
+  'One side asked whether the other side’s expert had used AI to prepare his report, and how.',
+  'The judge ordered a sworn answer within 14 days. Using a tool to develop an opinion goes to the basis of that opinion. Drafts and talks with the lawyers stay protected.',
+  'The order does not say how detailed the answer must be.',
+  'Would your expert be comfortable answering that question under oath?',
+  []),
+R('florida-ai-subpoenas', '2026-10-21', 'federal', 'FL', 'chats', 'U.S. District Court, Southern District of Florida', 'Fontainebleau Florida Hotel, LLC v. Jacob', 'Partly handed over',
+  'AI chats about a business dispute were open to the other side',
+  'A hotel asked for the defendant’s AI chats, and wanted to ask four AI companies for them as well.',
+  'The judge allowed requests for chats about the hotel, its people and its lawyers. Requests for all chats about the lawsuit itself were refused. The hotel could send formal requests to the AI companies. Using AI “does not automatically establish either discoverability or protection.”',
+  'The judge did not decide whether the AI companies must comply. Later orders in the same case followed.',
+  'Do your people write about customers, rivals or colleagues in a chatbot?',
+  []),
+R('nevada-expert-prompts', '2026-09-29', 'federal', 'NV', 'experts', 'U.S. District Court, Nevada', 'Villanueva v. Las Vegas Metropolitan Police Department', 'Partly handed over',
+  'AI summaries were handed over, but the expert’s prompts stayed private',
+  'An expert used ChatGPT to summarize court cases, prepare for questioning and draft his report.',
+  'He had to hand over the case summaries, because he had consulted them in forming his opinion. His prompts, his question outline and his drafts were protected, because they would reveal his thinking. ChatGPT “is not a person”, so using it did not give up any protection.',
+  'A Connecticut judge later ordered an expert team’s prompts produced. ' + TRIAL,
+  'Can your team separate AI output that it relied on from AI output that it only used for drafting?',
+  []),
+R('colorado-ai-terms', '2026-08-31', 'federal', 'CO', 'files', 'U.S. District Court, Colorado', 'Dunn v. LexisNexis Risk Solutions', 'AI allowed, with limits',
+  'Three conditions for using AI on confidential files',
+  'Both sides agreed on AI limits for confidential papers, but disagreed on whether each new AI tool needed fresh permission.',
+  'The judge kept the agreed conditions: no training on the files, no sharing beyond what the service needs, and the ability to delete. Asking for consent every time a tool changed was unnecessary.',
+  'This was a protective order for one case. Other cases use other terms.',
+  'Does your AI contract meet all three conditions?',
+  []),
+R('pennsylvania-claude-sealing', '2026-08-27', 'federal', 'PA', 'files', 'U.S. District Court, Eastern District of Pennsylvania', 'Fry v. Fry', 'Full sealing refused',
+  'Papers uploaded to a personal AI account were not fully sealed',
+  'A man asked the court to keep documents out of public view. He had uploaded redacted copies to non-business versions of Claude.',
+  'The judge refused to seal any document completely, because it had already been given to an AI company whose terms showed that such information was not private. Some redactions were allowed.',
+  'The ruling concerned non-business accounts. ' + TRIAL,
+  'Do your people use personal AI accounts for company papers?',
+  []),
+R('massachusetts-chatgpt-partner', '2026-06', 'state', 'MA', 'chats', 'Massachusetts Superior Court, Business Litigation Session', 'Shealy v. Seaside Investments, LLC', 'Handed over',
+  'ChatGPT papers made by a helper, without a lawyer, had to be handed over',
+  'Before the lawsuit, a man emailed a warning letter and the contract papers to his romantic partner. She put them into ChatGPT and emailed back the documents it wrote. No lawyer was involved.',
+  'The judge ordered the ChatGPT material produced. In the judge’s view, AI questions and answers are not protected “unless performed at the direction of counsel”, meaning a lawyer.',
+  'The judge set apart earlier cases about people who had no lawyer. ' + TRIAL,
+  'Who in your company is asking an AI about a dispute, and did your lawyer ask them to?',
+  [('Read the order', 'https://jlellis.net/wp-content/uploads/2026/07/SHEALY.pdf'), ('Read the Nixon Peabody summary', 'https://www.nixonpeabody.com/insights/alerts/2026/07/29/lessons-from-shealy-v-seaside-when-client-ai-use-can-sink-work-product-protection')]),
+R('new-york-openai-subpoena', '2026-06-04', 'state', 'NY', 'chats', 'New York State trial court', 'Assini v. Hayward', 'Protected',
+  'A New York judge blocked a demand to OpenAI for a man’s chats',
+  'One side sent a formal demand to OpenAI for the AI records of a man who was defending himself without a lawyer.',
+  'The judge canceled the demand. AI used to prepare a case can be confidential work, and the fact that an AI company collects data does not end that protection by itself.',
+  'OpenAI need not respond unless a later order says so. ' + TRIAL,
+  'Do you know what your AI vendor does when it receives a legal demand for your data?',
+  []),
+R('texas-business-court-chat-log', '2026-06-03', 'state', 'TX', 'chats', 'Texas Business Court, Eleventh Division', 'Tate Group Automotive v. Legacy Automotive Capital', 'Mostly protected',
+  'A businessman kept most of his ChatGPT exchanges private in Texas',
+  'A businessman involved in the case, who is not a lawyer, used ChatGPT and put business documents into it. The other side asked for the exchanges.',
+  'The judge read the material privately and protected most of it. Using ChatGPT did not give up the protection. Some pages had to be handed over, and his side had to identify every document from the case that had been shared with ChatGPT.',
+  'The order says that it is not final. The judge also recommended that both sides agree on AI terms in their confidentiality order.',
+  'If you use AI to prepare for a dispute, do you keep other companies’ papers out of it?',
+  [('Read the order', 'https://jlellis.net/wp-content/uploads/2026/07/Tate_Group_v._LEgacy_USA_3_June_2026.pdf'), ('Read the Norton Rose Fulbright summary', 'https://www.nortonrosefulbright.com/en-us/knowledge/publications/7e3f8f46/ai-in-litigation-texas-business-court-finds-ai-chat-log-privileged')]),
+R('michigan-chatgpt-deposition', '2026-04-22', 'federal', 'MI', 'chats', 'U.S. District Court, Eastern District of Michigan', 'Jones v. Delta Air Lines', 'AI not allowed',
+  'No ChatGPT while answering questions under oath',
+  'A woman without a lawyer was using ChatGPT while the airline’s lawyer questioned her under oath.',
+  'The judge told her she could not use ChatGPT, another person or any other aid to answer. The case was later dismissed for repeated failures to take part in the exchange of evidence, not for the use of ChatGPT.',
+  TRIAL, 'Do your witnesses know that an AI assistant must be switched off during testimony?',
+  []),
+R('colorado-name-the-tool', '2026-03-30', 'federal', 'CO', 'chats', 'U.S. District Court, Colorado', 'Morgan v. V2X, Inc.', 'Partly protected',
+  'AI work was protected, but the name of the tool was not',
+  'A man suing without a lawyer used AI in his case. The company wanted to know which tool had received its confidential information.',
+  'The judge said his AI work had some protection, but he had to name the tool. Confidential papers could go only to an AI provider bound by contract not to train on them, not to share them, and to delete them on request.',
+  'The judge noted that, for now, this rules out most low-cost AI tools for confidential papers.',
+  'Could you name every AI tool that has received a customer’s confidential papers?',
+  []),
+R('kansas-open-closed-ai', '2026-03-25', 'federal', 'KS', 'files', 'U.S. District Court, Kansas', 'Jeffries v. Harcros Chemicals', 'Closed AI only',
+  'Closed AI tools were allowed for evidence, open ones were not',
+  'In a case against chemical companies, the two sides disagreed on whether papers exchanged as evidence could go into public AI tools.',
+  'The judge allowed closed tools that meet security requirements and barred open ones. Information given to an open tool cannot, in practice, be taken back.',
+  TRIAL, 'Do you know which of your AI tools count as open, and which as closed?',
+  []),
+R('new-york-heppner', '2026-02-17', 'federal', 'NY', 'chats', 'U.S. District Court, Southern District of New York', 'United States v. Heppner', 'Not protected',
+  'Chats with a public AI tool were not protected, even in a criminal case',
+  'A defendant who had lawyers used Claude on his own to work on his case. Prosecutors had seized the exchanges.',
+  'The judge said prosecutors could read them. Claude is not a lawyer, the exchanges were not confidential under the company’s terms, and his lawyers had not asked him to use it.',
+  'Several later decisions about people without a lawyer went the other way.',
+  'Do your people know that asking an AI about a legal problem is not the same as asking a lawyer?',
+  []),
+R('michigan-tool-not-person', '2026-02-10', 'federal', 'MI', 'chats', 'U.S. District Court, Eastern District of Michigan', 'Warner v. Gilbarco, Inc.', 'Protected',
+  'ChatGPT is a tool, not a person, so using it did not give up protection',
+  'A company asked a woman who was suing it without a lawyer for everything about her use of AI in the case.',
+  'The judge refused. The material was prepared for the lawsuit, and using ChatGPT was not the same as showing it to the other side.',
+  TRIAL, 'Would your own AI notes on a dispute be easy to tell apart from ordinary business chats?',
+  []),
+]
+
+
+def Q(slug, day, level, states, court, case, result, head, what, decided, open_, src):
+    return R(slug, day, level, states, 'filing', court, case, result, head, what, decided, open_, 'Has your lawyer told you whether your court has a rule on AI?', src, 'rule')
+
+
+ENTRIES += [
+Q('rule-california', '2027-01-01', 'state', 'CA', 'California, state law', 'Business and Professions Code, section 6068.1', 'Must tell the court',
+  'California lawyers must tell the court when they use AI',
+  'The state legislature passed the law in 2026. It took effect on January 1, 2027.',
+  'A lawyer who uses generative AI must disclose it to the court for all documents submitted, check the accuracy of what the AI produced, and keep confidential information out of AI systems that are not restricted.',
+  'The law does not say what the disclosure must look like. It speaks of attorneys and does not mention people without a lawyer.',
+  [('Read the Holland & Knight summary of the law (bill SB 574)', 'https://www.hklaw.com/en/insights/publications/2026/10/california-enacts-rules-governing-lawyers-use-of-generative-ai')]),
+Q('rule-texas', '2027-01-01', 'state', 'TX', 'Supreme Court of Texas', 'Rule of Civil Procedure 13 and Appellate Rule 9.1', 'Must check',
+  'In Texas, whoever signs stands behind every citation',
+  'The Texas Supreme Court approved the change on December 4, 2026, mainly because of improper use of AI. It took effect on January 1, 2027.',
+  'The signer represents that the filing was reviewed and its accuracy verified, including that citations, quotations and holdings are not invented.',
+  'The rule applies with or without AI, and does not ask anyone to disclose AI use.',
+  [('Read the order', 'https://www.txcourts.gov/media/1463808/269092.pdf')]),
+Q('rule-oregon', '2027-01-01', 'state', 'OR', 'Oregon Supreme Court and Court of Appeals', 'Appellate Rule 1.40(5)', 'Must check',
+  'Oregon’s appeal courts ask signers to certify that nothing is invented',
+  'The two courts adopted the rule together. It took effect on January 1, 2027.',
+  'A signature certifies that the document has no “fabricated authority”: legal or factual content that is fake, whether AI made it or not.',
+  'The rule covers the two appeal courts, not the trial courts.',
+  [('Read the order', 'https://www.courts.oregon.gov/rules/ORAP/CJO-26-053-CJO-26-03.pdf')]),
+Q('rule-tenth-circuit', '2027-01-01', 'federal', 'CO KS NM OK UT WY', 'U.S. Court of Appeals, Tenth Circuit', 'Tenth Circuit Rule 46.5', 'Must check',
+  'A federal appeals court requires a human to check every citation',
+  'The court hears appeals from six western states. Its amended rule took effect on January 1, 2027.',
+  'A human reviewer must verify that each authority exists and that quotations and citations are accurate. This applies with or without AI.',
+  'The rule does not require anyone to disclose AI use. It covers the appeals court, not the trial courts in these states.',
+  [('Read the court’s memo', 'https://www.ca10.uscourts.gov/sites/ca10/files/clerk/2027PublicRulesMemo.pdf'), ('Read the Duane Morris summary', 'https://www.duanemorris.com/alerts/tenth_circuit_will_require_human_verification_citations_with_without_ai_1226.html')]),
+Q('rule-new-mexico', '2026-12-04', 'state', 'NM', 'Supreme Court of New Mexico', 'AI guidelines for lawyers, Order S-1-AO-2026-00030', 'Must check',
+  'New Mexico tells lawyers to verify what AI gives them',
+  'The state’s highest court issued guidelines for lawyers in December 2026.',
+  'Lawyers must verify legal authorities, citations, quotations and factual assertions. Confidential information should not go into an AI tool that has not been approved for it.',
+  'We found no sentence requiring disclosure to the court.',
+  [('Read the guidelines', 'https://supremecourt.nmcourts.gov/wp-content/uploads/sites/2/2026/12/Attachment-3-to-Order-No.-S-1-AO-2026-00030-Guidelines-for-the-Use-of-AI-for-Lawyers.pdf')]),
+Q('rule-maryland-proposal', '2026-10-20', 'state', 'MD', 'Supreme Court of Maryland', 'Proposed change to Rule 1-311', 'Proposal only',
+  'Maryland may ask signers to confirm that every authority is real',
+  'The court’s Rules Committee recommended the change in October 2026. Comments closed on November 19, 2026.',
+  'A signature would confirm the existence and authenticity of each legal authority cited.',
+  'This is a proposal. We have not found a decision by the court.',
+  [('Read the proposal', 'https://www.mdcourts.gov/sites/default/files/rules/reports/229threport.pdf')]),
+Q('rule-texas-federal-judge', '2026-09-01', 'federal', 'TX', 'U.S. District Court, Northern District of Texas', 'Judge Boyle’s requirements', 'AI text banned',
+  'One federal judge in Texas bans AI text in filings',
+  'The requirement took effect on September 1, 2026, and applies in this judge’s cases.',
+  'No text generated by AI may be used in any filing, and a signed certificate must say so. People without a lawyer are covered. AI may be used to find errors, if that is disclosed.',
+  'This is one judge’s requirement, not a rule for all of Texas.',
+  [('Read the requirement', 'https://www.txnd.uscourts.gov/judge/senior-district-judge-jane-boyle')]),
+Q('rule-indiana', '2026-08-01', 'state', 'IN', 'Indiana Supreme Court', 'Trial Rules 11 and 11.1', 'Must check',
+  'In Indiana, a signature certifies that cited law is authentic',
+  'The change took effect on August 1, 2026.',
+  'The signature certifies “that any cited legal authority is authentic.” The rule names filings prepared with the help of AI, and covers people with and without a lawyer.',
+  'We found no requirement to disclose AI use.',
+  [('Read the order', 'https://www.in.gov/courts/files/order-rules-2026-26S-MS-8.pdf')]),
+Q('rule-connecticut', '2026-06-23', 'state', 'CT', 'Connecticut Superior Court', 'Practice Book sections 4-2 and 4-9', 'Must check',
+  'Connecticut requires an independent check of what AI produced',
+  'The rule took effect on June 23, 2026.',
+  'Anyone who uses generative AI for a filed document must independently verify the citations, legal authorities and evidence it produced. Signing certifies that this was done. Failing to do so can cost a party the case.',
+  'We found no requirement to disclose AI use.',
+  [('Read the rule', 'https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf')]),
+Q('rule-rhode-island', '2026-06-17', 'state', 'RI', 'Rhode Island Supreme Court', 'Interim guidelines for lawyers', 'Guidance',
+  'Rhode Island guides lawyers to verify AI work before filing',
+  'The interim guidelines date from June 2026.',
+  'Lawyers should review AI output for accuracy, verify citations and statements, and correct errors before filing.',
+  'These are guidelines. They deal with telling clients about AI more than telling the court.',
+  [('Read the guidelines', 'https://www.courts.ri.gov/attorney-resources/Documents/Interim_Guidelines_Ethical_Use_of_Generative_AI_by_RI_Lawyers.pdf')]),
+Q('rule-florida', '2026-06-15', 'state', 'FL', 'Supreme Court of Florida', 'Rule 2.515', 'Must check',
+  'Florida replaced local AI disclosure rules with one statewide rule',
+  'Local courts in Florida had set different AI disclosure requirements. The state’s highest court replaced them in 2026.',
+  'Each signer, lawyer or not, represents that “the legal authorities identified exist and are accurately cited.” The rule’s text does not mention AI. The court’s commentary explains why it was written.',
+  'Federal judges in Florida can have their own requirements.',
+  [('Read the court’s opinion', 'https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf'), ('Read the Florida Bar News report', 'https://www.floridabar.org/the-florida-bar-news/supreme-court-amends-rules-to-address-ai-use-in-court-filings/')]),
+Q('rule-new-york', '2026-06-01', 'state', 'NY', 'New York State Unified Court System', 'Part 161', 'No need to tell',
+  'New York State says AI should be allowed, and need not be disclosed',
+  'The rule took effect on June 1, 2026, and covers all courts of the state system.',
+  'AI use in court papers “should not be prohibited”, and people should not be required to disclose it. A court may adopt a model rule under which a signature certifies that the paper was reviewed.',
+  'The rule does not cover federal courts in New York.',
+  [('Read the order', 'https://cdn.eriebar.org/2026/03/AO-75-Artifical-Intelligence.pdf')]),
+Q('rule-north-dakota', '2026-06-01', 'state', 'ND', 'North Dakota courts', 'Public notice on AI', 'No need to tell',
+  'North Dakota does not ask for disclosure just because AI was used',
+  'The courts issued a public notice on June 1, 2026.',
+  'Disclosure is not required solely because AI was used. Lawyers and people without a lawyer remain responsible for checking facts and citations.',
+  'This is a notice, not a new rule. Existing rules or an order in a case may still require disclosure.',
+  [('Read the notice', 'https://www.ndcourts.gov/Media/Default/public-notice/Public-Notice-Regarding-Use-of-AI.pdf')]),
+Q('rule-oklahoma', '2026-02-18', 'state', 'OK', 'Oklahoma Court of Criminal Appeals', 'Rule 1.17', 'Must check',
+  'Oklahoma’s criminal appeals court requires a check of AI text',
+  'The rule took effect on February 18, 2026.',
+  'A responsible person must verify any part of a document that generative AI produced or changed. Penalties can include striking the document.',
+  'The rule covers this one court, not every court in Oklahoma.',
+  [('Read the decision adopting it', 'https://okcca.net/cases/2026/OK-CR-7/')]),
+Q('rule-vermont', '2025-10-06', 'state', 'VT', 'Vermont Judiciary', 'Administrative Directive 38', 'Must check',
+  'Vermont asks everyone who uses AI in court to confirm its accuracy',
+  'The directive is dated October 6, 2025.',
+  'Court users, including people without a lawyer, must review and confirm AI output that they use in a case, and must protect confidential information.',
+  'We found no requirement to disclose AI use.',
+  [('Read the directive', 'https://www.vtcourts.gov/AdministrativeDirectiveNo38PolicyonArtificialIntelligence')]),
+Q('rule-ohio-federal-judges', '2025-08-27', 'federal', 'OH', 'U.S. District Courts in Ohio', 'Standing orders of four judges', 'AI banned',
+  'Four federal judges in Ohio ban AI in filings',
+  'Three judges in the Northern District and one in the Southern District have standing orders. The date shown is that of the Southern District order.',
+  'The orders ban AI in preparing filings. Judge Boyko’s order does not count legal search services or ordinary internet search as AI, and lists penalties up to dismissal.',
+  'These are individual judges’ orders, not a rule for all Ohio courts. A lawyer has asked the judges who oversee federal courts in the region to cancel them. We found no decision yet.',
+  [('Boyko', 'https://www.ohnd.uscourts.gov/sites/ohnd/files/Boyko.StandingOrder.GenerativeAI.pdf'), ('Fleming', 'https://www.ohnd.uscourts.gov/sites/ohnd/files/Standing%20Order_0.pdf'), ('Greenberg', 'https://www.ohnd.uscourts.gov/sites/ohnd/files/AI%20Ban%20and%20Shadow%20Counsel%20Order.pdf'), ('Newman', 'https://www.ohsd.uscourts.gov/sites/ohsd/files//MJN%20Standing%20Civil%20Order%208.27.25.pdf')]),
+Q('rule-illinois', '2024-12-18', 'state', 'IL', 'Supreme Court of Illinois', 'Policy on artificial intelligence', 'AI allowed',
+  'Illinois said early that AI use should not be discouraged',
+  'The state’s highest court announced its policy on December 18, 2024.',
+  'AI use is authorized if it meets legal and ethical standards. Lawyers, judges and people without a lawyer are accountable for their final work.',
+  'The policy covers state courts. Federal judges in Illinois set their own requirements.',
+  [('Read the announcement', 'https://www.illinoiscourts.gov/News/1485/Illinois-Supreme-Court-Announces-Policy-on-Artificial-Intelligence/news-detail/')]),
+Q('rule-new-jersey', '2024-01-24', 'state', 'NJ', 'Supreme Court of New Jersey', 'Preliminary guidelines for lawyers', 'No need to tell',
+  'New Jersey’s guidelines do not require lawyers to disclose AI use',
+  'The preliminary guidelines are dated January 24, 2024.',
+  'The conduct rules “do not require a lawyer to disclose the use of AI”, but a lawyer must check everything AI generates.',
+  'These are preliminary guidelines. Federal judges in New Jersey set their own requirements.',
+  [('Read the notice', 'https://www.njcourts.gov/sites/default/files/notices/2024/01/n240125a.pdf')]),
+]
+ENTRIES.sort(key=lambda e: e['date'] + ('-00' if len(e['date']) == 7 else ''), reverse=True)
+assert len({e['slug'] for e in ENTRIES}) == len(ENTRIES)
+assert all(e['slug'] in CITE for e in ENTRIES if e['kind'] == 'ruling')
+MAP = json.loads((Path(__file__).parent / 'states.json').read_text())
+SMALL = ['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC']
+OFF = {'FL': (14, 2), 'LA': (-8, 2), 'MI': (10, 18), 'ID': (0, 18), 'CA': (-6, 0), 'KY': (6, 3), 'VA': (8, 4), 'WV': (-4, 6), 'NY': (6, -2), 'HI': (-22, -22), 'OK': (14, 0), 'MN': (-6, 0), 'IL': (0, -6), 'AK': (8, -8)}
+
+
+def day(e):
+    if len(e['date']) == 7:
+        return date.fromisoformat(e['date'] + '-01').strftime('%B %Y')
+    d = date.fromisoformat(e['date'])
+    return f'{d:%B} {d.day}, {d.year}'
+
+
+def svg():
+    o = '<svg id="map" viewBox="0 0 975 610" role="group" aria-label="Map of the United States. Choose a state to see its entries.">'
+    for a, (d, c) in MAP.items():
+        o += f'<path class="st" data-s="{a}" d="{d}"><title>{NAMES[a]}</title></path>'
+    for a, (d, c) in MAP.items():
+        if a not in SMALL:
+            dx, dy = OFF.get(a, (0, 0))
+            o += f'<text class="lb" data-s="{a}" x="{c[0]+dx:.0f}" y="{c[1]+dy+5:.0f}">{a}</text>'
+    for i, a in enumerate(SMALL):
+        y = 222 + i * 31
+        o += f'<g class="sm" data-s="{a}"><title>{NAMES[a]}</title><rect x="917" y="{y}" width="52" height="26" rx="5"/><text x="943" y="{y+18.5}">{a}</text></g>'
+    return o + '</svg>'
+
+
+def tag(e):
+    return f'<span class="tag {e["level"]}">{"Federal" if e["level"] == "federal" else "State"}</span>'
+
+
+def card(e):
+    return (f'<li class="entry" data-level="{e["level"]}" data-topic="{e["topic"]}" data-states="{" ".join(e["states"])}"><a href="ruling-{e["slug"]}.html">'
+            f'<p class="meta">{tag(e)}<span>{", ".join(NAMES[s] for s in e["states"])}</span><span>{day(e)}</span></p><h3>{e["head"]}</h3>'
+            f'<p class="sub"><strong>{e["result"]}.</strong> {TOPICS[e["topic"]][0]}. {e["case"]}.</p></a></li>')
+
+
+def index():
+    chips = ''.join(f'<button type="button" data-topic="{k}" aria-pressed="false">{v[0]}</button>' for k, v in TOPICS.items())
+    opts = ''.join(f'<option value="{a}">{n}</option>' for a, n in sorted(NAMES.items(), key=lambda x: x[1]))
+    return f'''<section class="band maphead"><div class="wrap"><h1>AI in U.S. courts: where the rulings stand</h1>
+<p class="lede">Federal and state decisions on AI chats, confidential files, experts, court filings and ownership, explained in plain English for people who run companies.</p>
+<p class="hint">{len(ENTRIES)} entries, last updated {UPDATED}.</p></div></section>
+<section class="band white mapband" id="rulings"><div class="wrap">
+<div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="" aria-pressed="true">All courts</button><button type="button" data-level="federal" aria-pressed="false">Federal courts</button><button type="button" data-level="state" aria-pressed="false">State courts</button></div>
+<label class="pick">State <select id="state"><option value="">All states</option>{opts}</select></label>
+<div class="chips" role="group" aria-label="Topic"><button type="button" data-topic="" aria-pressed="true">All topics</button>{chips}</div></div>
+<div class="maprow"><div class="mapbox">{svg()}<p class="hint">Darker states have more entries here. A pale state has none in our list, which does not mean it has no rule. Federal entries are shown in the states where the court sits or hears appeals from.</p></div>
+<div class="listbox"><p id="count" class="count" role="status"></p><button type="button" id="clear" class="linkish" hidden>Show everything</button><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>
+<section class="band"><div class="wrap split"><div><h2>Federal or state?</h2></div><div><p>The United States has two court systems. Federal courts sit in every state and follow federal rules. Each state also has its own courts with their own rules. The two can differ in the same city: New York State says that AI use need not be disclosed, while a federal judge in the same state can ask for it.</p><p>Most of the rulings listed here come from trial-level judges. They show how courts are thinking. They do not bind other courts.</p></div></div></section>
+<section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Many individual judges have their own requirements that are not listed.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing or out of date? <a href="contact.html">Tell us</a>.</p></div></div></section>
+<section class="cta"><div class="wrap"><h2>One new ruling at a time</h2><p>We post new rulings on LinkedIn and add them here.</p><a class="btn" href="https://www.linkedin.com/company/botformed/" rel="noopener">Follow Botformed on LinkedIn</a></div></section>'''
+
+
+def detail(e, share):
+    srcs = ' '.join(f'<a href="{u}" rel="noopener">{l}</a>' for l, u in e['src'])
+    more = [x for x in ENTRIES if x is not e and x['topic'] == e['topic'] and x['kind'] == e['kind']][:3]
+    return f'''<article class="wrap prose page-top ruling"><p class="back"><a href="ai-rulings.html">All rulings and the map</a></p><p class="meta">{tag(e)}<span>{", ".join(NAMES[s] for s in e["states"])}</span><span>{day(e)}</span></p>
+<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div><div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>
+<h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{"What the judge decided" if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p><h2>What to keep in mind</h2><p>{e["open"]}</p>
+<div class="askbox"><h2>A question for your company</h2><p>{e["ask"]}</p></div>
+<h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="hint">Checked {UPDATED}. This page is general information, not legal advice. Courts change their rules and decisions can be reversed.</p>{share}
+<h2>More on this topic</h2><ul class="entries">{''.join(card(x) for x in more)}</ul></article>'''
+
+
+def add(pages, share):
+    share = share.replace('this guide', 'this page')
+    pages['ai-rulings'] = dict(hold=True, title='AI in U.S. courts: map of rulings', desc='A plain-English map of federal and state rulings and rules on AI chats, confidential files, experts, court filings and ownership.', body=index())
+    for e in ENTRIES:
+        pages['ruling-' + e['slug']] = dict(hold=True, title=e['head'], desc=f'{e["court"]}, {day(e)}. {e["result"]}. Explained in plain English.', body=detail(e, share))

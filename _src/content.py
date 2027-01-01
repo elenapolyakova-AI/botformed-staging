@@ -170,7 +170,8 @@ PAGES['what-to-expect'] = dict(title='What to expect', desc='How work with Botfo
 PAGES['guides'] = dict(title='Guides', desc='Plain-English guides to using AI with confidential information.',
     body=f'''<section class="page-top"><div class="wrap"><h1>Guides</h1><p class="lede">Plain-English reading for people who are responsible for how their company uses AI.</p></div></section><section class="band white"><div class="wrap guides">
 <a href="checklist.html"><h2>Ten questions about your company’s AI</h2><p>Answer them in five minutes and get a list of what to fix first. Your answers stay on your own device.</p></a>
-<!--hold--><a href="when-ai-opens-your-files.html"><h2>When AI opens your files</h2><p>What U.S. courts began to decide in 2026 about AI agents, AI chats and what you have to keep.</p></a>
+<!--hold--><a href="ai-rulings.html"><h2>AI in U.S. courts: the map</h2><p>Where federal and state rulings stand on AI chats, confidential files, experts, court filings and ownership.</p></a>
+<a href="when-ai-opens-your-files.html"><h2>When AI opens your files</h2><p>What U.S. courts began to decide in 2026 about AI agents, AI chats and what you have to keep.</p></a>
 <a href="2026-court-rulings-on-ai.html"><h2>Four 2026 rulings on AI and company information</h2><p>Trade secrets, legal questions, a chief executive’s chats and a shared folder, with a question from each for your own company.</p></a><!--/hold-->
 <a href="https://www.linkedin.com/pulse/real-case-can-still-wrong-answer-grounding-ai-law-botformed-qgnoc/"><h2>A real case can still be the wrong answer</h2><p>How legal AI goes wrong, and what courts expect from anyone who uses it. Published on LinkedIn.</p></a>
 </div></section>''')
@@ -229,3 +230,7 @@ for slug, title, desc in [
 
 PAGES['404'] = dict(title='Page not found', desc='This page does not exist.',
     body='<section class="page-top"><div class="wrap"><h1>This page does not exist</h1><p class="lede">The address may have changed. <a href="index.html">Go to the home page</a> or <a href="contact.html">contact us</a>.</p></div></section>')
+
+# The AI rulings map (data and words in rulings.py). Staging only until Elena releases it.
+import rulings
+rulings.add(PAGES, SHARE)
