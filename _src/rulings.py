@@ -196,7 +196,7 @@ Q('rule-california', '2027-01-01', 'state', 'CA', 'California, state law', 'Busi
   'The state legislature passed the law in 2026. It took effect on January 1, 2027.',
   'A lawyer who uses generative AI must disclose it to the court for all documents submitted, check the accuracy of what the AI produced, and keep confidential information out of AI systems that are not restricted.',
   'The law does not say what the disclosure must look like. It speaks of attorneys and does not mention people without a lawyer.',
-  [('Read the Holland & Knight summary of the law (bill SB 574)', 'https://www.hklaw.com/en/insights/publications/2026/10/california-enacts-rules-governing-lawyers-use-of-generative-ai')]),
+  [('Read the Holland &amp; Knight summary of the law (bill SB 574)', 'https://www.hklaw.com/en/insights/publications/2026/10/california-enacts-rules-governing-lawyers-use-of-generative-ai')]),
 Q('rule-texas', '2027-01-01', 'state', 'TX', 'Supreme Court of Texas', 'Rule of Civil Procedure 13 and Appellate Rule 9.1', 'Must check',
   'In Texas, whoever signs stands behind every citation',
   'The Texas Supreme Court approved the change on December 4, 2026, mainly because of improper use of AI. It took effect on January 1, 2027.',
@@ -359,12 +359,14 @@ def index():
 def detail(e, share):
     srcs = ' '.join(f'<a href="{u}" rel="noopener">{l}</a>' for l, u in e['src'])
     more = [x for x in ENTRIES if x is not e and x['topic'] == e['topic'] and x['kind'] == e['kind']][:3]
+    more_title = 'More on this topic' if more else 'Newest rulings'
+    more = more or [x for x in ENTRIES if x is not e and x['kind'] == 'ruling'][:3]
     return f'''<article class="wrap prose page-top ruling"><p class="back"><a href="ai-rulings.html">All rulings and the map</a></p><p class="meta">{tag(e)}<span>{", ".join(NAMES[s] for s in e["states"])}</span><span>{day(e)}</span></p>
 <h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div><div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>
 <h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{"What the judge decided" if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p><h2>What to keep in mind</h2><p>{e["open"]}</p>
 <div class="askbox"><h2>A question for your company</h2><p>{e["ask"]}</p></div>
 <h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="hint">Checked {UPDATED}. This page is general information, not legal advice. Courts change their rules and decisions can be reversed.</p>{share}
-<h2>More on this topic</h2><ul class="entries">{''.join(card(x) for x in more)}</ul></article>'''
+<h2>{more_title}</h2><ul class="entries">{''.join(card(x) for x in more)}</ul></article>'''
 
 
 def add(pages, share):
