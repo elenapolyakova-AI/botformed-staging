@@ -35,7 +35,7 @@ TOPICS = {
     'files': ('Confidential files', 'What happens when confidential papers go into an AI tool?'),
     'experts': ('Experts', 'Does an expert witness have to show how AI was used?'),
     'filing': ('Court filings', 'May AI be used to write what is filed in court, and must anyone be told?'),
-    'owner': ('Ownership', 'Who owns what the AI made?'),
+    'owner': ('Copyright and patents', 'Who owns what the AI made, and what may it learn from?'),
 }
 NAMES = dict(AL='Alabama', AK='Alaska', AZ='Arizona', AR='Arkansas', CA='California', CO='Colorado', CT='Connecticut', DE='Delaware', DC='District of Columbia', FL='Florida', GA='Georgia', HI='Hawaii', ID='Idaho', IL='Illinois', IN='Indiana', IA='Iowa', KS='Kansas', KY='Kentucky', LA='Louisiana', ME='Maine', MD='Maryland', MA='Massachusetts', MI='Michigan', MN='Minnesota', MS='Mississippi', MO='Missouri', MT='Montana', NE='Nebraska', NV='Nevada', NH='New Hampshire', NJ='New Jersey', NM='New Mexico', NY='New York', NC='North Carolina', ND='North Dakota', OH='Ohio', OK='Oklahoma', OR='Oregon', PA='Pennsylvania', RI='Rhode Island', SC='South Carolina', SD='South Dakota', TN='Tennessee', TX='Texas', UT='Utah', VT='Vermont', VA='Virginia', WA='Washington', WV='West Virginia', WI='Wisconsin', WY='Wyoming')
 
@@ -300,24 +300,164 @@ Q('rule-new-jersey', '2024-01-24', 'state', 'NJ', 'Supreme Court of New Jersey',
   'These are preliminary guidelines. Federal judges in New Jersey set their own requirements.',
   [('Read the notice', 'https://www.njcourts.gov/sites/default/files/notices/2024/01/n240125a.pdf')]),
 ]
+
+CIRC = json.loads((Path(__file__).parent / 'circuits.json').read_text())  # federal circuit: [states, outline]
+CNAME = {'1': 'First', '2': 'Second', '3': 'Third', '4': 'Fourth', '5': 'Fifth', '6': 'Sixth', '7': 'Seventh', '8': 'Eighth', '9': 'Ninth', '10': 'Tenth', '11': 'Eleventh', 'DC': 'D.C.', 'FC': 'Federal'}
+ALSO = {'1': ', Puerto Rico', '3': ', U.S. Virgin Islands', '9': ', Guam, Northern Mariana Islands'}
+
+
+def A(circ, slug, day, topic, case, result, head, what, decided, open_, ask, cite, src=()):
+    """A decision by a federal appeals court. circ is a key of CNAME."""
+    CITE[slug] = cite
+    e = R(slug, day, 'federal', '', topic, 'U.S. Court of Appeals, ' + CNAME[circ] + ' Circuit', case, result, head, what, decided, open_, ask, list(src))
+    return dict(e, circ=circ, states=CIRC[circ][0] if circ in CIRC else [], appeals=True)
+
+
+CA = 'United States Court of Appeals for the '
+REAL = 'Who in your company checks that the cases and facts in an AI draft are real before it goes out?'
+ENTRIES += [
+A('3', 'third-circuit-ross', '2026-09-29', 'owner', 'Thomson Reuters v. ROSS Intelligence', 'Not fair use',
+  'Training a competing AI tool on a rival’s legal summaries was not fair use',
+  'ROSS built an AI legal search tool. It was trained on about 25,000 legal memos written by a contractor, who used Westlaw headnotes to frame the questions. Headnotes are short summaries of legal points in a case, written for Westlaw, the Thomson Reuters service that ROSS wanted to compete with.',
+  'The appeals court agreed with the trial judge. The 2,243 headnotes at issue were protected by copyright, and using them to train a commercial substitute was not fair use, the rule that allows some copying without permission.',
+  'The court said that this tool, unlike generative AI, could not create original text, so the ruling does not settle the question for tools such as ChatGPT. The court refused to rehear the case on December 2, 2026. ROSS may still ask the Supreme Court.',
+  'Do you know whose material was used to train the AI you build or buy, and whether you compete with its owner?',
+  'Thomson Reuters Enterprise Centre GmbH v. ROSS Intelligence Inc., No. 25-2153, ' + CA + 'Third Circuit, September 29, 2026', [('Read the Akin summary', 'https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/third-circuit-finds-ai-training-use-of-westlaw-headnotes-is-not-fair-use-thomson-reuters-enterprise-centre-gmbh-v-ross-intelligence-inc'), ('Read a news note on the denied rehearing', 'https://www.plagiarismtoday.com/2026/12/03/3-count-no-repeats/')]),
+A('2', 'second-circuit-raw-story', '2026-12-04', 'owner', 'Raw Story Media v. OpenAI', 'Case may go on',
+  'Two news publishers got a second chance to sue OpenAI over their articles',
+  'Two online news publishers say that OpenAI removed copyright details, such as author names, from their articles when it prepared training data. A trial judge had ended the case, finding no concrete harm.',
+  'The appeals court sent the case back. The publishers may file an improved complaint, because they now describe how text was copied from their articles. Unauthorized copying is a harm that courts have long recognized.',
+  'The court did not decide that OpenAI broke the law. It decided only that the publishers may continue with their new complaint.',
+  'Does your company publish material that it would not want copied into AI training data?',
+  'Raw Story Media, Inc. v. OpenAI Foundation (In re OpenAI, Inc. Copyright Infringement Litigation), No. 25-1756, ' + CA + 'Second Circuit, December 4, 2026'),
+A('9', 'ninth-circuit-github', '2026-09-16', 'owner', 'Doe v. GitHub, Inc.', 'Claim rejected',
+  'Programmers lost one claim that Copilot strips credit from their code',
+  'Programmers had published code on GitHub. They sued GitHub, Microsoft and OpenAI, saying that the AI assistant Copilot sometimes repeats their code without the author credit and license terms.',
+  'The appeals court rejected the claim under the law that forbids removing copyright information. As the programmers themselves described it, Copilot learns from existing code and creates new code. It does not remove credit from a copy.',
+  'The court gave no opinion on whether similar code could be ordinary copyright infringement. Claims that license terms were broken were still pending, and the court did not consider how the training data was prepared.',
+  'Do your developers check AI-written code for passages that come from someone else’s licensed work?',
+  'Doe v. GitHub, Inc., No. 24-7700, 191 F.4th 1061, ' + CA + 'Ninth Circuit, September 16, 2026'),
+A('DC', 'dc-circuit-thaler', '2025-03-18', 'owner', 'Thaler v. Perlmutter', 'Registration refused',
+  'A machine cannot be the author of a copyrighted work',
+  'Stephen Thaler asked the Copyright Office to register a picture. He named his AI system as its only author.',
+  'The appeals court upheld the refusal. Copyright law requires a human author. Using AI does not rule out protection, as long as the author is a person.',
+  'How much a person must contribute was left for other cases. The Supreme Court declined to hear this one in March 2026.',
+  'When your company registers or licenses a work made with AI, who is named as its author?',
+  'Thaler v. Perlmutter, No. 23-5233, 130 F.4th 1039, ' + CA + 'District of Columbia Circuit, March 18, 2025; Supreme Court review denied, No. 25-449', [('See the Supreme Court docket', 'https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html')]),
+A('FC', 'federal-circuit-machine-learning', '2025-04-18', 'owner', 'Recentive Analytics v. Fox Corp.', 'Patents invalid',
+  'Using ordinary machine learning in a new field is not enough for a patent',
+  'Recentive owned four patents on using machine learning to plan live events and television schedules. It sued Fox, saying that Fox infringed all four.',
+  'The appeals court agreed that the patents were invalid. A patent that only applies generic machine learning to a new kind of data, without improving the machine learning itself, is not allowed.',
+  'The court said that machine learning may still lead to inventions that can be patented. The Supreme Court declined to hear the case in December 2025.',
+  'If you plan to patent an AI method, can you show what you improved in the technology itself?',
+  'Recentive Analytics, Inc. v. Fox Corp., No. 2023-2437, 134 F.4th 1205, ' + CA + 'Federal Circuit, April 18, 2025; Supreme Court review denied, No. 25-505', [('See the Supreme Court docket', 'https://www.supremecourt.gov/docket/docketfiles/html/public/25-505.html')]),
+A('FC', 'federal-circuit-ai-inventor', '2022-08-05', 'owner', 'Thaler v. Vidal', 'AI cannot be inventor',
+  'An AI system cannot be named as the inventor on a patent',
+  'Stephen Thaler filed two patent applications that named his AI system as the only inventor. The Patent Office rejected them.',
+  'The appeals court agreed with the Patent Office. Under the Patent Act, an inventor must be a human being.',
+  'The court did not decide whether a person who invents with the help of AI can get a patent.',
+  'When AI helps your engineers, do you record what each person contributed?',
+  'Thaler v. Vidal, No. 2021-2347, 43 F.4th 1207, ' + CA + 'Federal Circuit, August 5, 2022'),
+A('5', 'fifth-circuit-judge-ai-errors', '2026-10-22', 'filing', 'Jackson Federation of Teachers v. Fitch', 'New judge ordered',
+  'An appeals court took a case away from a judge after AI errors in his order',
+  'A trial judge blocked a Mississippi state law. His first order named people who were not in the case and quoted words that the law does not contain. He later said that a law clerk had used AI on a draft. The corrected order still cited a case that does not exist.',
+  'The appeals court canceled the judge’s later order, which had kept the law blocked, and sent the case to a different judge. It criticized both the invented facts and the legal reasoning.',
+  'The court did not finally decide whether the state law is valid. That is for the new judge.',
+  'If a decision in your company rests on an AI summary, could you trace each fact back to its source?',
+  'Jackson Federation of Teachers v. Fitch, No. 25-60496, ' + CA + 'Fifth Circuit, October 22, 2026'),
+A('5', 'fifth-circuit-fletcher', '2026-02-18', 'filing', 'Fletcher v. Experian Information Solutions', 'Lawyer fined $2,500',
+  'A lawyer who was not open about using AI was fined $2,500',
+  'A lawyer’s brief contained invented quotations and wrong statements. When the court first asked, she did not mention AI. She admitted using it only when asked directly.',
+  'The court fined her $2,500 and said that a more open answer would probably have led to a smaller penalty. AI can help if it is used carefully, but a lawyer must check what it produces.',
+  'The court explained that it had considered a special rule on AI and decided that the existing rules were enough.',
+  'If a customer or a court asked whether AI was used, would your people give a clear answer the first time?',
+  'Fletcher v. Experian Information Solutions, Inc., No. 25-20086, 168 F.4th 231, ' + CA + 'Fifth Circuit, February 18, 2026'),
+A('9', 'ninth-circuit-suspension', '2026-06-03', 'filing', 'Lnu v. Blanche', 'Lawyers suspended',
+  'Two lawyers were suspended for six months over invented cases and false explanations',
+  'Two lawyers filed briefs with cases that do not exist. They called the errors typing mistakes and repeatedly denied that AI could be the cause. They later accepted that staff had probably used it.',
+  'The court fined each of them $2,500 and suspended both from practice before it for six months. For two years, their firm must state in each filing there whether AI was used and name the tool. Leaving the checking to staff was no excuse.',
+  'The court said that it was not punishing the use of AI itself. What counts is that the person who signs has read the sources.',
+  'When staff or contractors use AI on work that you sign, do they have to tell you?',
+  'Lnu v. Blanche, No. 24-4790, 177 F.4th 1014, ' + CA + 'Ninth Circuit, June 3, 2026'),
+A('6', 'sixth-circuit-whiting', '2026-03-13', 'filing', 'Whiting v. City of Athens, Tennessee', 'Lawyers fined $15,000 each',
+  'Two lawyers were fined $15,000 each after refusing to explain false citations',
+  'The court found more than two dozen false citations and misstatements of fact in briefs by two lawyers. It asked who wrote them, whether AI was used and how they were checked. The lawyers did not answer, and attacked the order instead.',
+  'Each lawyer must pay $15,000. Together they must also pay the other side’s legal fees for the appeals and double its costs.',
+  'The court did not find that AI was used, because the lawyers never answered.',
+  'Could you show how a document was written and checked if someone asked?',
+  'Whiting v. City of Athens, Tennessee, Nos. 24-5918, 24-5919 and 25-5424, 170 F.4th 455, ' + CA + 'Sixth Circuit, March 13, 2026'),
+A('7', 'seventh-circuit-perez-castillo', '2026-06-01', 'filing', 'Perez-Castillo v. Blanche', 'Lawyer fined $5,000',
+  'A lawyer was fined $5,000 for signing an AI-damaged brief that he had not reviewed',
+  'A lawyer hired another lawyer to write a brief. It contained two dozen false or untraceable quotations. The writer said that ChatGPT had been used only to polish the text and had added the errors. The lawyer who hired the writer signed the brief without reviewing it. After the court warned him, he filed a second version, again without review.',
+  'The court fined the lawyer who signed $5,000, and reported the matter to the state body that disciplines lawyers. The writer received a warning.',
+  'The court said that not every misuse of AI deserves a penalty. In earlier, less serious cases it had given only a warning or no penalty.',
+  'Do you check outside contractors’ work for AI errors before you put your name on it?',
+  'Perez-Castillo v. Blanche, No. 25-1988, 177 F.4th 837, ' + CA + 'Seventh Circuit, June 1, 2026'),
+A('3', 'third-circuit-mccarthy', '2026-03-27', 'filing', 'McCarthy v. Drug Enforcement Administration', 'Lawyer reprimanded',
+  'AI summaries from a non-lawyer went into a brief unchecked, and the lawyer was reprimanded',
+  'A lawyer received AI-made summaries of eight earlier decisions from someone who is not a lawyer. He put them into his brief without checking. Seven were wrong, and one decision did not exist.',
+  'The court reprimanded him for lack of care. It was lenient partly because this was its first chance to speak about AI. It said that later violators may face any available penalty.',
+  'The court said that AI can be helpful with proper supervision. One judge wanted a harsher penalty.',
+  'Do you tell your lawyer when something you send was written by AI?',
+  'Stephen McCarthy, P.A. v. Drug Enforcement Administration, No. 24-2704, 171 F.4th 245, ' + CA + 'Third Circuit, March 27, 2026'),
+A('11', 'eleventh-circuit-akerlund', '2026-07-10', 'filing', 'Akerlund v. Atlas Air, Inc.', 'Referred for discipline',
+  'A lawyer withdrew eight invented cases, and those were not even the right ones',
+  'A lawyer’s brief relied on at least eight cases that do not exist. When the other side noticed, he withdrew eight cases. They were different ones, and they did not exist either.',
+  'The court said that handing legal work over to AI completely “is not competent”. It sent the matter to its committee on lawyer conduct.',
+  'This opinion does not set a penalty. His clients also lost the appeal, for other legal reasons.',
+  REAL,
+  'Akerlund v. Atlas Air, Inc., No. 24-11033, 181 F.4th 1200, ' + CA + 'Eleventh Circuit, July 10, 2026'),
+A('10', 'tenth-circuit-lichfield', '2026-07-27', 'filing', 'Lichfield v. Kubler', 'Warning, no penalty',
+  'Few errors, corrected late: a lawyer got a warning instead of a penalty',
+  'A brief cited one source that does not exist and misdescribed two real cases. The lawyer filed a proper correction only after judges asked about it at the hearing.',
+  'The court gave no penalty, because the errors were fewer than in an earlier case. It said that such errors should be corrected openly and without being asked.',
+  'The court assumed that AI caused the errors. It did not establish it.',
+  'If you find an AI error in something already sent, who decides how to correct it?',
+  'Lichfield v. Kubler, No. 25-4135, 183 F.4th 1248, ' + CA + 'Tenth Circuit, July 27, 2026'),
+A('1', 'first-circuit-molina-diaz', '2026-11-24', 'filing', 'Molina-Diaz v. Blanche', 'Training ordered',
+  'A lawyer who admitted AI errors was sent to training',
+  'A brief cited cases that appeared not to exist. The lawyer accepted responsibility and said that she had not checked what AI research had given her.',
+  'The court ordered her to take courses on citations, honesty toward the court and the responsible use of AI, and to prove it within 90 days.',
+  'This is a short order about one lawyer. It does not forbid the use of AI.',
+  'Have the people who use AI in your company been trained to check it?',
+  'Molina-Diaz v. Blanche, No. 25-2091, ' + CA + 'First Circuit, order of November 24, 2026'),
+A('4', 'fourth-circuit-nwaubani', '2026-03-11', 'filing', 'In re Nwaubani', 'Public warning',
+  'Invented cases break the rules whether or not AI wrote them',
+  'A lawyer cited three cases that do not exist, and said that he had meant to cite others.',
+  'The court gave him a public warning. It did not need to find out whether AI was used, because filing a brief with invented cases is wrong “no matter how it is done”.',
+  'The opinion is unpublished, which means that it does not bind other courts in the circuit.',
+  REAL,
+  'In re Nwaubani, No. 25-9517, 2026 WL 687194, ' + CA + 'Fourth Circuit, March 11, 2026 (unpublished)'),
+A('8', 'eighth-circuit-american-tripoli', '2026-08-07', 'filing', 'MOSenecaManufacturer, LLC v. Federal Mine Safety and Health Review Commission', 'Appeal dismissed',
+  'A company cited cases that nobody could find, and its case was thrown out',
+  'A mining company, called American Tripoli in the opinion, cited two cases in a dispute before a federal safety agency. The agency could not find them and asked for copies. The company did not provide them.',
+  'The agency concluded that the cases were fabricated and closed the matter. The appeals court then dismissed the company’s appeal because its request did not name the decision it wanted reviewed.',
+  'Nobody established that AI was used. At the hearing, the company’s lawyer only guessed that the cases were “AI hallucinations”.',
+  REAL,
+  'MOSenecaManufacturer, LLC v. Federal Mine Safety and Health Review Commission, No. 25-1349, 186 F.4th 515, ' + CA + 'Eighth Circuit, August 7, 2026'),
+]
+for e in ENTRIES:
+    if e['slug'] == 'rule-tenth-circuit':
+        e['appeals'] = True
 ENTRIES.sort(key=lambda e: e['date'] + ('-00' if len(e['date']) == 7 else ''), reverse=True)
 assert len({e['slug'] for e in ENTRIES}) == len(ENTRIES)
 assert all(e['slug'] in CITE for e in ENTRIES if e['kind'] == 'ruling')
 MAP = json.loads((Path(__file__).parent / 'states.json').read_text())
-CIRC = json.loads((Path(__file__).parent / 'circuits.json').read_text())  # federal circuit: [states, outline]
-CNAME = {'1': 'First', '2': 'Second', '3': 'Third', '4': 'Fourth', '5': 'Fifth', '6': 'Sixth', '7': 'Seventh', '8': 'Eighth', '9': 'Ninth', '10': 'Tenth', '11': 'Eleventh', 'DC': 'D.C.', 'FC': 'Federal'}
-ALSO = {'1': ', Puerto Rico', '3': ', U.S. Virgin Islands', '9': ', Guam, Northern Mariana Islands'}
 CPOS = {'1': (872, 62), '2': (846, 166), '3': (811, 235), '4': (818, 310), '5': (470, 462), '6': (723, 258), '7': (619, 272), '8': (475, 190), '9': (140, 236), '10': (318, 290), '11': (715, 440)}
 SMALL = ['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC']
 OFF = {'FL': (14, 2), 'LA': (-8, 2), 'MI': (10, 18), 'ID': (0, 18), 'CA': (-6, 0), 'KY': (6, 3), 'VA': (8, 4), 'WV': (-4, 6), 'NY': (6, -2), 'HI': (-22, -22), 'OK': (14, 0), 'MN': (-6, 0), 'IL': (0, -6), 'AK': (8, -8)}
 
 
 def circuit(e):
-    return next(c for c, (st, _) in CIRC.items() if e['states'][0] in st) if e['level'] == 'federal' else ''
+    return e.get('circ') or (next(c for c, (st, _) in CIRC.items() if e['states'][0] in st) if e['level'] == 'federal' else '')
 
 
 def cname(c):
     return CNAME[c] + ' Circuit'
+
+
+def area(c):
+    return ', '.join(NAMES[s] for s in CIRC[c][0]) + ALSO.get(c, '') if c in CIRC else 'certain subjects, such as patents, for the whole country'
 
 
 def order(c):
@@ -339,7 +479,7 @@ def csvg():
 
 
 def place(e):
-    st = ", ".join(NAMES[s] for s in e["states"])
+    st = 'Appeals court' if e.get('appeals') else ", ".join(NAMES[s] for s in e["states"])
     return f'<span>{cname(circuit(e))}</span><span>{st}</span>' if e['level'] == 'federal' else f'<span>{st}</span>'
 
 
@@ -369,7 +509,7 @@ def tag(e):
 
 
 def card(e):
-    return (f'<li class="entry" data-level="{e["level"]}" data-topic="{e["topic"]}" data-states="{" ".join(e["states"])}" data-circuit="{circuit(e)}"><a href="ruling-{e["slug"]}.html">'
+    return (f'<li class="entry" data-level="{e["level"]}" data-topic="{e["topic"]}" data-states="{" ".join(e["states"])}" data-circuit="{circuit(e)}" data-court="{'appeals' if e.get('appeals') else 'trial' if e['level'] == 'federal' else ''}"><a href="ruling-{e["slug"]}.html">'
             f'<p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p><h3>{e["head"]}</h3>'
             f'<p class="sub"><strong>{e["result"]}.</strong> {TOPICS[e["topic"]][0]}. {e["case"]}.</p></a></li>')
 
@@ -379,15 +519,15 @@ def index():
     opts = ''.join(f'<option value="{a}">{n}</option>' for a, n in sorted(NAMES.items(), key=lambda x: x[1]))
     copts = ''.join(f'<option value="{c}">{cname(c)}</option>' for c in CNAME)
     return f'''<section class="band maphead"><div class="wrap"><h1>AI in U.S. courts: where the rulings stand</h1>
-<p class="lede">Federal and state decisions on AI chats, confidential files, experts, court filings and ownership, explained in plain English for people who run companies.</p>
+<p class="lede">Federal and state decisions on AI chats, confidential files, experts, court filings, copyright and patents, explained in plain English for people who run companies.</p>
 <p class="hint">{len(ENTRIES)} entries, last updated {UPDATED}.</p></div></section>
 <section class="band white mapband" id="rulings"><div class="wrap">
 <div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="federal" aria-pressed="true">Federal courts, by circuit</button><button type="button" data-level="state" aria-pressed="false">State courts, by state</button></div>
 <label class="pick" data-view="federal">Circuit <select id="circuit"><option value="">All circuits</option>{copts}</select></label><label class="pick" data-view="state" hidden>State <select id="state"><option value="">All states</option>{opts}</select></label>
-<div class="chips" role="group" aria-label="Topic"><button type="button" data-topic="" aria-pressed="true">All topics</button>{chips}</div></div>
+<div class="seg" role="group" aria-label="Kind of federal court" data-view="federal"><button type="button" data-court="" aria-pressed="true">All federal courts</button><button type="button" data-court="appeals" aria-pressed="false">Appeals courts only</button></div><div class="chips" role="group" aria-label="Topic"><button type="button" data-topic="" aria-pressed="true">All topics</button>{chips}</div></div>
 <div class="maprow"><div class="mapbox"><div data-view="federal">{csvg()}<p class="hint">Darker circuits have more entries here. A pale circuit has none in our list, which does not mean it has no rule. The Federal Circuit is not a region: it hears certain appeals, such as patent cases, from the whole country.</p></div><div data-view="state" hidden>{svg()}<p class="hint">Darker states have more entries here. A pale state has none in our list, which does not mean it has no rule.</p></div></div>
 <div class="listbox"><p id="count" class="count" role="status"></p><button type="button" id="clear" class="linkish" hidden>Show everything</button><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>
-<section class="band"><div class="wrap split"><div><h2>Federal or state?</h2></div><div><p>The United States has two court systems. Each state has its own courts, with their own rules. Federal courts sit in every state too, and they are grouped into circuits. Eleven numbered circuits and the D.C. Circuit each cover a region. The Federal Circuit covers certain subjects for the whole country.</p><p>Each circuit has one appeals court. What it decides in a published opinion binds the federal trial courts in its region. A single trial judge’s decision does not bind other judges.</p><p>Nearly all the federal entries here come from trial-level judges. They show how courts within a circuit are thinking, not what the circuit’s appeals court has decided. Each entry names the court it came from.</p></div></div></section>
+<section class="band"><div class="wrap split"><div><h2>Federal or state?</h2></div><div><p>The United States has two court systems. Each state has its own courts, with their own rules. Federal courts sit in every state too, and they are grouped into circuits. Eleven numbered circuits and the D.C. Circuit each cover a region. The Federal Circuit covers certain subjects for the whole country.</p><p>Each circuit has one appeals court. What it decides in a published opinion binds the federal trial courts in its region. A single trial judge’s decision does not bind other judges.</p><p>Entries marked “Appeals court” come from a circuit’s appeals court. The other federal entries come from trial-level judges and show how courts within a circuit are thinking. Each entry names the court it came from.</p></div></div></section>
 <section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Many individual judges have their own requirements that are not listed.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing or out of date? <a href="contact.html">Tell us</a>.</p></div></div></section>
 <section class="cta"><div class="wrap"><h2>One new ruling at a time</h2><p>We post new rulings on LinkedIn and add them here.</p><a class="btn" href="https://www.linkedin.com/company/botformed/" rel="noopener">Follow Botformed on LinkedIn</a></div></section>'''
 
@@ -398,8 +538,8 @@ def detail(e, share):
     more_title = 'More on this topic' if more else 'Newest rulings'
     more = more or [x for x in ENTRIES if x is not e and x['kind'] == 'ruling'][:3]
     return f'''<article class="wrap prose page-top ruling"><p class="back"><a href="ai-rulings.html">All rulings and the map</a></p><p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p>
-<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({", ".join(NAMES[s] for s in CIRC[circuit(e)][0])}{ALSO.get(circuit(e), "")})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>
-<h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{"What the judge decided" if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p><h2>What to keep in mind</h2><p>{e["open"]}</p>
+<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>
+<h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{("What the court decided" if e.get("appeals") else "What the judge decided") if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p><h2>What to keep in mind</h2><p>{e["open"]}</p>
 <div class="askbox"><h2>A question for your company</h2><p>{e["ask"]}</p></div>
 <h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="hint">Checked {UPDATED}. This page is general information, not legal advice. Courts change their rules and decisions can be reversed.</p>{share}
 <h2>{more_title}</h2><ul class="entries">{''.join(card(x) for x in more)}</ul></article>'''
@@ -407,6 +547,6 @@ def detail(e, share):
 
 def add(pages, share):
     share = share.replace('this guide', 'this page')
-    pages['ai-rulings'] = dict(hold=True, title='AI in U.S. courts: map of rulings', desc='A plain-English map of federal and state rulings and rules on AI chats, confidential files, experts, court filings and ownership.', body=index())
+    pages['ai-rulings'] = dict(hold=True, title='AI in U.S. courts: map of rulings', desc='A plain-English map of federal and state rulings and rules on AI chats, confidential files, experts, court filings, copyright and patents.', body=index())
     for e in ENTRIES:
         pages['ruling-' + e['slug']] = dict(hold=True, title=e['head'], desc=f'{e["court"]}, {day(e)}. {e["result"]}. Explained in plain English.', body=detail(e, share))

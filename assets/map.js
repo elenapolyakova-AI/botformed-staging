@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var items = [].slice.call(document.querySelectorAll('#rulings .entry'));
-  var f = { level: location.hash === '#states' ? 'state' : 'federal', topic: '', place: '' };
+  var f = { level: location.hash === '#states' ? 'state' : 'federal', topic: '', place: '', court: '' };
   var V = { federal: { pick: document.getElementById('circuit'), map: '#cmap' }, state: { pick: document.getElementById('state'), map: '#map' } };
   var count = document.getElementById('count'), clear = document.getElementById('clear');
   Object.keys(V).forEach(function (k) {
@@ -17,11 +17,12 @@
       });
     });
   });
+  function key(b) { return 'level' in b.dataset ? 'level' : 'court' in b.dataset ? 'court' : 'topic'; }
   function places(e) { return (f.level === 'federal' ? e.dataset.circuit : e.dataset.states).split(' '); }
   function draw() {
     var v = V[f.level], n = {}, shown = 0;
     items.forEach(function (e) {
-      var ok = e.dataset.level === f.level && (!f.topic || e.dataset.topic === f.topic), p = places(e);
+      var ok = e.dataset.level === f.level && (!f.topic || e.dataset.topic === f.topic) && (!f.court || e.dataset.court === f.court), p = places(e);
       e.hidden = !(ok && (!f.place || p.indexOf(f.place) >= 0));
       if (!e.hidden) shown++;
       if (ok) p.forEach(function (s) { n[s] = (n[s] || 0) + 1; });
@@ -34,23 +35,23 @@
     });
     document.querySelectorAll('[data-view]').forEach(function (b) { b.hidden = b.dataset.view !== f.level; });
     document.querySelectorAll('.controls button').forEach(function (b) {
-      var k = 'level' in b.dataset ? 'level' : 'topic';
+      var k = key(b);
       b.setAttribute('aria-pressed', String(b.dataset[k] === f[k]));
     });
     v.pick.value = f.place;
-    var where = f.place ? ' for ' + (f.level === 'federal' ? 'the ' : '') + v.name[f.place] : f.level === 'federal' ? ' from federal courts' : ' from the states';
+    var where = f.place ? ' for ' + (f.level === 'federal' ? 'the ' : '') + v.name[f.place] : f.level === 'federal' ? (f.court ? ' from federal appeals courts' : ' from federal courts') : ' from the states';
     count.textContent = shown ? shown + (shown === 1 ? ' entry' : ' entries') + where + ', newest first'
       : 'Nothing in our list' + where + ' with these choices. That does not mean there is no rule.';
-    clear.hidden = !(f.topic || f.place);
+    clear.hidden = !(f.topic || f.place || f.court);
   }
   document.querySelector('.controls').hidden = false;
   document.querySelectorAll('.controls button').forEach(function (b) {
     b.addEventListener('click', function () {
-      var k = 'level' in b.dataset ? 'level' : 'topic';
-      if (k === 'level' && f.level !== b.dataset.level) f.place = '';
+      var k = key(b);
+      if (k === 'level' && f.level !== b.dataset.level) f.place = f.court = '';
       f[k] = b.dataset[k]; draw();
     });
   });
-  clear.addEventListener('click', function () { f.topic = f.place = ''; draw(); });
+  clear.addEventListener('click', function () { f.topic = f.place = f.court = ''; draw(); });
   draw();
 })();
