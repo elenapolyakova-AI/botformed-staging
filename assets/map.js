@@ -1,57 +1,101 @@
-/* The AI rulings map: filters the list on this page. Nothing is sent anywhere. */
+/* The AI rulings map: highlights a circuit or state and filters the list on this page. Nothing is sent anywhere. */
 (function () {
   'use strict';
-  var items = [].slice.call(document.querySelectorAll('#rulings .entry'));
-  var f = { level: location.hash === '#states' ? 'state' : 'federal', topic: '', place: '', court: '' };
-  var V = { federal: { pick: document.getElementById('circuit'), map: '#cmap' }, state: { pick: document.getElementById('state'), map: '#map' } };
-  var count = document.getElementById('count'), clear = document.getElementById('clear');
-  Object.keys(V).forEach(function (k) {
-    var v = V[k];
-    v.shapes = [].slice.call(document.querySelectorAll(v.map + ' [data-s]')); v.name = {};
-    [].forEach.call(v.pick.options, function (o) { v.name[o.value] = o.text; });
-    v.pick.addEventListener('change', function () { f.place = v.pick.value; draw(); });
-    v.shapes.forEach(function (s) {
-      s.addEventListener('click', function () {
-        f.place = f.place === s.dataset.s ? '' : s.dataset.s; draw();
-        if (window.innerWidth < 1061) count.scrollIntoView({ block: 'start' });
-      });
-    });
-  });
-  function key(b) { return 'level' in b.dataset ? 'level' : 'court' in b.dataset ? 'court' : 'topic'; }
-  function places(e) { return (f.level === 'federal' ? e.dataset.circuit : e.dataset.states).split(' '); }
-  function draw() {
-    var v = V[f.level], n = {}, shown = 0;
-    items.forEach(function (e) {
-      var ok = e.dataset.level === f.level && (!f.topic || e.dataset.topic === f.topic) && (!f.court || e.dataset.court === f.court), p = places(e);
-      e.hidden = !(ok && (!f.place || p.indexOf(f.place) >= 0));
-      if (!e.hidden) shown++;
-      if (ok) p.forEach(function (s) { n[s] = (n[s] || 0) + 1; });
-    });
-    v.shapes.forEach(function (s) {
-      var k = n[s.dataset.s] || 0, t = s.querySelector('title');
-      s.setAttribute('data-n', k > 3 ? 3 : k > 1 ? 2 : k);
-      s.classList.toggle('on', s.dataset.s === f.place);
-      if (t) t.textContent = v.name[s.dataset.s] + ': ' + k + (k === 1 ? ' entry' : ' entries');
-    });
-    document.querySelectorAll('[data-view]').forEach(function (b) { b.hidden = b.dataset.view !== f.level; });
-    document.querySelectorAll('.controls button').forEach(function (b) {
-      var k = key(b);
-      b.setAttribute('aria-pressed', String(b.dataset[k] === f[k]));
-    });
-    v.pick.value = f.place;
-    var where = f.place ? ' for ' + (f.level === 'federal' ? 'the ' : '') + v.name[f.place] : f.level === 'federal' ? (f.court ? ' from federal appeals courts' : ' from federal courts') : ' from the states';
-    count.textContent = shown ? shown + (shown === 1 ? ' entry' : ' entries') + where + ', newest first'
-      : 'Nothing in our list' + where + ' with these choices. That does not mean there is no rule.';
-    clear.hidden = !(f.topic || f.place || f.court);
+  function $(id) { return document.getElementById(id); }
+  function all(q) { return [].slice.call(document.querySelectorAll(q)); }
+  var items = all('#rulings .entry'), map = $('map'), box = $('mapbox'), pick = $('state'), shapes = all('#map [data-st], #map .pill, #map [data-o]');
+  var name = {}, circ = {}, of = {};
+  [].forEach.call(pick.options, function (o) { if (o.value) name[o.value] = o.text; });
+  all('#circs button').forEach(function (b) { circ[b.dataset.c] = b; });
+  all('#map .p').forEach(function (p) { of[p.dataset.st] = p.dataset.c; });
+  var f = { level: 'federal', c: '', st: '', topic: '', court: '' };
+
+  function fromHash() {
+    var m = /^#(circuit|state)-([A-Z0-9]+)$/.exec(location.hash);
+    if (location.hash === '#states') f.level = 'state';
+    else if (m && m[1] === 'circuit' && circ[m[2]]) { f.level = 'federal'; f.c = m[2]; f.st = ''; }
+    else if (m && m[1] === 'state' && name[m[2]]) { f.level = 'state'; f.st = m[2]; f.c = of[m[2]]; }
   }
-  document.querySelector('.controls').hidden = false;
-  document.querySelectorAll('.controls button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = key(b);
-      if (k === 'level' && f.level !== b.dataset.level) f.place = f.court = '';
-      f[k] = b.dataset[k]; draw();
+  function plural(n) { return n + (n === 1 ? ' entry' : ' entries'); }
+  function the(c) { return 'the ' + circ[c].dataset.name; }
+  function has(e, level, place) { return e.dataset.level === level && (level === 'federal' ? e.dataset.circuit === place : e.dataset.states.split(' ').indexOf(place) >= 0); }
+  function fits(e) { return (!f.topic || e.dataset.topic === f.topic) && (f.level === 'state' || !f.court || e.dataset.court === f.court); }
+  function count(level, place, filtered) { return items.filter(function (e) { return has(e, level, place) && (!filtered || fits(e)); }).length; }
+
+  function draw() {
+    var fed = f.level === 'federal', place = fed ? f.c : f.st, shown = 0;
+    box.className = 'mapbox v-' + f.level;
+    items.forEach(function (e) {
+      e.hidden = !(e.dataset.level === f.level && fits(e) && (!place || has(e, f.level, place)));
+      if (!e.hidden) shown++;
     });
+    map.classList.toggle('picked', !!place && place !== 'FC');
+    shapes.forEach(function (s) {
+      var c = s.dataset.c || s.dataset.o, st = s.dataset.st, t = s.querySelector('title');
+      s.classList.toggle('on', !!place && (fed ? c === place || place === 'FC' : st === place));
+      s.classList.toggle('mine', fed && !!st && st === f.st);
+      if (st) { var n = count('state', st, true); s.setAttribute('data-n', n > 1 ? 2 : n); }
+      if (t) t.textContent = !st ? circ[c].dataset.name : fed ? name[st] + ', ' + circ[c].dataset.name : name[st] + ': ' + plural(count('state', st, true));
+    });
+    Object.keys(circ).forEach(function (c) {
+      circ[c].setAttribute('aria-pressed', String(c === f.c));
+      circ[c].querySelector('span').textContent = count('federal', c, true);
+      circ[c].title = circ[c].dataset.name + ': ' + plural(count('federal', c, true));
+    });
+    all('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.level === f.level)); });
+    pick.value = f.st; $('topic').value = f.topic; $('court').value = f.court; $('courtbox').hidden = $('circs').hidden = !fed;
+
+    $('sel').classList.toggle('has', !!place);
+    var title, text, other = '';
+    if (!place) {
+      title = fed ? 'Choose a circuit' : 'Choose a state';
+      text = fed ? 'Federal courts are grouped into regions called circuits. Click any state or territory to light up its circuit.' : 'Click any state or territory to light it up and see what its own courts have said about AI.';
+    } else if (fed) {
+      title = (f.st ? name[f.st] + ': ' : '') + circ[place].dataset.name;
+      text = 'Covers ' + circ[place].dataset.area + '.';
+      if (f.st) other = 'See ' + name[f.st] + '’s own courts (' + count('state', f.st) + ')';
+    } else {
+      title = name[place];
+      text = (shown ? plural(shown) + ' from its own courts.' : 'Nothing in our list from its own courts. That does not mean there is no rule.') + ' Its federal courts belong to ' + the(of[place]) + '.';
+      other = 'See ' + the(of[place]) + ' (' + count('federal', of[place]) + ')';
+    }
+    $('seltitle').textContent = title; $('seltext').textContent = text;
+    $('other').hidden = !other; $('other').textContent = other;
+    $('clear').hidden = !place;
+    $('godown').hidden = !place || !shown; $('godown').textContent = 'Read ' + (shown === 1 ? 'the entry' : 'the ' + shown + ' entries') + ' below';
+    $('maphint').textContent = fed ? 'Each button shows how many entries we have. Islands and Alaska are not drawn to scale.' : 'Darker states have more entries here. A pale state has none in our list, which does not mean it has no rule.';
+    var where = !place ? (fed ? ' from federal courts' : ' from the states') : ' for ' + (fed ? the(place) : name[place]);
+    $('count').textContent = shown ? plural(shown) + where + ', newest first' : 'Nothing in our list' + where + ' with these choices. That does not mean there is no rule.';
+    document.querySelector('.entries').scrollTop = 0;
+    history.replaceState(null, '', place ? '#' + (fed ? 'circuit-' : 'state-') + place : location.pathname + location.search + (fed ? '' : '#states'));
+  }
+  /* keep the highlighted map on the screen */
+  function show() {
+    var r = map.getBoundingClientRect(), h = window.innerHeight, wide = window.innerWidth > 1060;
+    if (r.top < 0 || r.bottom > h) (wide ? $('circs').hidden ? box : $('circs') : $('sel')).scrollIntoView({ block: 'start' });
+  }
+  function choose(st, c) {
+    var same = f.level === 'federal' ? f.c === c && f.st === st : f.st === st;
+    f.st = same ? '' : st; f.c = same ? '' : c || of[st] || ''; draw(); show();
+  }
+  function hot(t, on) {
+    var c = t.dataset.c, st = t.dataset.st;
+    shapes.forEach(function (s) { if (f.level === 'federal' ? s.dataset.c === c : s.dataset.st === st) s.classList.toggle('hot', on); });
+  }
+  all('#map .p, #map .pill').forEach(function (s) {
+    s.addEventListener('click', function () { choose(s.dataset.st || '', s.dataset.c); });
+    s.addEventListener('mouseenter', function () { hot(s, true); });
+    s.addEventListener('mouseleave', function () { hot(s, false); });
   });
-  clear.addEventListener('click', function () { f.topic = f.place = f.court = ''; draw(); });
-  draw();
+  Object.keys(circ).forEach(function (c) { circ[c].addEventListener('click', function () { var same = f.c === c; f.st = ''; f.c = same ? '' : c; draw(); show(); }); });
+  pick.addEventListener('change', function () { f.st = pick.value; f.c = of[f.st] || ''; draw(); show(); });
+  ['topic', 'court'].forEach(function (k) { $(k).addEventListener('change', function () { f[k] = $(k).value; draw(); }); });
+  function level(l) { f.level = l; if (l === 'state' && !f.st) f.c = ''; draw(); }
+  all('.seg button').forEach(function (b) { b.addEventListener('click', function () { level(b.dataset.level); }); });
+  $('other').addEventListener('click', function () { level(f.level === 'federal' ? 'state' : 'federal'); });
+  $('clear').addEventListener('click', function () { f.c = f.st = ''; draw(); });
+  $('godown').addEventListener('click', function (ev) { ev.preventDefault(); $('list').scrollIntoView(); });
+  window.addEventListener('hashchange', function () { fromHash(); draw(); });
+  document.querySelector('.controls').hidden = false;
+  fromHash(); draw();
 })();

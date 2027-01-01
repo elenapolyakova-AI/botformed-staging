@@ -37,7 +37,7 @@ TOPICS = {
     'filing': ('Court filings', 'May AI be used to write what is filed in court, and must anyone be told?'),
     'owner': ('Copyright and patents', 'Who owns what the AI made, and what may it learn from?'),
 }
-NAMES = dict(AL='Alabama', AK='Alaska', AZ='Arizona', AR='Arkansas', CA='California', CO='Colorado', CT='Connecticut', DE='Delaware', DC='District of Columbia', FL='Florida', GA='Georgia', HI='Hawaii', ID='Idaho', IL='Illinois', IN='Indiana', IA='Iowa', KS='Kansas', KY='Kentucky', LA='Louisiana', ME='Maine', MD='Maryland', MA='Massachusetts', MI='Michigan', MN='Minnesota', MS='Mississippi', MO='Missouri', MT='Montana', NE='Nebraska', NV='Nevada', NH='New Hampshire', NJ='New Jersey', NM='New Mexico', NY='New York', NC='North Carolina', ND='North Dakota', OH='Ohio', OK='Oklahoma', OR='Oregon', PA='Pennsylvania', RI='Rhode Island', SC='South Carolina', SD='South Dakota', TN='Tennessee', TX='Texas', UT='Utah', VT='Vermont', VA='Virginia', WA='Washington', WV='West Virginia', WI='Wisconsin', WY='Wyoming')
+NAMES = dict(AL='Alabama', AK='Alaska', AZ='Arizona', AR='Arkansas', CA='California', CO='Colorado', CT='Connecticut', DE='Delaware', DC='District of Columbia', FL='Florida', GA='Georgia', HI='Hawaii', ID='Idaho', IL='Illinois', IN='Indiana', IA='Iowa', KS='Kansas', KY='Kentucky', LA='Louisiana', ME='Maine', MD='Maryland', MA='Massachusetts', MI='Michigan', MN='Minnesota', MS='Mississippi', MO='Missouri', MT='Montana', NE='Nebraska', NV='Nevada', NH='New Hampshire', NJ='New Jersey', NM='New Mexico', NY='New York', NC='North Carolina', ND='North Dakota', OH='Ohio', OK='Oklahoma', OR='Oregon', PA='Pennsylvania', RI='Rhode Island', SC='South Carolina', SD='South Dakota', TN='Tennessee', TX='Texas', UT='Utah', VT='Vermont', VA='Virginia', WA='Washington', WV='West Virginia', WI='Wisconsin', WY='Wyoming', PR='Puerto Rico', VI='U.S. Virgin Islands', GU='Guam', MP='Northern Mariana Islands')
 
 
 def R(slug, day, level, states, topic, court, case, result, head, what, decided, open_, ask, src, kind='ruling'):
@@ -301,16 +301,16 @@ Q('rule-new-jersey', '2024-01-24', 'state', 'NJ', 'Supreme Court of New Jersey',
   [('Read the notice', 'https://www.njcourts.gov/sites/default/files/notices/2024/01/n240125a.pdf')]),
 ]
 
-CIRC = json.loads((Path(__file__).parent / 'circuits.json').read_text())  # federal circuit: [states, outline]
+GEO = json.loads((Path(__file__).parent / 'geo.json').read_text())  # map shapes, made by make_geo.py
+CIRC = GEO['circuits']  # federal circuit: its states and territories
 CNAME = {'1': 'First', '2': 'Second', '3': 'Third', '4': 'Fourth', '5': 'Fifth', '6': 'Sixth', '7': 'Seventh', '8': 'Eighth', '9': 'Ninth', '10': 'Tenth', '11': 'Eleventh', 'DC': 'D.C.', 'FC': 'Federal'}
-ALSO = {'1': ', Puerto Rico', '3': ', U.S. Virgin Islands', '9': ', Guam, Northern Mariana Islands'}
 
 
 def A(circ, slug, day, topic, case, result, head, what, decided, open_, ask, cite, src=()):
     """A decision by a federal appeals court. circ is a key of CNAME."""
     CITE[slug] = cite
     e = R(slug, day, 'federal', '', topic, 'U.S. Court of Appeals, ' + CNAME[circ] + ' Circuit', case, result, head, what, decided, open_, ask, list(src))
-    return dict(e, circ=circ, states=CIRC[circ][0] if circ in CIRC else [], appeals=True)
+    return dict(e, circ=circ, states=CIRC.get(circ, []), appeals=True)
 
 
 CA = 'United States Court of Appeals for the '
@@ -442,14 +442,16 @@ for e in ENTRIES:
 ENTRIES.sort(key=lambda e: e['date'] + ('-00' if len(e['date']) == 7 else ''), reverse=True)
 assert len({e['slug'] for e in ENTRIES}) == len(ENTRIES)
 assert all(e['slug'] in CITE for e in ENTRIES if e['kind'] == 'ruling')
-MAP = json.loads((Path(__file__).parent / 'states.json').read_text())
-CPOS = {'1': (872, 62), '2': (846, 166), '3': (811, 235), '4': (818, 310), '5': (470, 462), '6': (723, 258), '7': (619, 272), '8': (475, 190), '9': (140, 236), '10': (318, 290), '11': (715, 440)}
 SMALL = ['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC']
-OFF = {'FL': (14, 2), 'LA': (-8, 2), 'MI': (10, 18), 'ID': (0, 18), 'CA': (-6, 0), 'KY': (6, 3), 'VA': (8, 4), 'WV': (-4, 6), 'NY': (6, -2), 'HI': (-22, -22), 'OK': (14, 0), 'MN': (-6, 0), 'IL': (0, -6), 'AK': (8, -8)}
+OFF = {'FL': (14, 2), 'LA': (-8, 2), 'MI': (10, 18), 'ID': (0, 18), 'CA': (-6, 0), 'KY': (6, 3), 'VA': (8, 4), 'WV': (-4, 6), 'NY': (6, -2), 'OK': (14, 0), 'MN': (-6, 0), 'IL': (0, -6), 'AK': (8, -8)}
+PILL = {'1': (1005, 105), '2': (938, 222), '3': (915, 266), '4': (908, 345), '5': (436, 520), '6': (712, 298), '7': (640, 322), '8': (500, 205), '9': (150, 204), '10': (322, 352), '11': (703, 476)}
+TINT = {'1': 'c', '2': 'a', '3': 'd', '4': 'c', '5': 'd', '6': 'b', '7': 'a', '8': 'c', '9': 'a', '10': 'b', '11': 'a', 'DC': 'b'}
+TERR = {'HI': (0, 'Hawaii'), 'GU': (212, 'Guam'), 'MP': (424, 'N. Mariana Islands'), 'PR': (636, 'Puerto Rico'), 'VI': (848, 'U.S. Virgin Islands')}  # shown in boxes
+OF = {a: c for c, st in CIRC.items() for a in st}  # state or territory: its circuit
 
 
 def circuit(e):
-    return e.get('circ') or (next(c for c, (st, _) in CIRC.items() if e['states'][0] in st) if e['level'] == 'federal' else '')
+    return e.get('circ') or (OF[e['states'][0]] if e['level'] == 'federal' else '')
 
 
 def cname(c):
@@ -457,25 +459,60 @@ def cname(c):
 
 
 def area(c):
-    return ', '.join(NAMES[s] for s in CIRC[c][0]) + ALSO.get(c, '') if c in CIRC else 'certain subjects, such as patents, for the whole country'
+    if c not in CIRC:
+        return 'certain subjects, such as patents, for the whole country'
+    n = [('the ' if a in ('DC', 'VI', 'MP') else '') + NAMES[a] for a in CIRC[c]]
+    return ', '.join(n[:-1]) + ' and ' + n[-1] if len(n) > 1 else n[0]
 
 
 def order(c):
     return f'{c}{"th" if c not in "123" else ["st", "nd", "rd"][int(c) - 1]}'
 
 
-def csvg():
-    o = '<svg id="cmap" viewBox="0 0 975 610" role="group" aria-label="Map of the federal circuits. Choose a circuit to see its entries.">'
-    for c, (st, d) in CIRC.items():
-        if c != 'DC':
-            o += f'<path class="st" data-s="{c}" d="{d}"><title>{cname(c)}</title></path>'
-    o += '<g class="inner">' + ''.join(f'<path d="{d}"/>' for d, _ in MAP.values()) + '</g>'
-    o += '<g class="outer">' + ''.join(f'<path d="{d}"/>' for c, (_, d) in CIRC.items() if c != 'DC') + '</g>'
-    for c, (x, y) in CPOS.items():
-        o += f'<text class="lb big" x="{x}" y="{y}">{order(c)}</text>'
-    for c, y, w in (('DC', 424, 'D.C.'), ('FC', 474, 'Federal')):
-        o += f'<g class="sm" data-s="{c}"><title>{cname(c)}</title><rect x="861" y="{y}" width="110" height="42" rx="5"/><text x="916" y="{y + 28}">{w}</text></g>'
+def svg():
+    o = '<svg id="map" viewBox="0 0 1050 735" role="group" aria-label="Map of the United States and its territories. Choose a state to see its entries.">'
+    def at(a):
+        return f'class="p t-{TINT[OF[a]]}" data-st="{a}" data-c="{OF[a]}"'
+    for a, (x, label) in TERR.items():
+        o += f'<g {at(a)}><title></title><rect class="box" x="{x}" y="628" width="200" height="100" rx="8"/><path class="st" d="{GEO["shape"][a]}"/><text class="tn" x="{x + 100}" y="653">{label}</text></g>'
+    for a in NAMES:
+        if a not in TERR:
+            o += f'<path {at(a).replace("p t-", "p st t-")} d="{GEO["shape"][a]}"><title></title></path>'
+    o += '<g class="outer">' + ''.join(f'<path data-o="{c}" d="{d}"/>' for c, d in GEO['outline'].items()) + '</g>'
+    for a in NAMES:
+        if a not in SMALL and a not in TERR:
+            (x, y), (dx, dy) = GEO['label'][a], OFF.get(a, (0, 0))
+            o += f'<text class="ab" data-st="{a}" data-c="{OF[a]}" x="{x + dx}" y="{y + dy + 5}">{a}</text>'
+    for i, a in enumerate(SMALL):
+        y = 200 + i * 34
+        o += f'<g {at(a)}><title></title><rect class="st" x="988" y="{y}" width="56" height="29" rx="5"/><text x="1016" y="{y + 20}">{a}</text></g>'
+    for c, (x, y) in PILL.items():
+        o += f'<g class="pill" data-c="{c}"><title></title><rect x="{x - 29}" y="{y - 17}" width="58" height="34" rx="17"/><text x="{x}" y="{y + 7}">{order(c)}</text></g>'
     return o + '</svg>'
+
+
+def locator(e):
+    """Small still map on a ruling's page: where the court sits."""
+    c = circuit(e)
+    on = set(NAMES) if c == 'FC' else set(CIRC[c]) if c else set(e['states'])
+    own = set(e['states']) if c and not e.get('appeals') else set()
+    what = cname(c) if c else ', '.join(NAMES[a] for a in e['states'])
+    if own:
+        what += ', with ' + ', '.join(NAMES[a] for a in e['states']) + ' darker'
+    o = f'<svg class="loc" viewBox="0 0 1050 735" role="img" aria-label="Map: {what} highlighted">'
+    for a, d in GEO['rough'].items():
+        if a not in TERR or a in on:
+            o += f'<path class="{"own" if a in own else "on" if a in on else "off"}" d="{d}"/>'
+            if a in TERR:
+                o += f'<text x="{TERR[a][0] + 100}" y="652">{TERR[a][1]}</text>'
+    if on == {'DC'}:
+        o += f'<circle class="ring" cx="{GEO["label"]["DC"][0]}" cy="{GEO["label"]["DC"][1]}" r="16"/>'
+    return o + f'</svg><p class="hint loccap">{"Highlighted: " + what + "."}</p>'
+
+
+def spot(e):
+    """Link back to the map with this court's place selected."""
+    return 'ai-rulings.html#' + ('circuit-' + circuit(e) if e['level'] == 'federal' else 'state-' + e['states'][0])
 
 
 def place(e):
@@ -490,20 +527,6 @@ def day(e):
     return f'{d:%B} {d.day}, {d.year}'
 
 
-def svg():
-    o = '<svg id="map" viewBox="0 0 975 610" role="group" aria-label="Map of the United States. Choose a state to see its entries.">'
-    for a, (d, c) in MAP.items():
-        o += f'<path class="st" data-s="{a}" d="{d}"><title>{NAMES[a]}</title></path>'
-    for a, (d, c) in MAP.items():
-        if a not in SMALL:
-            dx, dy = OFF.get(a, (0, 0))
-            o += f'<text class="lb" data-s="{a}" x="{c[0]+dx:.0f}" y="{c[1]+dy+5:.0f}">{a}</text>'
-    for i, a in enumerate(SMALL):
-        y = 222 + i * 31
-        o += f'<g class="sm" data-s="{a}"><title>{NAMES[a]}</title><rect x="917" y="{y}" width="52" height="26" rx="5"/><text x="943" y="{y+18.5}">{a}</text></g>'
-    return o + '</svg>'
-
-
 def tag(e):
     return f'<span class="tag {e["level"]}">{"Federal" if e["level"] == "federal" else "State"}</span>'
 
@@ -515,19 +538,20 @@ def card(e):
 
 
 def index():
-    chips = ''.join(f'<button type="button" data-topic="{k}" aria-pressed="false">{v[0]}</button>' for k, v in TOPICS.items())
+    topics = ''.join(f'<option value="{k}">{v[0]}</option>' for k, v in TOPICS.items())
     opts = ''.join(f'<option value="{a}">{n}</option>' for a, n in sorted(NAMES.items(), key=lambda x: x[1]))
-    copts = ''.join(f'<option value="{c}">{cname(c)}</option>' for c in CNAME)
+    btns = ''.join(f'<button type="button" class="t-{TINT.get(c, "n")}" data-c="{c}" data-name="{cname(c)}" data-area="{area(c)}" aria-pressed="false">{order(c) if c.isdigit() else CNAME[c]} <span></span></button>' for c in CNAME)
     return f'''<section class="band maphead"><div class="wrap"><h1>AI in U.S. courts: where the rulings stand</h1>
-<p class="lede">Federal and state decisions on AI chats, confidential files, experts, court filings, copyright and patents, explained in plain English for people who run companies.</p>
+<p class="lede">Choose your state to see what its courts, and the federal courts above it, have said about AI. In plain English, for people who run companies.</p>
 <p class="hint">{len(ENTRIES)} entries, last updated {UPDATED}.</p></div></section>
 <section class="band white mapband" id="rulings"><div class="wrap">
 <div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="federal" aria-pressed="true">Federal courts, by circuit</button><button type="button" data-level="state" aria-pressed="false">State courts, by state</button></div>
-<label class="pick" data-view="federal">Circuit <select id="circuit"><option value="">All circuits</option>{copts}</select></label><label class="pick" data-view="state" hidden>State <select id="state"><option value="">All states</option>{opts}</select></label>
-<div class="seg" role="group" aria-label="Kind of federal court" data-view="federal"><button type="button" data-court="" aria-pressed="true">All federal courts</button><button type="button" data-court="appeals" aria-pressed="false">Appeals courts only</button></div><div class="chips" role="group" aria-label="Topic"><button type="button" data-topic="" aria-pressed="true">All topics</button>{chips}</div></div>
-<div class="maprow"><div class="mapbox"><div data-view="federal">{csvg()}<p class="hint">Darker circuits have more entries here. A pale circuit has none in our list, which does not mean it has no rule. The Federal Circuit is not a region: it hears certain appeals, such as patent cases, from the whole country.</p></div><div data-view="state" hidden>{svg()}<p class="hint">Darker states have more entries here. A pale state has none in our list, which does not mean it has no rule.</p></div></div>
-<div class="listbox"><p id="count" class="count" role="status"></p><button type="button" id="clear" class="linkish" hidden>Show everything</button><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>
-<section class="band"><div class="wrap split"><div><h2>Federal or state?</h2></div><div><p>The United States has two court systems. Each state has its own courts, with their own rules. Federal courts sit in every state too, and they are grouped into circuits. Eleven numbered circuits and the D.C. Circuit each cover a region. The Federal Circuit covers certain subjects for the whole country.</p><p>Each circuit has one appeals court. What it decides in a published opinion binds the federal trial courts in its region. A single trial judge’s decision does not bind other judges.</p><p>Entries marked “Appeals court” come from a circuit’s appeals court. The other federal entries come from trial-level judges and show how courts within a circuit are thinking. Each entry names the court it came from.</p></div></div></section>
+<label class="pick">Find your state <select id="state"><option value="">Choose a state or territory</option>{opts}</select></label></div>
+<div class="circs" id="circs" role="group" aria-label="Federal circuits, with the number of entries">{btns}</div>
+<div class="maprow"><div class="sel" id="sel" role="status"><p class="seltitle" id="seltitle"></p><p id="seltext"></p><p class="selgo"><button type="button" class="linkish" id="other" hidden></button><button type="button" class="linkish" id="clear" hidden>Clear selection</button><a class="linkish godown" href="#list" id="godown" hidden></a></p></div>
+<div class="mapbox v-federal" id="mapbox">{svg()}<p class="hint" id="maphint"></p></div>
+<div class="listbox" id="list"><div class="filters"><label>Topic <select id="topic"><option value="">All topics</option>{topics}</select></label><label id="courtbox">Courts <select id="court"><option value="">All federal courts</option><option value="appeals">Appeals courts only</option><option value="trial">Trial-level courts only</option></select></label></div><p id="count" class="count" role="status"></p><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>
+<section class="band"><div class="wrap split"><div><h2>Federal or state?</h2></div><div><p>The United States has two court systems. Each state has its own courts, with their own rules. Federal courts sit in every state too, and they are grouped into circuits. Eleven numbered circuits and the D.C. Circuit each cover a region. The Federal Circuit covers certain subjects for the whole country. Puerto Rico, the U.S. Virgin Islands, Guam and the Northern Mariana Islands belong to circuits too.</p><p>Each circuit has one appeals court. What it decides in a published opinion binds the federal trial courts in its region. A single trial judge’s decision does not bind other judges.</p><p>Entries marked “Appeals court” come from a circuit’s appeals court. The other federal entries come from trial-level judges and show how courts within a circuit are thinking. Each entry names the court it came from.</p></div></div></section>
 <section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Many individual judges have their own requirements that are not listed.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing or out of date? <a href="contact.html">Tell us</a>.</p></div></div></section>
 <section class="cta"><div class="wrap"><h2>One new ruling at a time</h2><p>We post new rulings on LinkedIn and add them here.</p><a class="btn" href="https://www.linkedin.com/company/botformed/" rel="noopener">Follow Botformed on LinkedIn</a></div></section>'''
 
@@ -537,8 +561,8 @@ def detail(e, share):
     more = [x for x in ENTRIES if x is not e and x['topic'] == e['topic'] and x['kind'] == e['kind']][:3]
     more_title = 'More on this topic' if more else 'Newest rulings'
     more = more or [x for x in ENTRIES if x is not e and x['kind'] == 'ruling'][:3]
-    return f'''<article class="wrap prose page-top ruling"><p class="back"><a href="ai-rulings.html">All rulings and the map</a></p><p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p>
-<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>
+    return f'''<article class="wrap prose page-top ruling"><p class="back"><a href="{spot(e)}">Back to the map</a></p><p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p>
+<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>{locator(e)}
 <h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{("What the court decided" if e.get("appeals") else "What the judge decided") if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p><h2>What to keep in mind</h2><p>{e["open"]}</p>
 <div class="askbox"><h2>A question for your company</h2><p>{e["ask"]}</p></div>
 <h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="hint">Checked {UPDATED}. This page is general information, not legal advice. Courts change their rules and decisions can be reversed.</p>{share}
