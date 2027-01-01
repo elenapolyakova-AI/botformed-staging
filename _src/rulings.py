@@ -304,8 +304,43 @@ ENTRIES.sort(key=lambda e: e['date'] + ('-00' if len(e['date']) == 7 else ''), r
 assert len({e['slug'] for e in ENTRIES}) == len(ENTRIES)
 assert all(e['slug'] in CITE for e in ENTRIES if e['kind'] == 'ruling')
 MAP = json.loads((Path(__file__).parent / 'states.json').read_text())
+CIRC = json.loads((Path(__file__).parent / 'circuits.json').read_text())  # federal circuit: [states, outline]
+CNAME = {'1': 'First', '2': 'Second', '3': 'Third', '4': 'Fourth', '5': 'Fifth', '6': 'Sixth', '7': 'Seventh', '8': 'Eighth', '9': 'Ninth', '10': 'Tenth', '11': 'Eleventh', 'DC': 'D.C.', 'FC': 'Federal'}
+ALSO = {'1': ', Puerto Rico', '3': ', U.S. Virgin Islands', '9': ', Guam, Northern Mariana Islands'}
+CPOS = {'1': (872, 62), '2': (846, 166), '3': (811, 235), '4': (818, 310), '5': (470, 462), '6': (723, 258), '7': (619, 272), '8': (475, 190), '9': (140, 236), '10': (318, 290), '11': (715, 440)}
 SMALL = ['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC']
 OFF = {'FL': (14, 2), 'LA': (-8, 2), 'MI': (10, 18), 'ID': (0, 18), 'CA': (-6, 0), 'KY': (6, 3), 'VA': (8, 4), 'WV': (-4, 6), 'NY': (6, -2), 'HI': (-22, -22), 'OK': (14, 0), 'MN': (-6, 0), 'IL': (0, -6), 'AK': (8, -8)}
+
+
+def circuit(e):
+    return next(c for c, (st, _) in CIRC.items() if e['states'][0] in st) if e['level'] == 'federal' else ''
+
+
+def cname(c):
+    return CNAME[c] + ' Circuit'
+
+
+def order(c):
+    return f'{c}{"th" if c not in "123" else ["st", "nd", "rd"][int(c) - 1]}'
+
+
+def csvg():
+    o = '<svg id="cmap" viewBox="0 0 975 610" role="group" aria-label="Map of the federal circuits. Choose a circuit to see its entries.">'
+    for c, (st, d) in CIRC.items():
+        if c != 'DC':
+            o += f'<path class="st" data-s="{c}" d="{d}"><title>{cname(c)}</title></path>'
+    o += '<g class="inner">' + ''.join(f'<path d="{d}"/>' for d, _ in MAP.values()) + '</g>'
+    o += '<g class="outer">' + ''.join(f'<path d="{d}"/>' for c, (_, d) in CIRC.items() if c != 'DC') + '</g>'
+    for c, (x, y) in CPOS.items():
+        o += f'<text class="lb big" x="{x}" y="{y}">{order(c)}</text>'
+    for c, y, w in (('DC', 424, 'D.C.'), ('FC', 474, 'Federal')):
+        o += f'<g class="sm" data-s="{c}"><title>{cname(c)}</title><rect x="861" y="{y}" width="110" height="42" rx="5"/><text x="916" y="{y + 28}">{w}</text></g>'
+    return o + '</svg>'
+
+
+def place(e):
+    st = ", ".join(NAMES[s] for s in e["states"])
+    return f'<span>{cname(circuit(e))}</span><span>{st}</span>' if e['level'] == 'federal' else f'<span>{st}</span>'
 
 
 def day(e):
@@ -334,24 +369,25 @@ def tag(e):
 
 
 def card(e):
-    return (f'<li class="entry" data-level="{e["level"]}" data-topic="{e["topic"]}" data-states="{" ".join(e["states"])}"><a href="ruling-{e["slug"]}.html">'
-            f'<p class="meta">{tag(e)}<span>{", ".join(NAMES[s] for s in e["states"])}</span><span>{day(e)}</span></p><h3>{e["head"]}</h3>'
+    return (f'<li class="entry" data-level="{e["level"]}" data-topic="{e["topic"]}" data-states="{" ".join(e["states"])}" data-circuit="{circuit(e)}"><a href="ruling-{e["slug"]}.html">'
+            f'<p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p><h3>{e["head"]}</h3>'
             f'<p class="sub"><strong>{e["result"]}.</strong> {TOPICS[e["topic"]][0]}. {e["case"]}.</p></a></li>')
 
 
 def index():
     chips = ''.join(f'<button type="button" data-topic="{k}" aria-pressed="false">{v[0]}</button>' for k, v in TOPICS.items())
     opts = ''.join(f'<option value="{a}">{n}</option>' for a, n in sorted(NAMES.items(), key=lambda x: x[1]))
+    copts = ''.join(f'<option value="{c}">{cname(c)}</option>' for c in CNAME)
     return f'''<section class="band maphead"><div class="wrap"><h1>AI in U.S. courts: where the rulings stand</h1>
 <p class="lede">Federal and state decisions on AI chats, confidential files, experts, court filings and ownership, explained in plain English for people who run companies.</p>
 <p class="hint">{len(ENTRIES)} entries, last updated {UPDATED}.</p></div></section>
 <section class="band white mapband" id="rulings"><div class="wrap">
-<div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="" aria-pressed="true">All courts</button><button type="button" data-level="federal" aria-pressed="false">Federal courts</button><button type="button" data-level="state" aria-pressed="false">State courts</button></div>
-<label class="pick">State <select id="state"><option value="">All states</option>{opts}</select></label>
+<div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="federal" aria-pressed="true">Federal courts, by circuit</button><button type="button" data-level="state" aria-pressed="false">State courts, by state</button></div>
+<label class="pick" data-view="federal">Circuit <select id="circuit"><option value="">All circuits</option>{copts}</select></label><label class="pick" data-view="state" hidden>State <select id="state"><option value="">All states</option>{opts}</select></label>
 <div class="chips" role="group" aria-label="Topic"><button type="button" data-topic="" aria-pressed="true">All topics</button>{chips}</div></div>
-<div class="maprow"><div class="mapbox">{svg()}<p class="hint">Darker states have more entries here. A pale state has none in our list, which does not mean it has no rule. Federal entries are shown in the states where the court sits or hears appeals from.</p></div>
+<div class="maprow"><div class="mapbox"><div data-view="federal">{csvg()}<p class="hint">Darker circuits have more entries here. A pale circuit has none in our list, which does not mean it has no rule. The Federal Circuit is not a region: it hears certain appeals, such as patent cases, from the whole country.</p></div><div data-view="state" hidden>{svg()}<p class="hint">Darker states have more entries here. A pale state has none in our list, which does not mean it has no rule.</p></div></div>
 <div class="listbox"><p id="count" class="count" role="status"></p><button type="button" id="clear" class="linkish" hidden>Show everything</button><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>
-<section class="band"><div class="wrap split"><div><h2>Federal or state?</h2></div><div><p>The United States has two court systems. Federal courts sit in every state and follow federal rules. Each state also has its own courts with their own rules. The two can differ in the same city: New York State says that AI use need not be disclosed, while a federal judge in the same state can ask for it.</p><p>Most of the rulings listed here come from trial-level judges. They show how courts are thinking. They do not bind other courts.</p></div></div></section>
+<section class="band"><div class="wrap split"><div><h2>Federal or state?</h2></div><div><p>The United States has two court systems. Each state has its own courts, with their own rules. Federal courts sit in every state too, and they are grouped into circuits. Eleven numbered circuits and the D.C. Circuit each cover a region. The Federal Circuit covers certain subjects for the whole country.</p><p>Each circuit has one appeals court. What it decides in a published opinion binds the federal trial courts in its region. A single trial judge’s decision does not bind other judges.</p><p>Nearly all the federal entries here come from trial-level judges. They show how courts within a circuit are thinking, not what the circuit’s appeals court has decided. Each entry names the court it came from.</p></div></div></section>
 <section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Many individual judges have their own requirements that are not listed.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing or out of date? <a href="contact.html">Tell us</a>.</p></div></div></section>
 <section class="cta"><div class="wrap"><h2>One new ruling at a time</h2><p>We post new rulings on LinkedIn and add them here.</p><a class="btn" href="https://www.linkedin.com/company/botformed/" rel="noopener">Follow Botformed on LinkedIn</a></div></section>'''
 
@@ -361,8 +397,8 @@ def detail(e, share):
     more = [x for x in ENTRIES if x is not e and x['topic'] == e['topic'] and x['kind'] == e['kind']][:3]
     more_title = 'More on this topic' if more else 'Newest rulings'
     more = more or [x for x in ENTRIES if x is not e and x['kind'] == 'ruling'][:3]
-    return f'''<article class="wrap prose page-top ruling"><p class="back"><a href="ai-rulings.html">All rulings and the map</a></p><p class="meta">{tag(e)}<span>{", ".join(NAMES[s] for s in e["states"])}</span><span>{day(e)}</span></p>
-<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div><div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>
+    return f'''<article class="wrap prose page-top ruling"><p class="back"><a href="ai-rulings.html">All rulings and the map</a></p><p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p>
+<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({", ".join(NAMES[s] for s in CIRC[circuit(e)][0])}{ALSO.get(circuit(e), "")})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>
 <h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{"What the judge decided" if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p><h2>What to keep in mind</h2><p>{e["open"]}</p>
 <div class="askbox"><h2>A question for your company</h2><p>{e["ask"]}</p></div>
 <h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="hint">Checked {UPDATED}. This page is general information, not legal advice. Courts change their rules and decisions can be reversed.</p>{share}
