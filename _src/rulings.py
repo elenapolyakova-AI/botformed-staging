@@ -7,7 +7,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-UPDATED = 'January 1, 2027'
+UPDATED = 'January 2, 2027'
 CITE = {  # full citation for every ruling, shown on its page (no links to legal databases)
     'ai-art-copyright': 'Allen v. Perlmutter, Case No. 1:24-cv-02665-WJM, United States District Court for the District of Colorado, December 31, 2026',
     'florida-claude-chats': 'Tavares v. Pazinatto, Adversary No. 26-01114-CAP, Bankruptcy Case No. 25-22823-CAP, Docket No. 76, United States Bankruptcy Court for the Southern District of Florida, signed December 29, 2026, entered December 30, 2026',
@@ -36,6 +36,7 @@ TOPICS = {
     'experts': ('Experts', 'Does an expert witness have to show how AI was used?'),
     'filing': ('Court filings', 'May AI be used to write what is filed in court, and must anyone be told?'),
     'owner': ('Copyright and patents', 'Who owns what the AI made, and what may it learn from?'),
+    'evidence': ('Evidence and criminal cases', 'How do courts treat AI pictures, AI video, face matching and phone data?'),
 }
 NAMES = dict(AL='Alabama', AK='Alaska', AZ='Arizona', AR='Arkansas', CA='California', CO='Colorado', CT='Connecticut', DE='Delaware', DC='District of Columbia', FL='Florida', GA='Georgia', HI='Hawaii', ID='Idaho', IL='Illinois', IN='Indiana', IA='Iowa', KS='Kansas', KY='Kentucky', LA='Louisiana', ME='Maine', MD='Maryland', MA='Massachusetts', MI='Michigan', MN='Minnesota', MS='Mississippi', MO='Missouri', MT='Montana', NE='Nebraska', NV='Nevada', NH='New Hampshire', NJ='New Jersey', NM='New Mexico', NY='New York', NC='North Carolina', ND='North Dakota', OH='Ohio', OK='Oklahoma', OR='Oregon', PA='Pennsylvania', RI='Rhode Island', SC='South Carolina', SD='South Dakota', TN='Tennessee', TX='Texas', UT='Utah', VT='Vermont', VA='Virginia', WA='Washington', WV='West Virginia', WI='Wisconsin', WY='Wyoming', PR='Puerto Rico', VI='U.S. Virgin Islands', GU='Guam', MP='Northern Mariana Islands')
 
@@ -303,7 +304,7 @@ Q('rule-new-jersey', '2024-01-24', 'state', 'NJ', 'Supreme Court of New Jersey',
 
 GEO = json.loads((Path(__file__).parent / 'geo.json').read_text())  # map shapes, made by make_geo.py
 CIRC = GEO['circuits']  # federal circuit: its states and territories
-CNAME = {'1': 'First', '2': 'Second', '3': 'Third', '4': 'Fourth', '5': 'Fifth', '6': 'Sixth', '7': 'Seventh', '8': 'Eighth', '9': 'Ninth', '10': 'Tenth', '11': 'Eleventh', 'DC': 'D.C.', 'FC': 'Federal'}
+CNAME = {'1': 'First', '2': 'Second', '3': 'Third', '4': 'Fourth', '5': 'Fifth', '6': 'Sixth', '7': 'Seventh', '8': 'Eighth', '9': 'Ninth', '10': 'Tenth', '11': 'Eleventh', 'DC': 'D.C.', 'FC': 'Federal', 'US': 'U.S. Supreme Court'}
 
 
 def A(circ, slug, day, topic, case, result, head, what, decided, open_, ask, cite, src=()):
@@ -439,6 +440,141 @@ A('8', 'eighth-circuit-american-tripoli', '2026-08-07', 'filing', 'MOSenecaManuf
 for e in ENTRIES:
     if e['slug'] == 'rule-tenth-circuit':
         e['appeals'] = True
+def H(slug, day, st, ct, court, topic, case, result, head, what, decided, binds, open_, ask, cite, src, weight='binds'):
+    """A decision by the U.S. Supreme Court (ct='us'), a state's highest court ('high') or a state appeals court ('sapp')."""
+    CITE[slug] = cite
+    e = R(slug, day, 'federal' if ct == 'us' else 'state', st, topic, court, case, result, head, what, decided, open_, ask, src)
+    return dict(e, ct=ct, binds=binds, weight=weight, **({'circ': 'US'} if ct == 'us' else {}))
+
+
+CHECK = 'If a lawyer files a paper for your company, who has opened and read every case it cites?'
+ENTRIES += [
+H('supreme-court-cox', '2026-03-25', '', 'us', 'Supreme Court of the United States', 'owner', 'Cox Communications v. Sony Music', 'Provider not liable',
+  'Knowing that users copy music does not make an internet provider liable',
+  'Record companies sued Cox, an internet provider. They said that Cox kept serving customers it knew were copying music illegally.',
+  'The Supreme Court sided with Cox. A company that provides a service answers for its users’ copying only if it intended the service to be used that way. That means it encouraged the copying, or offered a service tailored to it. Knowing about the copying is not enough.',
+  'Every court in the country, federal and state. This is the highest court, and copyright is federal law.',
+  'The case was not about AI, and the opinion does not mention it. Lawyers expect it to help AI companies when users make infringing copies with their tools. It does not decide whether training AI on protected work is allowed.',
+  'Does your marketing ever suggest using your product to copy someone else’s work?',
+  'Cox Communications, Inc. v. Sony Music Entertainment, No. 24-171, 607 U.S. 583, Supreme Court of the United States, March 25, 2026', [('Read the opinion', 'https://www.supremecourt.gov/opinions/25pdf/24-171_diff_086c.pdf'), ('Read what it may mean for AI companies', 'https://www.arnoldporter.com/en/perspectives/advisories/2026/04/supreme-court-narrows-secondary-copyright-liability-in-cox')]),
+H('supreme-court-chatrie', '2026-06-29', '', 'us', 'Supreme Court of the United States', 'evidence', 'Chatrie v. United States', 'It was a search',
+  'Your phone’s location history stays private even when Google holds it',
+  'Police investigating a crime got phone location records from Google for everyone near the scene. One of those people, Chatrie, argued that this was a search under the Constitution.',
+  'The Supreme Court agreed. People can reasonably expect their phone’s location records to stay private, even for a short period and even when a technology company stores them. Collecting those records was a search.',
+  'Every court in the country, federal and state. This is the highest court, and the question was about the U.S. Constitution.',
+  'The opinion covers phone location records. It does not mention AI or AI chats, and it sets no rule for everything a technology company stores. We list it because AI chats are also stored by technology companies, and a court may be asked to compare the two. Whether the warrant in this case was good enough was sent back to a lower court.',
+  'Do you know which technology companies hold records about your people, and for how long?',
+  'Chatrie v. United States, No. 25-112, 609 U.S. 605, Supreme Court of the United States, June 29, 2026', []),
+H('new-jersey-facial-recognition', '2026-06-24', 'NJ', 'high', 'Supreme Court of New Jersey', 'evidence', 'State v. Miles', 'Must be disclosed',
+  'Prosecutors must tell the defense which face-matching tool police used, and how',
+  'Police investigating a fatal shooting ran an Instagram photo through a facial recognition system. It returned Tybear Miles and several other possible matches. Miles was charged with murder and asked for details about the system.',
+  'All the justices agreed that prosecutors must identify the tool and explain how it was used. That includes its name, maker, version, published error rates, the photo that was searched and the other matches. Without this, Miles could not properly defend himself.',
+  'All state courts in New Jersey. The court said that this basic information will be the minimum in most cases. Courts elsewhere may follow it, but do not have to.',
+  'The tool’s secret source code does not have to be handed over for now. Miles may ask again if he shows a particular need for it.',
+  'If a decision at your company rests on an AI match or score, could you say which tool and version made it?',
+  'State v. Miles, No. A-41-24 (090275), 264 N.J. 209, Supreme Court of New Jersey, June 24, 2026', [('See the court’s case page', 'https://www.njcourts.gov/cases/a-41-24')]),
+H('colorado-ai-images', '2025-10-13', 'CO', 'high', 'Supreme Court of Colorado', 'evidence', 'In re People in Interest of S.G.H.', 'Charges dismissed',
+  'An older law did not cover fake nude images made with AI',
+  'A 14-year-old was accused of using AI to turn ordinary photos of three classmates into fake nude images. Prosecutors used a child exploitation law written before such tools were common.',
+  'The Colorado Supreme Court ordered the charges dismissed. In December 2023, when the images were allegedly made, the law covered copies of real images, not images made by AI.',
+  'All state courts in Colorado, for conduct before the law changed.',
+  'Colorado changed its law in 2025, and it now covers realistic images made by computer. The court said that it does not condone what the student was accused of.',
+  'Do your conduct policies cover AI-made images of real people, or only real photos?',
+  'In re People in Interest of S.G.H., No. 25SA29, 2025 CO 59, 578 P.3d 505, Supreme Court of Colorado, October 13, 2025', [('Read the opinion', 'https://www.coloradojudicial.gov/system/files/opinions-2025-10/25SA29.pdf')]),
+H('georgia-prosecutor-ai', '2026-05-05', 'GA', 'high', 'Supreme Court of Georgia', 'filing', 'Payne v. State', 'Order thrown out',
+  'A prosecutor’s AI mistakes ended up in a judge’s own order',
+  'Hannah Payne was asking for a new trial in a murder case. A prosecutor used AI to draft the state’s papers and the order that the judge then signed. Nobody checked the AI’s citations, and the signed order contained cases that do not exist or do not say what was claimed.',
+  'The Georgia Supreme Court threw out the order and told the trial court to write a new one, without help from either side. It barred the prosecutor from practicing before it for six months and required extra training.',
+  'All state courts in Georgia. The court also urged trial judges to check draft orders with AI in mind.',
+  'The court said that it has no rule against responsible use of AI. Two justices disagreed with criticizing the elected district attorney as well. The decision does not say whether Payne gets a new trial.',
+  'When someone hands you a finished draft to sign, do you ask whether AI wrote it?',
+  'Payne v. State, No. S26A0459, Supreme Court of Georgia, May 5, 2026', [('Read the ABA Journal report', 'https://www.abajournal.com/news/article/georgia-prosecutor-suspended-for-ai-use-by-state-supreme-court')]),
+H('alabama-appeal-dismissed', '2026-04-24', 'AL', 'high', 'Supreme Court of Alabama', 'filing', 'Ibach v. Stewart', 'Appeal dismissed',
+  'Two clients lost their appeal because of their lawyer’s fake AI cases',
+  'A lawyer filed a brief with invented cases. When the other side pointed this out, the lawyer apologized in the next brief, and then cited more cases that do not exist.',
+  'The Alabama Supreme Court dismissed the clients’ appeal. The lawyer must pay $17,200 to the other side and double court costs, needs another lawyer’s signature to file there again, and was reported to the state bar.',
+  'All state courts in Alabama. The court said that penalties still depend on the facts of each case.',
+  'The court called these facts especially serious, so dismissal is not automatic. It also said that AI research can be helpful when the results are checked.',
+  CHECK,
+  'Ibach v. Stewart, No. SC-2025-0106, Supreme Court of Alabama, April 24, 2026', [('Read the Bloomberg Law report', 'https://news.bloomberglaw.com/litigation/alabama-justices-toss-case-over-egregious-attorney-ai-misuse')]),
+H('nebraska-no-lawyer-ai', '2026-10-02', 'NE', 'high', 'Supreme Court of Nebraska', 'filing', 'Shannon v. Shannon', 'Brief struck',
+  'People without a lawyer also answer for the fake cases their AI invents',
+  'A man without a lawyer used AI to write his appeal. His brief cited cases that do not exist and got the law wrong.',
+  'The Nebraska Supreme Court struck his brief, which means that it was not considered. The court looked for obvious errors by itself, found none and left the decision against him in place.',
+  'All state courts in Nebraska. The court said that the duty is the same with or without a lawyer.',
+  'The court stopped short of dismissing the appeal because the question was new. It warned that next time it may. In Prososki v. Regan, in March 2026, it had dismissed an appeal over a lawyer’s invented citations.',
+  'If your company handles a small dispute without a lawyer, who checks what the AI wrote?',
+  'Shannon v. Shannon, No. S-25-546, 322 Neb. 451, Supreme Court of Nebraska, October 2, 2026; see also Prososki v. Regan, No. S-25-295, 321 Neb. 38, 32 N.W.3d 593, Supreme Court of Nebraska, March 20, 2026', []),
+H('connecticut-chatgpt-editing', '2026-07-31', 'CT', 'high', 'Supreme Court of Connecticut', 'filing', 'TOV Realty v. Suarez', 'Lawyer penalized',
+  'ChatGPT was asked to polish a brief, and it changed the citations',
+  'A lawyer did the research properly and checked every citation. He then pasted the draft into ChatGPT to improve the writing. Without his noticing, it added new citations and altered others.',
+  'The Connecticut Supreme Court found that he broke the duty of competence, because nobody checked the text again. He must take six hours of training, and he and his firm must each donate $1,000 to legal education.',
+  'All state courts in Connecticut, as guidance on what lawyers must do. The penalty itself concerns one lawyer and his firm.',
+  'The court said that this was carelessness, not an attempt to deceive, and that it does not reject new technology.',
+  'After AI edits a document, does someone compare it with the version that was already checked?',
+  'TOV Realty, LLC v. Suarez, Nos. SC 21183 and SC 21184, 355 Conn. 902, 360 A.3d 1062, Supreme Court of Connecticut, July 31, 2026', [('Read the order', 'https://jud.ct.gov/LegalResources/Docs/LJDocs/CTReports/2026/32/ord355_8806.pdf')]),
+H('dc-court-of-appeals-brief', '2026-09-03', 'DC', 'high', 'District of Columbia Court of Appeals', 'filing', 'Douglas v. Deutsche Bank', 'Brief struck',
+  'A bank’s brief was thrown out because four of its cases did not exist',
+  'A lawyer for Deutsche Bank used Google’s AI search to find cases and did not check them. The court could not find four of them.',
+  'The court struck the bank’s brief and refused to accept a version with the false cases removed. It sent the matter to the office that disciplines lawyers.',
+  'The local courts of Washington, D.C. This court is the highest local court there, like a state supreme court. It is not the D.C. Circuit, which is a federal court.',
+  'The court did not decide whether any lawyer broke the conduct rules. It said that lawyers who refuse even to understand AI do so at their own peril.',
+  CHECK,
+  'Douglas v. Deutsche Bank National Trust Company, No. 24-CV-1099, 363 A.3d 1088, District of Columbia Court of Appeals, September 3, 2026', [('Read the ABA Journal report', 'https://www.abajournal.com/news/article/dc-circuit-blames-deutsche-bank-lawyers-for-ai-hallucinations')]),
+H('new-mexico-fake-witnesses', '2026-09-09', 'NM', 'high', 'Supreme Court of New Mexico', 'filing', 'State v. Sandoval', 'Lawyer in contempt',
+  'ChatGPT invented witnesses in a murder appeal',
+  'A defense lawyer used ChatGPT to write an appeal brief in a murder case and did not check it. The brief quoted testimony from four people who were never witnesses, two of them described as police officers.',
+  'The New Mexico Supreme Court held the lawyer in contempt and ordered a payment of $5,000. The lawyer may not appear there while the disciplinary board looks into it. The client gets a new lawyer and new briefs.',
+  'Only the people in this case. The court chose not to publish the decision as a precedent, so it is notable but does not set a rule.',
+  'The appeal itself has not been decided.',
+  'AI can invent facts as well as cases. Who checks the facts in your AI drafts against the record?',
+  'State v. Sandoval, No. S-1-SC-40845, Supreme Court of New Mexico, September 9, 2026 (not published as a precedent)', [('Read a news report', 'https://www.thestar.com.my/tech/tech-news/2026/09/11/chatgpt-invented-fake-police-testimony-in-murder-appeal-new-mexico-high-court-says-')], 'notable'),
+H('arizona-ai-victim-video', '2026-09-30', 'AZ', 'sapp', 'Arizona Court of Appeals, Division One', 'evidence', 'State v. Horcasitas', 'Sentence thrown out',
+  'An AI video of a dead man speaking to the judge cost the state its sentence',
+  'Gabriel Horcasitas was convicted of killing Christopher Pelkey. At sentencing, the family played an AI video in which a recreated Pelkey spoke to the court in his own voice and offered forgiveness. The judge said that he loved it.',
+  'The appeals court kept the conviction but threw out the sentence. The video presented the family’s imagined words as the victim’s own, and no disclaimer could fix that. Real video of the victim was allowed.',
+  'Trial courts in Arizona, for now. The state has asked the Arizona Supreme Court to take the case, No. CR-26-0309-PR. We found no answer as of December 14, 2026.',
+  'The ruling is about one sentencing. It does not ban every use of AI video in court.',
+  'If you use AI to recreate a real person’s face or voice, would viewers take the words as theirs?',
+  'State v. Horcasitas, No. 1 CA-CR 25-0191, Arizona Court of Appeals, Division One, September 30, 2026; petition for review filed November 30, 2026, Arizona Supreme Court No. CR-26-0309-PR', [('Read the opinion', 'https://coa1.azcourts.gov/Portals/1/OpinionFiles/Div1/2026/State%20v.%20Horcasitas%20-%201%20CA-CR%2025-0191%20-%20Opinion.pdf'), ('Read about the petition', 'https://facesinthefootnotes.com/2026/12/04/christopher-pelkey-ai-video-arizona-supreme-court-november-2026-filings/')]),
+H('california-noland', '2025-09-12', 'CA', 'sapp', 'California Court of Appeal, Second District', 'filing', 'Noland v. Land of the Free', '$10,000 penalty',
+  'California’s first published warning about fake AI quotes cost a lawyer $10,000',
+  'A lawyer used AI tools to improve an appeal brief. Of the 23 quotes from court cases in the opening brief, 21 were invented.',
+  'The appeals court ordered the lawyer to pay $10,000. It said that no paper should be filed in any court unless the responsible lawyer has personally read and checked every citation in it.',
+  'All trial courts in California, because the opinion is published.',
+  'The other side got no money. It had not told the court about the fake quotes and seems to have learned of them only from the court.',
+  'Would your lawyers notice invented quotes in the other side’s papers?',
+  'Noland v. Land of the Free, L.P., No. B331918, 114 Cal. App. 5th 426, 430–31, 445–48, California Court of Appeal, Second District, Division Three, September 12, 2025', [('Read the McGuireWoods summary', 'https://mcguirewoods.com/client-resources/alerts/2025/9/california-appellate-court-issues-10k-sanctions-in-states-first-published-opinion-on-ai-hallucinated-case-citations')]),
+H('california-fake-cases-in-order', '2026-03-05', 'CA', 'sapp', 'California Court of Appeal, Fourth District', 'filing', 'In re Domestic Partnership of Campos and Munoz', 'Error, but order stands',
+  'A court may not rest its decision on cases that do not exist',
+  'In a dispute over a dog, a family court signed an order that relied on two invented cases. The lawyer for one side had prepared the order. The other side had used the false cases first.',
+  'The appeals court said that relying on invented cases is an error by the court. The order still stood, because the side that complained had submitted it without checking. The other side’s lawyer must pay $5,000.',
+  'All trial courts in California, because the opinion is published.',
+  'The court did not say how judges should decide who keeps a pet. The record was not complete enough.',
+  'If the other side cites something you cannot find, do you say so at once?',
+  'In re Domestic Partnership of Campos and Munoz, No. D085584, 118 Cal. App. 5th 1112, California Court of Appeal, Fourth District, Division One, March 5, 2026, as modified March 13, 2026', [('Read the ABA Journal report', 'https://www.abajournal.com/news/article/california-appeals-court-upholds-trial-order-citing-hallucinated-cases')]),
+H('new-york-letennier', '2026-01-08', 'NY', 'sapp', 'New York Appellate Division, Third Department', 'filing', 'Deutsche Bank v. LeTennier', '$10,000 in penalties',
+  'In New York, both the lawyer and the client paid after 23 fake cases',
+  'A homeowner was fighting a foreclosure. His lawyer’s five appeal papers cited at least 23 invented cases. The lawyer told the court that about 90 percent of the citations were accurate.',
+  'The court said that this was unacceptable even if true. The lawyer must pay $7,500: $5,000 for the invented cases and $2,500 for a baseless appeal. The client must pay $2,500 for pursuing that appeal.',
+  'Trial courts in this court’s part of New York State, and usually trial courts elsewhere in the state unless their own appeals court has said otherwise.',
+  'The court said that AI may be used to prepare court papers, as long as a person checks every fact and citation. It called this the first appeals decision in New York on penalties for misusing AI.',
+  CHECK,
+  'Deutsche Bank National Trust Company v. LeTennier, No. CV-23-0713, 2026 NY Slip Op 00040, 251 A.D.3d 97, New York Supreme Court, Appellate Division, Third Department, January 8, 2026', [('Read the opinion', 'https://www.nycourts.gov/reporter/3dseries/2026/2026_00040.htm')]),
+]
+LEVELS = {'us': 'U.S. Supreme Court', 'appeals': 'Federal appeals court', 'high': 'State’s highest court', 'sapp': 'State appeals court', 'trial': 'Trial-level court', 'rule': 'Court rule'}
+for e in ENTRIES:
+    ct = e.setdefault('ct', 'rule' if e['kind'] == 'rule' else 'appeals' if e.get('appeals') else 'trial')
+    if ct == 'appeals':
+        small = e['slug'] in ('fourth-circuit-nwaubani', 'first-circuit-molina-diaz')
+        e['weight'] = 'notable' if small else 'binds'
+        where = CNAME[e['circ']] + ' Circuit'
+        e['binds'] = ('Only the people in this case. It shows how the ' + where + ' sees the question, but it does not set a rule.') if small else \
+            'All federal trial courts in the country when they decide patent cases.' if e['circ'] == 'FC' else \
+            f'The federal trial courts in the {where}. Courts in other circuits may follow it, but do not have to.'
+    elif ct == 'trial':
+        e['weight'], e['binds'] = 'notable', 'Only the people in this case. Other judges may find it useful, but do not have to follow it.'
+WEIGHT = {'binds': 'Binds other courts', 'notable': 'Notable, not binding'}
 ENTRIES.sort(key=lambda e: e['date'] + ('-00' if len(e['date']) == 7 else ''), reverse=True)
 assert len({e['slug'] for e in ENTRIES}) == len(ENTRIES)
 assert all(e['slug'] in CITE for e in ENTRIES if e['kind'] == 'ruling')
@@ -455,14 +591,27 @@ def circuit(e):
 
 
 def cname(c):
-    return CNAME[c] + ' Circuit'
+    return CNAME[c] + ('' if c == 'US' else ' Circuit')
 
 
 def area(c):
+    if c == 'US':
+        return 'the whole country'
     if c not in CIRC:
         return 'certain subjects, such as patents, for the whole country'
     n = [('the ' if a in ('DC', 'VI', 'MP') else '') + NAMES[a] for a in CIRC[c]]
     return ', '.join(n[:-1]) + ' and ' + n[-1] if len(n) > 1 else n[0]
+
+
+def about(c):
+    """One or two plain sentences for the panel beside the map."""
+    if c == 'US':
+        return 'The highest court in the country. Its decisions bind every federal court, and every state court on questions of federal law.'
+    if c == 'DC':
+        return 'A place: Washington, D.C. Its federal appeals court covers only the capital, but it hears many cases against federal agencies, so its decisions often matter to the whole country.'
+    if c == 'FC':
+        return 'Not a place. One court in Washington that hears certain kinds of cases from the whole country, mainly patents. That is why the whole map lights up.'
+    return 'Covers ' + area(c) + '.'
 
 
 def order(c):
@@ -494,9 +643,9 @@ def svg():
 def locator(e):
     """Small still map on a ruling's page: where the court sits."""
     c = circuit(e)
-    on = set(NAMES) if c == 'FC' else set(CIRC[c]) if c else set(e['states'])
+    on = set(NAMES) if c in ('FC', 'US') else set(CIRC[c]) if c else set(e['states'])
     own = set(e['states']) if c and not e.get('appeals') else set()
-    what = cname(c) if c else ', '.join(NAMES[a] for a in e['states'])
+    what = 'the whole country' if c in ('FC', 'US') else cname(c) if c else ', '.join(NAMES[a] for a in e['states'])
     if own:
         what += ', with ' + ', '.join(NAMES[a] for a in e['states']) + ' darker'
     o = f'<svg class="loc" viewBox="0 0 1050 735" role="img" aria-label="Map: {what} highlighted">'
@@ -516,8 +665,10 @@ def spot(e):
 
 
 def place(e):
-    st = 'Appeals court' if e.get('appeals') else ", ".join(NAMES[s] for s in e["states"])
-    return f'<span>{cname(circuit(e))}</span><span>{st}</span>' if e['level'] == 'federal' else f'<span>{st}</span>'
+    if e['ct'] == 'us':
+        return ''
+    st = '' if e.get('appeals') else '<span>' + ", ".join(NAMES[s] for s in e["states"]) + '</span>'
+    return (f'<span>{cname(circuit(e))}</span>' if e['level'] == 'federal' else '') + st
 
 
 def day(e):
@@ -528,42 +679,80 @@ def day(e):
 
 
 def tag(e):
-    return f'<span class="tag {e["level"]}">{"Federal" if e["level"] == "federal" else "State"}</span>'
+    name = 'Highest court in D.C.' if e['ct'] == 'high' and e['states'] == ['DC'] else LEVELS[e['ct']]
+    if e['ct'] in ('trial', 'rule'):
+        name = ('Federal ' if e['level'] == 'federal' else 'State ') + ('trial-level court' if e['ct'] == 'trial' else 'court rule')
+    return f'<span class="tag c-{e["ct"]}">{name}</span>'
+
+
+def weight(e):
+    return f'<span class="w-{e["weight"]}">{WEIGHT[e["weight"]]}</span>' if 'weight' in e else ''
 
 
 def card(e):
-    return (f'<li class="entry" data-level="{e["level"]}" data-topic="{e["topic"]}" data-states="{" ".join(e["states"])}" data-circuit="{circuit(e)}" data-court="{'appeals' if e.get('appeals') else 'trial' if e['level'] == 'federal' else ''}"><a href="ruling-{e["slug"]}.html">'
+    return (f'<li class="entry" data-level="{e["level"]}" data-topic="{e["topic"]}" data-states="{" ".join(e["states"])}" data-circuit="{circuit(e)}" data-court="{e["ct"]}"><a href="ruling-{e["slug"]}.html">'
             f'<p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p><h3>{e["head"]}</h3>'
-            f'<p class="sub"><strong>{e["result"]}.</strong> {TOPICS[e["topic"]][0]}. {e["case"]}.</p></a></li>')
+            f'<p class="sub"><strong>{e["result"]}.</strong> {TOPICS[e["topic"]][0]}. {e["case"].rstrip(".")}.</p>{f'<p class="wt">{weight(e)}</p>' if "weight" in e else ""}</a></li>')
+
+
+def biggest():
+    by = {e['slug']: e for e in ENTRIES}
+    def li(slug, why):
+        e = by[slug]
+        return f'<li><a href="ruling-{slug}.html">{e["head"]}</a><span>{e["case"].rstrip(".")}. {LEVELS[e["ct"]]}. {why}</span></li>'
+    return f'''<section class="band" id="biggest"><div class="wrap"><h2>The decisions that matter most so far</h2><p class="lede">The U.S. Supreme Court has not yet decided a case that is squarely about AI. These are the closest, and the strongest from the courts below it.</p>
+<div class="big"><div><h3>Many courts must follow these</h3><ul>
+{li('supreme-court-cox', 'Not about AI, but it limits when a company answers for what its users copy. The whole country.')}
+{li('third-circuit-ross', 'Federal courts in Pennsylvania, New Jersey, Delaware and the U.S. Virgin Islands.')}
+{li('dc-circuit-thaler', 'Federal courts in Washington, D.C. The Copyright Office follows the same rule.')}
+{li('federal-circuit-machine-learning', 'Patent cases in the whole country.')}
+{li('new-jersey-facial-recognition', 'All New Jersey state courts.')}
+{li('arizona-ai-victim-video', 'Arizona trial courts, unless the state’s supreme court changes it.')}</ul></div>
+<div><h3>The Supreme Court said no</h3><p>When the Court declines a case, the decision below stands. It does not mean that the Court agrees.</p><ul>
+<li><a href="ruling-dc-circuit-thaler.html">Can a machine be the author of a picture?</a><span>Thaler v. Perlmutter, No. 25-449. Declined March 2, 2026.</span></li>
+<li><a href="ruling-federal-circuit-machine-learning.html">Can ordinary machine learning be patented for a new use?</a><span>Recentive Analytics v. Fox Corp., No. 25-505. Declined December 8, 2025.</span></li></ul></div>
+<div><h3>Watch these next</h3><ul>
+<li><a href="ruling-third-circuit-ross.html">May AI be trained on a competitor’s protected text?</a><span>ROSS has said that it will ask the U.S. Supreme Court. We found no request filed as of {UPDATED}.</span></li>
+<li><a href="ruling-arizona-ai-victim-video.html">May an AI version of a victim speak in court?</a><span>The state has asked the Arizona Supreme Court to take the case. We found no answer as of December 14, 2026.</span></li></ul></div></div></div></section>'''
 
 
 def index():
     topics = ''.join(f'<option value="{k}">{v[0]}</option>' for k, v in TOPICS.items())
     opts = ''.join(f'<option value="{a}">{n}</option>' for a, n in sorted(NAMES.items(), key=lambda x: x[1]))
-    btns = ''.join(f'<button type="button" class="t-{TINT.get(c, "n")}" data-c="{c}" data-name="{cname(c)}" data-area="{area(c)}" aria-pressed="false">{order(c) if c.isdigit() else CNAME[c]} <span></span></button>' for c in CNAME)
+    lv = ''.join(f'<option value="{k}" data-level="{"federal" if k in ("us", "appeals") else "state" if k in ("high", "sapp") else ""}">{v}</option>' for k, v in LEVELS.items())
+    btns = ''.join(f'<button type="button" class="t-{TINT.get(c, "n")}" data-c="{c}" data-name="{cname(c)}" data-about="{about(c)}" aria-pressed="false">{order(c) if c.isdigit() else cname(c)} <span></span></button>' for c in ['US'] + [c for c in CNAME if c != 'US'])
     return f'''<section class="band maphead"><div class="wrap"><h1>AI in U.S. courts: where the rulings stand</h1>
 <p class="lede">Choose your state to see what its courts, and the federal courts above it, have said about AI. In plain English, for people who run companies.</p>
 <p class="hint">{len(ENTRIES)} entries, last updated {UPDATED}.</p></div></section>
 <section class="band white mapband" id="rulings"><div class="wrap">
 <div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="federal" aria-pressed="true">Federal courts, by circuit</button><button type="button" data-level="state" aria-pressed="false">State courts, by state</button></div>
 <label class="pick">Find your state <select id="state"><option value="">Choose a state or territory</option>{opts}</select></label></div>
-<div class="circs" id="circs" role="group" aria-label="Federal circuits, with the number of entries">{btns}</div>
+<div class="circs" id="circs" role="group" aria-label="Federal courts, with the number of entries">{btns}</div>
+<p class="hint circhint" id="circhint">Numbers and “D.C.” are regions. The D.C. Circuit is Washington, D.C. The Federal Circuit is not a region: it hears patents and a few other subjects from the whole country.</p>
 <div class="maprow"><div class="sel" id="sel" role="status"><p class="seltitle" id="seltitle"></p><p id="seltext"></p><p class="selgo"><button type="button" class="linkish" id="other" hidden></button><button type="button" class="linkish" id="clear" hidden>Clear selection</button><a class="linkish godown" href="#list" id="godown" hidden></a></p></div>
 <div class="mapbox v-federal" id="mapbox">{svg()}<p class="hint" id="maphint"></p></div>
-<div class="listbox" id="list"><div class="filters"><label>Topic <select id="topic"><option value="">All topics</option>{topics}</select></label><label id="courtbox">Courts <select id="court"><option value="">All federal courts</option><option value="appeals">Appeals courts only</option><option value="trial">Trial-level courts only</option></select></label></div><p id="count" class="count" role="status"></p><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>
-<section class="band"><div class="wrap split"><div><h2>Federal or state?</h2></div><div><p>The United States has two court systems. Each state has its own courts, with their own rules. Federal courts sit in every state too, and they are grouped into circuits. Eleven numbered circuits and the D.C. Circuit each cover a region. The Federal Circuit covers certain subjects for the whole country. Puerto Rico, the U.S. Virgin Islands, Guam and the Northern Mariana Islands belong to circuits too.</p><p>Each circuit has one appeals court. What it decides in a published opinion binds the federal trial courts in its region. A single trial judge’s decision does not bind other judges.</p><p>Entries marked “Appeals court” come from a circuit’s appeals court. The other federal entries come from trial-level judges and show how courts within a circuit are thinking. Each entry names the court it came from.</p></div></div></section>
+<div class="listbox" id="list"><div class="filters"><label>Topic <select id="topic"><option value="">All topics</option>{topics}</select></label><label>Court level <select id="court"><option value="">All levels</option>{lv}</select></label></div><p id="count" class="count" role="status"></p><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>
+{biggest()}
+<section class="band"><div class="wrap split"><div><h2>Who is above whom?</h2></div><div><p>The United States has two court systems, federal and state. In each one, a higher court’s published decision must be followed by the courts below it.</p>
+<table class="ladder"><thead><tr><th>Level</th><th>Federal courts</th><th>State courts</th></tr></thead><tbody>
+<tr><th>Top</th><td colspan="2"><strong>U.S. Supreme Court.</strong> Binds every court in the country on federal law.</td></tr>
+<tr><th>High</th><td><strong>Federal appeals courts</strong>, called circuits. Each binds the federal trial courts in its region.</td><td><strong>The state’s highest court</strong>, usually called its supreme court. It binds all courts of that state.</td></tr>
+<tr><th>Middle</th><td>None</td><td><strong>State appeals courts.</strong> They bind trial courts in the state, or in part of it. Some small states have none.</td></tr>
+<tr><th>First</th><td><strong>Trial-level courts.</strong> They decide one case. Nobody else has to follow.</td><td><strong>Trial courts.</strong> The same. In New York, confusingly, the trial court is called the “Supreme Court.”</td></tr></tbody></table>
+<h3>Two names that confuse everyone</h3><p><strong>The D.C. Circuit</strong> is a place. It is the federal appeals court for Washington, D.C. It hears many cases against federal agencies, such as the Copyright Office. Washington also has its own local courts, and the highest of them is called the D.C. Court of Appeals. You will find it under state courts.</p><p><strong>The Federal Circuit</strong> is not a place. It is one court that hears certain subjects, mainly patents, from every state. All the circuits are federal courts, but only this one has “Federal” as its name.</p></div></div></section>
 <section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Many individual judges have their own requirements that are not listed.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing or out of date? <a href="contact.html">Tell us</a>.</p></div></div></section>
 <section class="cta"><div class="wrap"><h2>One new ruling at a time</h2><p>We post new rulings on LinkedIn and add them here.</p><a class="btn" href="https://www.linkedin.com/company/botformed/" rel="noopener">Follow Botformed on LinkedIn</a></div></section>'''
 
 
 def detail(e, share):
     srcs = ' '.join(f'<a href="{u}" rel="noopener">{l}</a>' for l, u in e['src'])
+    who = f'<h2>Who must follow it</h2><p>{weight(e)} {e["binds"]}</p>' if 'weight' in e else ''
     more = [x for x in ENTRIES if x is not e and x['topic'] == e['topic'] and x['kind'] == e['kind']][:3]
     more_title = 'More on this topic' if more else 'Newest rulings'
     more = more or [x for x in ENTRIES if x is not e and x['kind'] == 'ruling'][:3]
     return f'''<article class="wrap prose page-top ruling"><p class="back"><a href="{spot(e)}">Back to the map</a></p><p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p>
-<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>{locator(e)}
-<h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{("What the court decided" if e.get("appeals") else "What the judge decided") if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p><h2>What to keep in mind</h2><p>{e["open"]}</p>
+<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Level</dt><dd>The highest court in the country</dd></div>' if e["ct"] == "us" else f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>{locator(e)}
+<h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{("What the judge decided" if e["ct"] == "trial" else "What the court decided") if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p>{who}<h2>What to keep in mind</h2><p>{e["open"]}</p>
 <div class="askbox"><h2>A question for your company</h2><p>{e["ask"]}</p></div>
 <h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="hint">Checked {UPDATED}. This page is general information, not legal advice. Courts change their rules and decisions can be reversed.</p>{share}
 <h2>{more_title}</h2><ul class="entries">{''.join(card(x) for x in more)}</ul></article>'''
