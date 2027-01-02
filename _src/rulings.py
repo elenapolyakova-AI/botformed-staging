@@ -77,6 +77,22 @@ AREAS = {  # area of law: what kind of case it was. Checked against each opinion
         'florida-ai-subpoenas nevada-expert-must-say tenth-circuit-lichfield illinois-google-ai-overview georgia-walters-openai tennessee-ai-videos-coach'),
     'rules': ('Court rules', 'Not cases. Rules on using AI, for everyone who files papers in that court.', ''),
 }
+# Four ways into the map, one for each section of the website. Order: name, section page, one sentence, AI questions (TOPICS), rulings shown on the section page.
+VIEWS = {
+    'business': ('Business', 'business', 'Buying, selling and using AI: prices, hiring tools, customers, suppliers and names.',
+        'price agents listen claims company names files harm calls feeds center work decide',
+        'third-circuit-hotel-prices california-workday-hiring ninth-circuit-amazon-perplexity california-otter-notetaker'),
+    'science': ('Science and IP', 'science', 'Who owns what AI helps to make, what it may learn from, and what happens to secrets. Patent cases will come later.',
+        'owner secrets names files experts',
+        'missouri-ideas-chatgpt dc-circuit-thaler third-circuit-ross california-anthropic-books'),
+    'governance': ('Corporate governance', 'management', 'What a board and management may have to explain: promises to investors, decisions about people, and records.',
+        'claims decide work chats files harm school',
+        'new-york-cvs-ai-denials minnesota-unitedhealth-ai texas-business-court-chat-log illinois-google-ai-overview'),
+    'law': ('Law and disputes', 'law', 'For lawyers and for anyone in a dispute: court filings, chats as evidence, experts and confidential files.',
+        'filing chats files experts evidence justice',
+        'kansas-ai-agent-folder florida-expert-ai-outputs new-york-heppner fifth-circuit-fletcher'),
+}
+assert {q for v in VIEWS.values() for q in v[3].split()} == set(TOPICS)
 LATER = {'federal-circuit-machine-learning', 'federal-circuit-ai-inventor'}  # patents: kept here for a later version of the map
 NAMES = dict(AL='Alabama', AK='Alaska', AZ='Arizona', AR='Arkansas', CA='California', CO='Colorado', CT='Connecticut', DE='Delaware', DC='District of Columbia', FL='Florida', GA='Georgia', HI='Hawaii', ID='Idaho', IL='Illinois', IN='Indiana', IA='Iowa', KS='Kansas', KY='Kentucky', LA='Louisiana', ME='Maine', MD='Maryland', MA='Massachusetts', MI='Michigan', MN='Minnesota', MS='Mississippi', MO='Missouri', MT='Montana', NE='Nebraska', NV='Nevada', NH='New Hampshire', NJ='New Jersey', NM='New Mexico', NY='New York', NC='North Carolina', ND='North Dakota', OH='Ohio', OK='Oklahoma', OR='Oregon', PA='Pennsylvania', RI='Rhode Island', SC='South Carolina', SD='South Dakota', TN='Tennessee', TX='Texas', UT='Utah', VT='Vermont', VA='Virginia', WA='Washington', WV='West Virginia', WI='Wisconsin', WY='Wyoming', PR='Puerto Rico', VI='U.S. Virgin Islands', GU='Guam', MP='Northern Mariana Islands')
 
@@ -1364,6 +1380,27 @@ def svg():
     return o + '</svg>'
 
 
+def views(e):
+    return [k for k, v in VIEWS.items() if e['topic'] in v[3].split()]
+
+
+def smallmap(k=''):
+    """Still map for the section pages and the home page. Shaded: a court that sits there has a ruling or rule in our list."""
+    on = {a for e in ALL if not e.get('appeals') and (not k or k in views(e)) for a in e['states']}
+    o = '<svg class="loc shade" viewBox="0 0 1050 735" aria-hidden="true">'
+    for a, d in GEO['rough'].items():
+        o += f'<path class="{"some" if a in on else "off"}" d="{d}"/>'
+    return o + '</svg>'
+
+
+def section(k):
+    """The rulings block on a section page: a small map and four rulings, each with a question for the company."""
+    by = {e['slug']: e for e in ENTRIES}
+    name, _, text, _, picks = VIEWS[k]
+    li = ''.join(f'<li><a href="ruling-{s}.html">{by[s]["head"]}</a><span>{by[s]["case"].rstrip(".")}. {LEVELS[by[s]["ct"]]}, {day(by[s])}. {by[s]["result"]}.</span><span class="q">{by[s]["ask"]}</span></li>' for s in picks.split())
+    return f'''<!--hold--><section class="band rulings"><div class="wrap split"><div><h2>What courts have said</h2><p>{text}</p><a class="maplink" href="ai-rulings.html#for-{k}" aria-label="Open the map of AI rulings for {name.lower()}">{smallmap(k)}</a><p class="hint">Shaded: a court there has a ruling or rule in our list.</p><p><a class="btn quiet" href="ai-rulings.html#for-{k}">Open these on the map</a></p></div><div><ul class="picks">{li}</ul><p class="hint">General information, not legal advice. Some of these cases continue, and decisions can be changed. <a href="disclaimer.html">Read the disclaimer</a>.</p></div></div></section><!--/hold-->'''
+
+
 def locator(e):
     """Small still map on a ruling's page: where the court sits."""
     c = circuit(e)
@@ -1460,19 +1497,20 @@ def index():
         return f'<button type="button" class="t-{TINT.get(c, "n")}" data-c="{c}" data-name="{cname(c)}" data-about="{about(c)}" aria-pressed="false">{label}</button>'
     places = ''.join(btn(c, order(c) if c.isdigit() else 'D.C.') for c in CNAME if c in CIRC)
     whole = btn('US', 'U.S. Supreme Court')
-    areas = ''.join(f'<button type="button" data-a="{k}" data-about="{v[1]}" aria-pressed="false">{v[0]}</button>' for k, v in AREAS.items())
+    areas = ''.join(f'<option value="{k}">{v[0]}</option>' for k, v in AREAS.items())
+    vs = ''.join(f'<button type="button" data-v="{k}" data-topics="{v[3]}" data-about="{v[2]}" aria-pressed="false">{v[0]}</button>' for k, v in VIEWS.items())
     return f'''<section class="band maphead"><div class="wrap"><h1>AI in U.S. courts: where the rulings stand</h1>
 <p class="lede">Choose your state to see what its courts, and the federal courts above it, have said about AI. In plain English, for people who run companies.</p>
-<p class="hint">Last updated {UPDATED}.</p></div></section>
+<p class="notice"><strong>General information, not legal advice.</strong> This is a selection, not a complete record. We prepare the summaries with the help of AI tools, and they can contain mistakes. Read the decision itself and ask a lawyer before you rely on it. <a href="disclaimer.html">Full disclaimer</a>. Last updated {UPDATED}.</p></div></section>
 <section class="band white mapband" id="rulings"><div class="wrap">
-<div class="areas" id="areas" role="group" aria-labelledby="areahead" hidden><p id="areahead">Area of law</p><button type="button" data-a="" data-about="" aria-pressed="true">All areas</button>{areas}<p class="hint" id="areatext" role="status"></p></div>
+<div class="views" id="views" role="group" aria-labelledby="viewhead" hidden><p id="viewhead">Show rulings for</p><button type="button" data-v="" data-topics="" data-about="Every ruling and rule in our list." aria-pressed="true">Everyone</button>{vs}<p class="hint" id="viewtext" role="status"></p></div>
 <div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="federal" aria-pressed="true">Federal courts, by circuit</button><button type="button" data-level="state" aria-pressed="false">State courts, by state</button></div>
 <label class="pick">Find your state <select id="state"><option value="">Choose a state or territory</option>{opts}</select></label></div>
 <div class="circs" id="circs"><div class="crow" role="group" aria-labelledby="crow1"><p id="crow1">12 circuits, each a region of the country</p>{places}</div>
 <div class="crow wide" role="group" aria-labelledby="crow2"><p id="crow2">Above all circuits</p>{whole}</div></div>
 <div class="maprow"><div class="sel" id="sel" role="status"><p class="seltitle" id="seltitle"></p><p id="seltext"></p><p class="selgo"><button type="button" class="linkish" id="other" hidden></button><button type="button" class="linkish" id="clear" hidden>Clear selection</button><a class="linkish godown" href="#list" id="godown" hidden></a></p></div>
 <div class="mapbox v-federal" id="mapbox">{svg()}<p class="hint" id="maphint"></p></div>
-<div class="listbox" id="list"><div class="filters"><label>AI question <select id="topic"><option value="">All questions</option>{topics}</select></label><label>Court level <select id="court"><option value="">All levels</option>{lv}</select></label><label>Search <input id="find" type="search" placeholder="A company or a word" autocomplete="off"></label></div><p id="count" class="count" role="status"></p><ul class="entries">{''.join(card(e) for e in ALL)}</ul></div></div></div></section>
+<div class="listbox" id="list"><div class="filters"><label>AI question <select id="topic"><option value="">All questions</option>{topics}</select></label><label>Area of law <select id="area"><option value="">All areas</option>{areas}</select></label><label>Court level <select id="court"><option value="">All levels</option>{lv}</select></label><label>Search <input id="find" type="search" placeholder="A company or a word" autocomplete="off"></label></div><p id="count" class="count" role="status"></p><ul class="entries">{''.join(card(e) for e in ALL)}</ul></div></div></div></section>
 {biggest()}
 <section class="band"><div class="wrap split"><div><h2>Who is above whom?</h2></div><div><p>The United States has two court systems, federal and state. In each one, a higher court’s published decision must be followed by the courts below it.</p>
 <table class="ladder"><thead><tr><th>Level</th><th>Federal courts</th><th>State courts</th></tr></thead><tbody>
@@ -1481,8 +1519,8 @@ def index():
 <tr><th>Middle</th><td>None</td><td><strong>State appeals courts.</strong> They bind trial courts in the state, or in part of it. Some small states have none.</td></tr>
 <tr><th>First</th><td><strong>Trial-level courts.</strong> They decide one case. Nobody else has to follow.</td><td><strong>Trial courts.</strong> The same. In New York, confusingly, the trial court is called the “Supreme Court.”</td></tr></tbody></table>
 <h3>Why Washington, D.C. has its own circuit</h3><p><strong>The D.C. Circuit</strong> is the federal appeals court for one city, Washington, D.C. It hears many cases against federal agencies, such as the Copyright Office. Washington also has its own local courts, and the highest of them is called the D.C. Court of Appeals. You will find it under state courts.</p></div></div></section>
-<section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. The rulings that matter most have their own page. Others open in the list with a short summary. Patent cases are not included yet. Many individual judges have their own requirements that are not listed.</p><p>The area of law says what kind of case it was, for example a divorce or a criminal trial. The AI question says what the court decided about AI.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing or out of date? <a href="contact.html">Tell us</a>.</p></div></div></section>
-<section class="cta"><div class="wrap"><h2>One new ruling at a time</h2><p>We post new rulings on LinkedIn and add them here.</p><a class="btn" href="https://www.linkedin.com/company/botformed/" rel="noopener">Follow Botformed on LinkedIn</a></div></section>'''
+<section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Missing a ruling here does not mean that none exists. The rulings that matter most have their own page. Others open in the list with a short summary. Patent cases are not included yet. Many individual judges have their own requirements that are not listed.</p><p>We find and summarize rulings with the help of AI tools. We then compare the main facts with the court’s own text, or with passages taken from it. We have not read every opinion from the first page to the last.</p><p>The area of law says what kind of case it was, for example a divorce or a criminal trial. The AI question says what the court decided about AI.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing, wrong or out of date? <a href="contact.html">Tell us</a>. We check it against the court’s document and correct the page.</p></div></div></section>
+<section class="cta"><div class="wrap"><h2>One ruling, four readers</h2><p>Our newsletter takes one AI ruling at a time and asks what it means for business, for science and IP, for the board and for the lawyer.</p><p class="buttons"><a class="btn" href="newsletter.html">See the newsletter</a><a class="btn quiet" href="checklist.html">Try the ten questions</a></p></div></section>'''
 
 
 def detail(e, share):
@@ -1492,10 +1530,10 @@ def detail(e, share):
     more_title = 'More on this AI question' if more else 'Newest rulings'
     more = more or [x for x in ENTRIES if x is not e and x['kind'] == 'ruling'][:3]
     return f'''<article class="wrap prose page-top ruling"><p class="back"><a href="{spot(e)}">Back to the map</a></p><p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p>
-<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Level</dt><dd>The highest court in the country</dd></div>' if e["ct"] == "us" else '<div><dt>Covers</dt><dd>Patents and a few other subjects, for the whole country</dd></div>' if circuit(e) == 'FC' else f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Area of law</dt><dd>{", ".join(f'<a href="ai-rulings.html#area-{a}">{AREAS[a][0]}</a>' for a in e["areas"])}</dd></div><div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>{locator(e)}
+<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Level</dt><dd>The highest court in the country</dd></div>' if e["ct"] == "us" else '<div><dt>Covers</dt><dd>Patents and a few other subjects, for the whole country</dd></div>' if circuit(e) == 'FC' else f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Area of law</dt><dd>{", ".join(f'<a href="ai-rulings.html#area-{a}">{AREAS[a][0]}</a>' for a in e["areas"])}</dd></div><div><dt>Useful for</dt><dd>{", ".join(f'<a href="ai-rulings.html#for-{k}">{VIEWS[k][0]}</a>' for k in views(e))}</dd></div><div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>{locator(e)}
 <h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{("What the judge decided" if e["ct"] == "trial" else "What the court decided") if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p>{who}<h2>What to keep in mind</h2><p>{e["open"]}</p>
-<div class="askbox"><h2>A question for your company</h2><p>{e["ask"]}</p></div>
-<h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="hint">Checked {UPDATED}. This page is general information, not legal advice. Courts change their rules and decisions can be reversed.</p>{share}
+<div class="askbox"><h2>A question for your company</h2><p>{e["ask"]}</p><p><a href="checklist.html">Try the ten questions about your company’s AI</a></p></div>
+<h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="notice"><strong>General information, not legal advice.</strong> Botformed is not a law firm. We prepared this summary with the help of AI tools, and it can contain mistakes. Courts change their rules, and decisions can be changed or reversed after the date below. Read the decision itself and ask a lawyer before you rely on it. <a href="disclaimer.html">Full disclaimer</a>. <a href="contact.html">Report a mistake</a>. Checked {UPDATED}.</p>{share}
 <h2>{more_title}</h2><ul class="entries">{''.join(card(x) for x in more)}</ul></article>'''
 
 

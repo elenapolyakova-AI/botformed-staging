@@ -1,6 +1,6 @@
 # Privacy notice
 
-Last updated: [launch date]
+Last updated: [legal date]
 
 This notice explains what Botformed Inc. ("Botformed", "we") collects through botformed.com, why, and who else handles it.
 
@@ -19,13 +19,15 @@ This notice explains what Botformed Inc. ("Botformed", "we") collects through bo
 
 We do not use advertising trackers, and we do not set cookies.<!--/count-->
 
-## Please do not send confidential information
+<!--hold-->**The newsletter.** If you sign up, we collect your email address and, if you tell us, what you read for. We use them only to send the newsletter. Every issue has a link to stop it.
+
+<!--/hold-->## Please do not send confidential information
 
 Our forms are for a first conversation. Do not include trade secrets, personal data about other people, or details of a legal dispute.
 
 ## How we use it
 
-We use what you send to reply to you, to discuss work you have asked about, and to keep a record of our correspondence. We do not sell it. We do not add you to a mailing list unless you ask us to.
+We use what you send to reply to you, to discuss work you have asked about, and to keep a record of our correspondence. We do not sell it. We do not add you to a mailing list unless you sign up for it.
 
 ## Who else handles it
 
@@ -38,7 +40,7 @@ We may also disclose information if the law requires it, for example in response
 
 ## How long we keep it
 
-Web3Forms is set to delete form messages after 30 days. Deletion can take several more days. Copies in our email stay until we delete them. We delete enquiries when we no longer need them, unless we must keep them for legal reasons.
+Web3Forms is set to delete form messages after 30 days. Deletion can take several more days. Copies in our email stay until we delete them. <!--hold-->We keep a newsletter address until you stop the newsletter. <!--/hold-->We delete enquiries when we no longer need them, unless we must keep them for legal reasons.
 
 ## Your choices
 

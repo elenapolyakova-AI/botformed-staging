@@ -82,7 +82,7 @@
       }).then(function (r) { return r.json(); }).then(function (j) {
         if (!j.success) throw new Error('not accepted');
         form.reset();
-        show([el('strong', 'Thank you. Your message has been sent.'), el('p', 'We aim to reply within two working days.')]);
+        show([el('strong', form.dataset.done ? 'Thank you.' : 'Thank you. Your message has been sent.'), el('p', form.dataset.done || 'We aim to reply within two working days.')]);
       }).catch(function () { fallback(data); }).then(function () {
         clearTimeout(timer); button.disabled = false; button.textContent = label;
       });

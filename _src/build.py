@@ -19,6 +19,7 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else 'staging'
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT
 BASE = {'staging': 'https://elenapolyakova-ai.github.io/botformed-staging/', 'live': 'https://botformed.com/'}[MODE]
 DRAFT = MODE == 'staging'
+NAV = [(s, n) for s, n in NAV if DRAFT or not PAGES[s].get('hold')]   # pages on hold stay out of the live menu
 WORDMARK = 'b<b>o</b>tformed'
 
 LINKEDIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.8h4V21H3zM9.6 9.8h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.7 2.6 4.7 6V21h-4v-5c0-1.200 0-2.900-1.800-2.900s-2 1.400-2 2.800V21h-4z"/></svg>'
@@ -61,6 +62,13 @@ COUNT = f"""<script type="module" src="https://static.cloudflareinsights.com/bea
 COUNT_CSP = ("script-src 'self' https://static.cloudflareinsights.com; ", ' https://cloudflareinsights.com') if COUNT else ('', '')
 
 
+def staged(text):
+    # <!--hold--> blocks are staging only, <!--live--> blocks replace them
+    drop = 'live' if DRAFT else 'hold'
+    text = re.sub(rf'<!--{drop}-->.*?<!--/{drop}-->\n?', '', text, flags=re.S)
+    return re.sub(r'<!--/?(hold|live)-->', '', text)
+
+
 def counted(text):
     # The privacy notice follows the token, so it always matches what the site does.
     drop = 'nocount' if TOKEN else 'count'
@@ -76,11 +84,9 @@ def page(slug, p):
     title = p['title'] if slug == 'home' else f"{p['title']} | Botformed"
     body = p.get('body', '')
     if 'md' in p:
-        body = f'<article class="wrap prose page-top"><h1>{p["title"]}</h1>{markdown(counted((ROOT / "_src" / "pages" / p["md"]).read_text()))}{p.get("after", "")}</article>'
-    body = body.replace('[launch date]', SITE['launch_date'])
-    drop = 'live' if DRAFT else 'hold'   # <!--hold--> blocks are staging only, <!--live--> blocks replace them
-    body = re.sub(rf'<!--{drop}-->.*?<!--/{drop}-->', '', body, flags=re.S)
-    body = re.sub(r'<!--/?(hold|live)-->', '', body)
+        body = f'<article class="wrap prose page-top"><h1>{p["title"]}</h1>{markdown(staged(counted((ROOT / "_src" / "pages" / p["md"]).read_text())))}{p.get("after", "")}</article>'
+    body = body.replace('[launch date]', SITE['launch_date']).replace('[legal date]', SITE['legal_date'])
+    body = staged(body)
     nav = ''.join(f'<li><a href="{s}.html"{" aria-current=page" if s == slug else ""}>{n}</a></li>' for s, n in NAV)
     robots = '<meta name="robots" content="noindex, nofollow">' if DRAFT or slug == '404' else ''
     draft = '<aside class="draft" aria-label="Draft notice">Draft for review. Not the live site.</aside>' if DRAFT else ''
@@ -132,8 +138,8 @@ def page(slug, p):
 <p>Botformed Inc., a Delaware corporation<br>Boston, Massachusetts<br><a href="mailto:info@botformed.com">info@botformed.com</a></p>
 <ul class="social"><li><a href="https://www.linkedin.com/company/botformed/" rel="me noopener" aria-label="Botformed on LinkedIn">{LINKEDIN}<span>LinkedIn</span></a></li><li><a href="https://x.com/botformed" rel="me noopener" aria-label="Botformed on X">{XLOGO}<span>X</span></a></li></ul></div>
 <nav aria-label="Footer"><ul>{''.join(f'<li><a href="{s}.html">{n}</a></li>' for s, n in NAV)}</ul>
-<ul><li><a href="what-to-expect.html">What to expect</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>{legal}</ul></nav>
-<p class="fine">Botformed is not a law firm and does not give legal advice. The people in the illustrations are invented and the illustrations were made with AI. © 2026 Botformed Inc.</p>
+<ul><li><a href="guides.html">Guides</a></li>{'<li><a href="newsletter.html">Newsletter</a></li>' if "newsletter" in PAGES else ""}<li><a href="what-to-expect.html">What to expect</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>{legal}</ul></nav>
+<p class="fine">Botformed is not a law firm. This site is general information, not legal advice, and using it does not make you a client. Please read the <a href="disclaimer.html">disclaimer</a> before you rely on anything here. The people in the illustrations are invented and the illustrations were made with AI. © 2026–2027 Botformed Inc.</p>
 </div></footer>
 {COUNT}
 </body>
