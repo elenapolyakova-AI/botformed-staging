@@ -320,6 +320,8 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-ksd-2_25-cv-02352/pdf/USCOURTS-ksd-2_25-cv-02352-0.pdf',
     'Johnson v. Dunn, Case No. 2:21-cv-01701-AMM, 792 F. Supp. 3d 1241, United States District Court for the Northern District of Alabama, July 23, 2025':
         'https://storage.courtlistener.com/recap/gov.uscourts.alnd.179677/gov.uscourts.alnd.179677.204.0.pdf',
+    'Jones v. Delta Air Lines, Inc., Case No. 2:24-cv-11224, United States District Court for the Eastern District of Michigan, April 22, 2026':
+        'https://storage.courtlistener.com/recap/gov.uscourts.mied.376911/gov.uscourts.mied.376911.124.0.pdf',
     'Jones v. Peloton Interactive, Inc., Case No. 3:23-cv-01082, United States District Court for the Southern District of California, July 5, 2024':
         'https://www.govinfo.gov/content/pkg/USCOURTS-casd-3_23-cv-01082/pdf/USCOURTS-casd-3_23-cv-01082-0.pdf',
     'Juries.AI, Inc. v. Sheu, Case No. 5:25-cv-10188, 2025 WL 3290235, United States District Court for the Northern District of California, November 25, 2025':
@@ -688,6 +690,8 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-mnd-0_18-cr-00194/pdf/USCOURTS-mnd-0_18-cr-00194-3.pdf',
     'United States v. Lizarraga-Tirado, No. 13-10530, 789 F.3d 1107, United States Court of Appeals for the Ninth Circuit, June 18, 2015':
         'https://www.govinfo.gov/content/pkg/USCOURTS-ca9-13-10530/pdf/USCOURTS-ca9-13-10530-0.pdf',
+    'United States v. Lowers, Case No. 5:22-cr-00178, 715 F. Supp. 3d 741, United States District Court for the Eastern District of North Carolina, February 5, 2024':
+        'https://leagle.com/decision/infdco20240206c77',
     'United States v. Maher, No. 23-6181-cr, 120 F.4th 297, United States Court of Appeals for the Second Circuit, October 30, 2024':
         'https://storage.courtlistener.com/pdf/2024/10/30/united_states_v._maher.pdf',
     'United States v. Michel, Case No. 1:19-cr-00148, United States District Court for the District of Columbia, August 30, 2024':
