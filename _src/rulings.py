@@ -592,6 +592,8 @@ def circuit(e):
 
 
 def cname(c):
+    if c == 'FC':
+        return 'National patent appeals court'
     return CNAME[c] + ('' if c == 'US' else ' Circuit')
 
 
@@ -611,7 +613,7 @@ def about(c):
     if c == 'DC':
         return 'The federal appeals court for one city, Washington, D.C. It is lit up in the circle on the map. Government agencies sit there, so this court decides many cases against them, such as a case against the Copyright Office.'
     if c == 'FC':
-        return 'It is about the subject, not the place. This one court hears patent appeals from every state, and a few other kinds of cases. If a company in Texas loses a patent case, its appeal goes here, not to the Fifth Circuit. That is why the whole map lights up.'
+        return 'One court for patent appeals from every state, and a few other kinds of cases. If a company in Texas loses a patent case, its appeal goes here, not to the Fifth Circuit. Lawyers call this court the Federal Circuit.'
     return 'Covers ' + area(c) + '.'
 
 
@@ -723,15 +725,18 @@ def index():
     topics = ''.join(f'<option value="{k}">{v[0]}</option>' for k, v in TOPICS.items())
     opts = ''.join(f'<option value="{a}">{n}</option>' for a, n in sorted(NAMES.items(), key=lambda x: x[1]))
     lv = ''.join(f'<option value="{k}" data-level="{"federal" if k in ("us", "appeals") else "state" if k in ("high", "sapp") else ""}">{v}</option>' for k, v in LEVELS.items())
-    btns = ''.join(f'<button type="button" class="t-{TINT.get(c, "n")}" data-c="{c}" data-name="{cname(c)}" data-about="{about(c)}" aria-pressed="false">{order(c) if c.isdigit() else 'Washington, D.C.' if c == 'DC' else 'Patents (Federal Circuit)' if c == 'FC' else cname(c)} <span></span></button>' for c in ['US'] + [c for c in CNAME if c != 'US'])
+    def btn(c, label):
+        return f'<button type="button" class="t-{TINT.get(c, "n")}" data-c="{c}" data-name="{cname(c)}" data-about="{about(c)}" aria-pressed="false">{label} <span class="n"></span></button>'
+    places = ''.join(btn(c, order(c) if c.isdigit() else 'D.C.') for c in CNAME if c in CIRC)
+    whole = btn('US', 'U.S. Supreme Court') + btn('FC', 'National patent appeals court <small>Federal Circuit</small>')
     return f'''<section class="band maphead"><div class="wrap"><h1>AI in U.S. courts: where the rulings stand</h1>
 <p class="lede">Choose your state to see what its courts, and the federal courts above it, have said about AI. In plain English, for people who run companies.</p>
 <p class="hint">{len(ENTRIES)} entries, last updated {UPDATED}.</p></div></section>
 <section class="band white mapband" id="rulings"><div class="wrap">
 <div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="federal" aria-pressed="true">Federal courts, by circuit</button><button type="button" data-level="state" aria-pressed="false">State courts, by state</button></div>
 <label class="pick">Find your state <select id="state"><option value="">Choose a state or territory</option>{opts}</select></label></div>
-<div class="circs" id="circs" role="group" aria-label="Federal courts, with the number of entries">{btns}</div>
-<p class="hint circhint" id="circhint">The numbers and Washington, D.C. are places. The Federal Circuit is a subject: patent appeals from the whole country go to this one court.</p>
+<div class="circs" id="circs"><div class="crow" role="group" aria-labelledby="crow1"><p id="crow1">12 circuits, each a region of the country</p>{places}</div>
+<div class="crow wide" role="group" aria-labelledby="crow2"><p id="crow2">Courts for the whole country</p>{whole}</div></div>
 <div class="maprow"><div class="sel" id="sel" role="status"><p class="seltitle" id="seltitle"></p><p id="seltext"></p><p class="selgo"><button type="button" class="linkish" id="other" hidden></button><button type="button" class="linkish" id="clear" hidden>Clear selection</button><a class="linkish godown" href="#list" id="godown" hidden></a></p></div>
 <div class="mapbox v-federal" id="mapbox">{svg()}<p class="hint" id="maphint"></p></div>
 <div class="listbox" id="list"><div class="filters"><label>Topic <select id="topic"><option value="">All topics</option>{topics}</select></label><label>Court level <select id="court"><option value="">All levels</option>{lv}</select></label></div><p id="count" class="count" role="status"></p><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>
@@ -739,10 +744,10 @@ def index():
 <section class="band"><div class="wrap split"><div><h2>Who is above whom?</h2></div><div><p>The United States has two court systems, federal and state. In each one, a higher court’s published decision must be followed by the courts below it.</p>
 <table class="ladder"><thead><tr><th>Level</th><th>Federal courts</th><th>State courts</th></tr></thead><tbody>
 <tr><th>Top</th><td colspan="2"><strong>U.S. Supreme Court.</strong> Binds every court in the country on federal law.</td></tr>
-<tr><th>High</th><td><strong>Federal appeals courts</strong>, called circuits. Each binds the federal trial courts in its region.</td><td><strong>The state’s highest court</strong>, usually called its supreme court. It binds all courts of that state.</td></tr>
+<tr><th>High</th><td><strong>Federal appeals courts.</strong> There are 12 regions, called circuits. Each court binds the federal trial courts in its region. One more court hears patent appeals from the whole country.</td><td><strong>The state’s highest court</strong>, usually called its supreme court. It binds all courts of that state.</td></tr>
 <tr><th>Middle</th><td>None</td><td><strong>State appeals courts.</strong> They bind trial courts in the state, or in part of it. Some small states have none.</td></tr>
 <tr><th>First</th><td><strong>Trial-level courts.</strong> They decide one case. Nobody else has to follow.</td><td><strong>Trial courts.</strong> The same. In New York, confusingly, the trial court is called the “Supreme Court.”</td></tr></tbody></table>
-<h3>Two names that confuse everyone</h3><p><strong>The D.C. Circuit</strong> is a place. It is the federal appeals court for Washington, D.C. It hears many cases against federal agencies, such as the Copyright Office. Washington also has its own local courts, and the highest of them is called the D.C. Court of Appeals. You will find it under state courts.</p><p><strong>The Federal Circuit</strong> is not a place. It is one court that hears certain subjects, mainly patents, from every state. All the circuits are federal courts, but only this one has “Federal” as its name.</p></div></div></section>
+<h3>Washington, D.C. and the patent court</h3><p><strong>The D.C. Circuit</strong> is the federal appeals court for one city, Washington, D.C. It hears many cases against federal agencies, such as the Copyright Office. Washington also has its own local courts, and the highest of them is called the D.C. Court of Appeals. You will find it under state courts.</p><p><strong>The national patent appeals court</strong> is not a region. It hears patent appeals, and a few other kinds of cases, from every state. Its official name is the U.S. Court of Appeals for the Federal Circuit.</p></div></div></section>
 <section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Many individual judges have their own requirements that are not listed.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing or out of date? <a href="contact.html">Tell us</a>.</p></div></div></section>
 <section class="cta"><div class="wrap"><h2>One new ruling at a time</h2><p>We post new rulings on LinkedIn and add them here.</p><a class="btn" href="https://www.linkedin.com/company/botformed/" rel="noopener">Follow Botformed on LinkedIn</a></div></section>'''
 
@@ -754,7 +759,7 @@ def detail(e, share):
     more_title = 'More on this topic' if more else 'Newest rulings'
     more = more or [x for x in ENTRIES if x is not e and x['kind'] == 'ruling'][:3]
     return f'''<article class="wrap prose page-top ruling"><p class="back"><a href="{spot(e)}">Back to the map</a></p><p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p>
-<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Level</dt><dd>The highest court in the country</dd></div>' if e["ct"] == "us" else f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>{locator(e)}
+<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Level</dt><dd>The highest court in the country</dd></div>' if e["ct"] == "us" else '<div><dt>Covers</dt><dd>Patents and a few other subjects, for the whole country</dd></div>' if circuit(e) == 'FC' else f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>{locator(e)}
 <h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{("What the judge decided" if e["ct"] == "trial" else "What the court decided") if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p>{who}<h2>What to keep in mind</h2><p>{e["open"]}</p>
 <div class="askbox"><h2>A question for your company</h2><p>{e["ask"]}</p></div>
 <h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="hint">Checked {UPDATED}. This page is general information, not legal advice. Courts change their rules and decisions can be reversed.</p>{share}

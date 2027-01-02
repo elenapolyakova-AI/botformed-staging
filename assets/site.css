@@ -116,3 +116,5 @@ footer nav{display:grid;grid-template-columns:1fr 1fr;gap:24px}footer ul{list-st
 #map #dc.on .lens{fill:#FDE3D2;stroke:#C84434;stroke-width:7}#map #dc.on .lead{stroke:#C84434;stroke-width:4}#map #dc.on .dot{fill:#C84434;r:9px}#map #dc.on text{fill:#C84434;font-weight:700}
 #banner{display:none;pointer-events:none}#map.whole #banner{display:block}#banner rect{fill:#2A211C}#map #banner text{fill:#fff;font:600 46px Oxanium,sans-serif}#map #banner text+text{font-size:36px}#map.whole .pill,#map.whole .ab{display:none}
 @media (max-width:640px){#map .sm{display:none}#map #dc .tn{font-size:24px}}
+.circs{display:block}.crow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.crow p{flex:0 0 100%;margin:0;font-weight:600;font-size:16px}.crow.wide button{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 16px}.crow.wide button[aria-pressed=true]{background:var(--red);border-color:var(--red)}.crow small{font-weight:400;font-size:14px;margin-left:4px}
+@media (min-width:1061px){.crow.wide p{flex:none;margin-right:10px}}
