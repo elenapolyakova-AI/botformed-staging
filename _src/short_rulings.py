@@ -28,7 +28,7 @@ s('2025-07-17', 'CA', 'trial', 'owner', 'copyright', 'Bartz v. Anthropic PBC (cl
 s('2016-07-13', 's:WI', 'high', 'justice', 'criminal', 'State v. Loomis', 'Allowed, with limits',
   'A judge may look at a secret risk score, but may not rest a sentence on it',
   'A man said that it was unfair to sentence him with the help of COMPAS, a program whose method is a trade secret. Wisconsin’s highest court allowed it with warnings: the score may not decide prison or its length, and the judge must give other reasons.',
-  'State v. Loomis, No. 2015AP157-CR, 881 N.W.2d 749, Supreme Court of Wisconsin, July 13, 2016')
+  'State v. Loomis, No. 2015AP157-CR, 2016 WI 68, 881 N.W.2d 749, Supreme Court of Wisconsin, July 13, 2016')
 s('2021-02-03', 's:NJ', 'sapp', 'justice', 'criminal', 'State v. Pickett', 'Code must be shown',
   'The defense may inspect the code behind DNA software',
   'A program called TrueAllele linked a man to a shooting from mixed DNA. The court ordered access to its source code, under confidentiality, so that his side could test it. Whether the program is reliable was left open.',
@@ -1235,7 +1235,7 @@ s('2026-06-18', 'AZ', 'trial', 'evidence', 'reputation', 'Jacobs v. Jones', 'Mos
   'Jacobs says that online posts called the lawyer a criminal, and one came with an AI video of FBI agents tackling and arresting Jacobs. The judge removed one claim, which may be filed again, and let the others continue. Nothing is proven yet.',
   'Jacobs v. Jones, Case No. 2:25-cv-03428-SMB, United States District Court for the District of Arizona, June 18, 2026')
 s('2026-05-14', 'PA', 'trial', 'owner', 'copyright', 'Vedros v. The Sterling Group of the Twin Tiers, Inc.', 'Photographer won',
-  '“AI could have made this picture” is no excuse for using a photographer’s work',
+  'Saying that AI could have made the picture is no excuse for using a photographer’s work',
   'A business used a photo without permission and argued that copyright should not protect a picture that AI could have produced. The judge refused: that rule would destroy the foundations of copyright law. The business is liable, and the amount is still to be decided.',
   'Vedros v. The Sterling Group of the Twin Tiers, Inc., Case No. 4:24-cv-02183, United States District Court for the Middle District of Pennsylvania, May 14, 2026')
 s('2025-11-21', 'FL', 'trial', 'filing', 'immigration', 'Dubinin v. Papazian', 'Case thrown out',
@@ -1271,7 +1271,7 @@ s('2026-10-29', 'c:9', 'appeals', 'work', 'work', 'Uber Technologies, Inc. v. Ci
   'A city law requires fair warning and reasons before an app shuts out a worker. Uber and Instacart asked to block it during the lawsuit. The appeals court refused. One judge disagreed in part.',
   'Uber Technologies, Inc. v. City of Seattle, Nos. 25-228, 25-231, 2026 WL 3255510, United States Court of Appeals for the Ninth Circuit, October 29, 2026')
 s('2024-02-26', 'CA', 'trial', 'claims', 'business', 'Federal Trade Commission v. Automators LLC', 'Ban and judgment',
-  'Sellers of “AI-powered” online stores are banned from that business',
+  'Sellers of online stores run with AI are banned from that business',
   'The government said that buyers were promised easy profits from stores run with AI. In an agreed order, the sellers accepted a judgment of $21.8 million, a ban on selling such business offers, and no more false claims about profits from AI.',
   'Federal Trade Commission v. Automators LLC, Case No. 3:23-cv-01444, United States District Court for the Southern District of California, February 26, 2024')
 s('2024-12-03', 'CA', 'trial', 'claims', 'business', 'Federal Trade Commission v. Ascend Capventures Inc.', 'Claims stopped for now',

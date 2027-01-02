@@ -5,6 +5,7 @@ head (the finding in one sentence), result (short label), what, decided, open, a
 """
 import re
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -846,8 +847,8 @@ R('florida-tesla-autopilot', '2026-02-19', 'federal', 'FL', 'harm', 'U.S. Distri
 R('illinois-google-ai-overview', '2026-09-14', 'federal', 'IL', 'harm', 'U.S. District Court, Northern District of Illinois', 'Keene v. Google LLC', 'Partly goes forward',
   'Google must answer for an AI summary that invented a life sentence',
   'An author who had worked with the FBI said that Google’s AI Overviews told readers that he was serving a life sentence. He was not.',
-  'The judge let two defamation claims about the life sentence go forward. A claim about drug trafficking was dismissed because the statement was true in substance, and a fourth claim was dismissed for now.',
-  'Nobody has decided yet whether Google is liable.',
+  'The judge let two defamation claims about the life sentence go forward. A claim about drug trafficking was dismissed because the statement was true in substance. A fourth claim was dismissed for now.',
+  'Nobody has decided yet whether Google is liable. The author filed a corrected complaint in October 2026.',
   'Do you know what AI search tools say about your company and its leaders?',
   []),
 R('georgia-walters-openai', '2025-05-19', 'state', 'GA', 'harm', 'Superior Court of Gwinnett County, Georgia', 'Walters v. OpenAI, LLC', 'OpenAI won',
@@ -900,7 +901,7 @@ R('michigan-sirius-hiring', '2026-09-30', 'federal', 'MI', 'decide', 'U.S. Distr
   'Do you test whether your hiring software rejects one group more often than another?',
   []),
 R('minnesota-xai-nudify', '2026-09-04', 'federal', 'MN', 'evidence', 'U.S. District Court, Minnesota', 'X.AI LLC v. Ellison', 'Request refused',
-  'xAI could not block Minnesota’s law on AI “undressing” tools',
+  'xAI could not block Minnesota’s law on AI tools that undress people in pictures',
   'Minnesota passed a law against AI tools that make fake nude pictures of real people. xAI, the company behind Grok, asked the judge to stop the state from using it.',
   'The judge refused to block the law for now. The company had waited too long and had not shown the harm it needed to show.',
   'Whether the law breaks the free speech guarantee has not been decided.',
@@ -1211,6 +1212,7 @@ H('kansas-lingle', '2026-11-20', 'KS', 'sapp', 'Kansas Court of Appeals', 'filin
   [], weight='notable'),
 ]
 from short_rulings import S, CITES
+from public_sources import PUBLIC
 ENTRIES += [
 H('wisconsin-loomis', '2016-07-13', 'WI', 'high', 'Supreme Court of Wisconsin', 'justice', 'State v. Loomis', 'Allowed, with limits',
   'A judge may look at a secret risk score, but may not rest a sentence on it',
@@ -1312,6 +1314,14 @@ for day_, where, ct, topic, ar, case, result, head, text, cite in S:
         e['weight'] = 'notable'
     SHORT.append(e)
 assert len({e['cite'] for e in SHORT}) == len(SHORT)
+for e in ENTRIES + SHORT:
+    e['pub'] = PUBLIC.get(e.get('cite') or CITE.get(e.get('slug')), '')
+unknown = set(PUBLIC) - {e.get('cite') or CITE.get(e.get('slug')) for e in ENTRIES + SHORT}
+assert not unknown, unknown
+LIVE = len(sys.argv) > 1 and sys.argv[1] == 'live'
+if LIVE:  # the live site shows a ruling only when its public copy is confirmed in public_sources.py
+    ENTRIES = [e for e in ENTRIES if e['pub'] or e['kind'] == 'rule']
+    SHORT = [e for e in SHORT if e['pub']]
 ALL = sorted(ENTRIES + SHORT, key=lambda e: e['date'] + ('-00' if len(e['date']) == 7 else ''), reverse=True)
 DCBIG = 'M901.4,434.9L925.7,410.0L938.5,422.1L968.6,452.0L926.9,494.0L925.7,474.1L926.9,460.9L901.4,434.9Z'  # Washington, D.C., enlarged, drawn in a circle at (935, 452)
 SMALL = ['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC']
@@ -1320,6 +1330,12 @@ PILL = {'1': (1005, 105), '2': (938, 222), '3': (915, 266), '4': (908, 345), '5'
 TINT = {'1': 'c', '2': 'a', '3': 'd', '4': 'c', '5': 'd', '6': 'b', '7': 'a', '8': 'c', '9': 'a', '10': 'b', '11': 'a', 'DC': 'b'}
 TERR = {'HI': (0, 'Hawaii'), 'GU': (212, 'Guam'), 'MP': (424, 'N. Mariana Islands'), 'PR': (636, 'Puerto Rico'), 'VI': (848, 'U.S. Virgin Islands')}  # shown in boxes
 OF = {a: c for c, st in CIRC.items() for a in st}  # state or territory: its circuit
+
+
+def readlink(e):
+    if not e['pub']:
+        return '' if e['kind'] == 'rule' else '<p class="srcs hint">Staging note: public copy not confirmed yet. This entry stays off the live site until it is.</p>'
+    return f'<p class="srcs"><a class="read" href="{e["pub"]}" rel="noopener">Read the ruling (PDF)</a></p>'
 
 
 def circuit(e):
@@ -1460,7 +1476,7 @@ def card(e):
         whole = '' if e['states'] else '<span>Whole country</span>'
         return (f'<li class="entry short" data-level="{e["level"]}" data-topic="{e["topic"]}" data-areas="{" ".join(e["areas"])}" data-states="{" ".join(e["states"])}" data-circuit="{circuit(e)}" data-court="{e["ct"]}"><details><summary>'
                 f'<span class="meta">{tag(e)}{whole or place(e)}<span>{day(e)}</span></span><h3>{e["head"]}</h3>'
-                f'<span class="sub"><strong>{e["result"]}.</strong> {kinds(e)}.</span></summary><p>{e["text"]}</p><p class="cite">{e["cite"]}.</p>{f'<p class="wt">{weight(e)}</p>' if "weight" in e else ""}</details></li>')
+                f'<span class="sub"><strong>{e["result"]}.</strong> {kinds(e)}.</span></summary><p>{e["text"]}</p><p class="cite">{e["cite"]}.</p>{readlink(e)}{f'<p class="wt">{weight(e)}</p>' if "weight" in e else ""}</details></li>')
     return (f'<li class="entry" data-level="{e["level"]}" data-topic="{e["topic"]}" data-areas="{" ".join(e["areas"])}" data-states="{" ".join(e["states"])}" data-circuit="{circuit(e)}" data-court="{e["ct"]}"><a href="ruling-{e["slug"]}.html">'
             f'<p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p><h3>{e["head"]}</h3>'
             f'<p class="sub"><strong>{e["result"]}.</strong> {kinds(e)}. {e["case"].rstrip(".")}.</p>{f'<p class="wt">{weight(e)}</p>' if "weight" in e else ""}</a></li>')
@@ -1519,12 +1535,12 @@ def index():
 <tr><th>Middle</th><td>None</td><td><strong>State appeals courts.</strong> They bind trial courts in the state, or in part of it. Some small states have none.</td></tr>
 <tr><th>First</th><td><strong>Trial-level courts.</strong> They decide one case. Nobody else has to follow.</td><td><strong>Trial courts.</strong> The same. In New York, confusingly, the trial court is called the “Supreme Court.”</td></tr></tbody></table>
 <h3>Why Washington, D.C. has its own circuit</h3><p><strong>The D.C. Circuit</strong> is the federal appeals court for one city, Washington, D.C. It hears many cases against federal agencies, such as the Copyright Office. Washington also has its own local courts, and the highest of them is called the D.C. Court of Appeals. You will find it under state courts.</p></div></div></section>
-<section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Missing a ruling here does not mean that none exists. The rulings that matter most have their own page. Others open in the list with a short summary. Patent cases are not included yet. Many individual judges have their own requirements that are not listed.</p><p>We find and summarize rulings with the help of AI tools. We then compare the main facts with the court’s own text, or with passages taken from it. We have not read every opinion from the first page to the last.</p><p>The area of law says what kind of case it was, for example a divorce or a criminal trial. The AI question says what the court decided about AI.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing, wrong or out of date? <a href="contact.html">Tell us</a>. We check it against the court’s document and correct the page.</p></div></div></section>
-<section class="cta"><div class="wrap"><h2>One ruling, four readers</h2><p>Our newsletter takes one AI ruling at a time and asks what it means for business, for science and IP, for the board and for the lawyer.</p><p class="buttons"><a class="btn" href="newsletter.html">See the newsletter</a><a class="btn quiet" href="checklist.html">Try the ten questions</a></p></div></section>'''
+<section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Missing a ruling here does not mean that none exists. The rulings that matter most have their own page. Others open in the list with a short summary. Patent cases are not included yet. Many individual judges have their own requirements that are not listed.</p><p>We find and summarize rulings with the help of AI tools. We then compare the main facts with the court’s own text, or with passages taken from it. We have not read every opinion from the first page to the last.</p><p>The area of law says what kind of case it was, for example a divorce or a criminal trial. The AI question says what the court decided about AI.</p><p>Each ruling carries its full citation and a link to a free public copy of the decision, so that you or your lawyer can read it. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing, wrong or out of date? <a href="contact.html">Tell us</a>. We check it against the court’s document and correct the page.</p></div></div></section>
+<!--hold--><section class="cta"><div class="wrap"><h2>One ruling, four readers</h2><p>Our newsletter takes one AI ruling at a time and asks what it means for business, for science and IP, for the board and for the lawyer.</p><p class="buttons"><a class="btn" href="newsletter.html">See the newsletter</a><a class="btn quiet" href="checklist.html">Try the ten questions</a></p></div></section><!--/hold-->'''
 
 
 def detail(e, share):
-    srcs = ' '.join(f'<a href="{u}" rel="noopener">{l}</a>' for l, u in e['src'])
+    srcs = ' '.join(f'<a href="{u}" rel="noopener">{l}</a>' for l, u in e['src'] if not (e['pub'] and l in ('Read the opinion', 'Read the order')))
     who = f'<h2>Who must follow it</h2><p>{weight(e)} {e["binds"]}</p>' if 'weight' in e else ''
     more = [x for x in ENTRIES if x is not e and x['topic'] == e['topic'] and x['kind'] == e['kind']][:3]
     more_title = 'More on this AI question' if more else 'Newest rulings'
@@ -1533,7 +1549,7 @@ def detail(e, share):
 <h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Level</dt><dd>The highest court in the country</dd></div>' if e["ct"] == "us" else '<div><dt>Covers</dt><dd>Patents and a few other subjects, for the whole country</dd></div>' if circuit(e) == 'FC' else f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Area of law</dt><dd>{", ".join(f'<a href="ai-rulings.html#area-{a}">{AREAS[a][0]}</a>' for a in e["areas"])}</dd></div><div><dt>Useful for</dt><dd>{", ".join(f'<a href="ai-rulings.html#for-{k}">{VIEWS[k][0]}</a>' for k in views(e))}</dd></div><div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>{locator(e)}
 <h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{("What the judge decided" if e["ct"] == "trial" else "What the court decided") if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p>{who}<h2>What to keep in mind</h2><p>{e["open"]}</p>
 <div class="askbox"><h2>A question for your company</h2><p>{e["ask"]}</p><p><a href="checklist.html">Try the ten questions about your company’s AI</a></p></div>
-<h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="notice"><strong>General information, not legal advice.</strong> Botformed is not a law firm. We prepared this summary with the help of AI tools, and it can contain mistakes. Courts change their rules, and decisions can be changed or reversed after the date below. Read the decision itself and ask a lawyer before you rely on it. <a href="disclaimer.html">Full disclaimer</a>. <a href="contact.html">Report a mistake</a>. Checked {UPDATED}.</p>{share}
+<h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{readlink(e)}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="notice"><strong>General information, not legal advice.</strong> Botformed is not a law firm. We prepared this summary with the help of AI tools, and it can contain mistakes. Courts change their rules, and decisions can be changed or reversed after the date below. Read the decision itself and ask a lawyer before you rely on it. <a href="disclaimer.html">Full disclaimer</a>. <a href="contact.html">Report a mistake</a>. Checked {UPDATED}.</p>{share}
 <h2>{more_title}</h2><ul class="entries">{''.join(card(x) for x in more)}</ul></article>'''
 
 
