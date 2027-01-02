@@ -717,6 +717,347 @@ s('2026-03-30', 'CA', 'trial', 'agents', 'business', 'Reddit, Inc. v. Anthropic 
   'Reddit’s case against Anthropic is about broken promises, not copyright',
   'Reddit says that Anthropic’s robots copied its pages to train Claude, against its terms of use. Anthropic wanted a federal court and copyright law. The judge sent the case back to a California state court. Nobody has decided yet who is right.',
   'Reddit, Inc. v. Anthropic PBC, Case No. 3:25-cv-05643, Docket No. 60, United States District Court for the Northern District of California, March 30, 2026')
+# Added January 2, 2027, second wave. Each answer came from the opinion itself through the research tool.
+s('2022-02-28', 's:CA', 'sapp', 'justice', 'criminal', 'People v. Davis', 'Software accepted',
+  'A California appeals court accepts DNA software called STRmix',
+  'A shoelace carried DNA from several people, too mixed for an analyst to read. STRmix, a program used in many crime labs, worked out the odds. The court found it widely accepted by scientists. Whether the defense may see its code was not decided.',
+  'People v. Davis, No. C089567, 75 Cal. App. 5th 694, Court of Appeal of California, Third Appellate District, February 28, 2022')
+s('2026-08-19', 's:NY', 'trial', 'justice', 'criminal', 'People v. Torres', 'Identification stands',
+  'A New York judge calls a face match a lead, not proof',
+  'Police software compared a camera picture with a photo database and returned a name. Two witnesses then picked the same person from photos. The judge refused to throw out their choice, and did not count the software’s match as a reason for the arrest.',
+  'People v. Torres, Docket No. CR-005945-25NY, 2026 NY Slip Op 51332(U), Criminal Court of the City of New York, New York County, August 19, 2026 (unpublished)')
+s('2021-03-05', 'c:6', 'appeals', 'justice', 'criminal', 'United States v. Gissantaner', 'Software accepted',
+  'DNA software may be used even when only 7 percent of a sample points to the accused',
+  'STRmix gave odds of 49 million to 1 from a handful of cells on a gun. A trial judge had kept the result out. The appeals court let it in, and added that the jury may still hear about its weak points and about other ways the cells could have got there.',
+  'United States v. Gissantaner, No. 19-2305, 990 F.3d 457, United States Court of Appeals for the Sixth Circuit, March 5, 2021')
+s('2019-11-01', 's:NE', 'high', 'justice', 'criminal', 'State v. Simmer', 'Software accepted',
+  'Nebraska’s highest court accepts DNA software, but not forever',
+  'TrueAllele linked the accused to DNA on a knife handle and a doorknob. The court found no mistake in letting the jury hear it. It added that the ruling does not bind every later case, because science can change.',
+  'State v. Simmer, No. S-18-500, 935 N.W.2d 167, Supreme Court of Nebraska, November 1, 2019')
+s('2021-12-16', 's:TN', 'sapp', 'justice', 'criminal', 'State v. Watkins', 'Software accepted',
+  'In Tennessee, DNA software goes to the jury without a test of its reliability first',
+  'TrueAllele analyzed mixed DNA from a pants pocket. A state law lets DNA analysis in without first proving the method. The court held that the law covers software too. The defense may attack it in front of the jury.',
+  'State v. Watkins, No. M2020-00035-CCA-R3-CD, 648 S.W.3d 235, Court of Criminal Appeals of Tennessee, December 16, 2021')
+s('2025-09-03', 's:NY', 'trial', 'justice', 'criminal', 'People v. Heuermann', 'Software accepted',
+  'New DNA software may be used in the Gilgo Beach murder case',
+  'A lab read DNA from hairs without roots and used a program called IBDGem to compare it with a suspect. The defense said that the odds looked stronger than they should. The judge found the method accepted by scientists and allowed it at trial.',
+  'People v. Heuermann, Case No. 73544-24, 2025 NY Slip Op 25203, Supreme Court of New York, Suffolk County, September 3, 2025')
+s('2024-09-05', 'c:9', 'appeals', 'justice', 'criminal', 'United States v. Russell', 'Judgment undone',
+  'A judge must check DNA software before the jury hears it',
+  'The trial judge let in a STRmix result and said only that the expert was qualified. The appeals court said that this is not enough: the method itself must be found reliable. It undid the judgment and sent the case back for that check.',
+  'United States v. Russell, No. 22-50056, 2024 WL 4054382, United States Court of Appeals for the Ninth Circuit, September 5, 2024 (unpublished)')
+s('2024-06-10', 'CA', 'trial', 'justice', 'criminal', 'United States v. Ortiz', 'Software result kept out',
+  'Odds of 542 million to one were kept from the jury',
+  'The analyst told STRmix that five people had touched a gun. The judge found that it was likely six or more, a mix the lab had not shown the software could handle. The result stayed out of the trial.',
+  'United States v. Ortiz, Case No. 3:21-cr-02503, 736 F. Supp. 3d 895, United States District Court for the Southern District of California, June 10, 2024')
+s('2025-08-22', 'OK', 'trial', 'justice', 'criminal', 'United States v. Ramirez Acosta', 'Camera alert allowed',
+  'One picture of a license plate in Tulsa was not a search',
+  'A Flock camera read a plate that was listed as stolen and alerted a deputy within minutes. The judge said that a plate on a public road is open to everyone, so no warrant was needed. Whether Oklahoma’s own camera law was broken was not decided.',
+  'United States v. Ramirez Acosta, Case No. 4:25-cr-00239, 2025 WL 2427700, United States District Court for the Northern District of Oklahoma, August 22, 2025')
+s('2025-11-26', 'TN', 'trial', 'evidence', 'criminal', 'United States v. Ostein', 'Face search allowed',
+  'Police may run a face search against public web pictures without a warrant',
+  'Tennessee investigators asked another agency to compare a known photo with pictures on public websites. The judge said that nobody can expect privacy in pictures posted for all to see, and refused to throw out the result.',
+  'United States v. Ostein, Case No. 3:24-cr-00048, United States District Court for the Middle District of Tennessee, November 26, 2025')
+s('2022-01-14', 's:OH', 'sapp', 'justice', 'criminal', 'State v. Carter', 'Stop upheld',
+  'A gunshot alert and an empty street at 1 a.m. were enough for a stop',
+  'Officers reached the area of a ShotSpotter alert within four minutes and found one person there. The court upheld the stop because of all the facts together. It did not decide how reliable the alert system is, because nobody had asked in time.',
+  'State v. Carter, No. 29091, 2022-Ohio-91, 183 N.E.3d 611, Court of Appeals of Ohio, Second District, January 14, 2022')
+s('2020-03-11', 'c:7', 'appeals', 'justice', 'criminal', 'United States v. Rickmon', 'Stop upheld',
+  'A gunshot detector backed by 911 calls justified stopping a car',
+  'ShotSpotter reported gunfire, and callers did too. An officer stopped the only car leaving the street. The court upheld the stop and left open whether a single alert, with nothing else, would ever be enough.',
+  'United States v. Rickmon, No. 19-2054, 952 F.3d 876, United States Court of Appeals for the Seventh Circuit, March 11, 2020')
+s('2018-12-14', 's:IA', 'high', 'justice', 'criminal', 'State v. Guise', 'Sentence stands',
+  'Iowa’s highest court leaves the question of risk scores at sentencing open',
+  'A lower court had said that no law allows Iowa judges to use a risk score when they sentence. The highest court erased that decision, because the point had not been raised properly, and kept the sentence. It did not say whether such scores are fair.',
+  'State v. Guise, No. 17-0589, 921 N.W.2d 26, Supreme Court of Iowa, December 14, 2018 (amended February 25, 2019)')
+s('2022-06-23', 's:WI', 'high', 'justice', 'criminal', 'State v. Nimmer', 'Stop upheld',
+  'In Wisconsin, a gunshot alert plus nervous movements justified a stop',
+  'Officers arrived within a minute of a ShotSpotter report and saw one person, who seemed to hide something. The state’s highest court upheld the stop because of all these facts, not the alert alone.',
+  'State v. Nimmer, No. 2020AP878-CR, 975 N.W.2d 598, Supreme Court of Wisconsin, June 23, 2022')
+s('2026-05-19', 's:PA', 'high', 'justice', 'criminal', 'Commonwealth v. Foster', 'Stop upheld',
+  'Pennsylvania’s highest court counts a gunshot alert as one reason among several',
+  'Two ShotSpotter alerts sent police to a Pittsburgh street at night. The only two people there tried to avoid them. The court upheld the stop on all the facts together, and refused to count a vague claim that the area has much crime.',
+  'Commonwealth v. Foster, No. 12 WAP 2024, 356 A.3d 747, Supreme Court of Pennsylvania, May 19, 2026')
+s('2010-06-09', 's:IN', 'high', 'justice', 'criminal', 'Malenchik v. State', 'Allowed, with limits',
+  'An early ruling: a risk score may guide a sentence, but not lengthen it',
+  'An Indiana judge saw test scores that predicted new crimes. The state’s highest court allowed judges to look at such scores when they decide how a sentence is served. The scores alone may not make it longer or shorter.',
+  'Malenchik v. State, No. 79S02-0908-CR-365, 928 N.E.2d 564, Supreme Court of Indiana, June 9, 2010')
+s('2025-10-14', 's:VA', 'sapp', 'justice', 'criminal', 'Commonwealth v. Church', 'No warrant needed',
+  'Virginia police may look up license plate cameras without a warrant',
+  'A Norfolk judge had said that Flock cameras, which photograph every passing car, need a warrant. The appeals court reversed: the system simply took pictures of a car on public roads. The case went back for trial.',
+  'Commonwealth v. Church, Record No. 0737-25-1, 2025 WL 2908089, Court of Appeals of Virginia, October 14, 2025 (unpublished)')
+s('2026-04-07', 's:VA', 'sapp', 'justice', 'criminal', 'Robinson v. Commonwealth', 'No warrant needed',
+  'A published Virginia ruling settles the license plate camera question for its lower courts',
+  'Norfolk police used the city’s Flock cameras to find pictures of a car. The court held that still pictures of a car and its plate on public streets are not a search under the Constitution, so police need no warrant to look at them.',
+  'Robinson v. Commonwealth, Record No. 1912-24-1, 87 Va. App. 262, Court of Appeals of Virginia, April 7, 2026')
+s('2020-05-04', 'c:9', 'appeals', 'justice', 'criminal', 'United States v. Yang', 'Evidence allowed',
+  'The court avoids the big question about a private database of license plates',
+  'Tow trucks and repossession cars feed plates and locations into a large private database. An inspector used it to find a rented car. The court let the evidence in because the rental had run out, and did not say whether such searches usually need a warrant.',
+  'United States v. Yang, No. 18-10341, 958 F.3d 851, United States Court of Appeals for the Ninth Circuit, May 4, 2020')
+s('2026-12-07', 'c:7', 'appeals', 'justice', 'privacy', 'Scholl v. Illinois State Police', 'Case dismissed',
+  'Collecting license plates on Illinois expressways is not a search, a federal appeals court says',
+  'Two drivers asked the court to stop state cameras that record every plate with date, time and place. The court upheld the dismissal of their case. It left open whether looking up one person’s trips in that data would be a search.',
+  'Scholl v. Illinois State Police, No. 25-1847, 2026 WL 3769939, United States Court of Appeals for the Seventh Circuit, December 7, 2026')
+s('2026-03-17', 'c:5', 'appeals', 'justice', 'criminal', 'United States v. Porter', 'No warrant needed',
+  'License plate readers do not follow a person the way a phone does',
+  'Police in Gautier, Mississippi used plate readers to find a car. The court said that cameras at a few fixed points give only glimpses, unlike phone records that show every move. No warrant was needed.',
+  'United States v. Porter, No. 25-60163, 170 F.4th 381, United States Court of Appeals for the Fifth Circuit, March 17, 2026')
+s('2026-01-29', 's:WA', 'sapp', 'justice', 'criminal', 'State v. Simonson', 'Case revived',
+  'Camera pictures erased after 30 days do not end a criminal case in Washington',
+  'A Flock camera’s pictures were gone before the defense could see them, and a judge dismissed the case. The appeals court brought it back: a photo of a plate in plain view does not invade private life, even under the state’s strict privacy rule.',
+  'State v. Simonson, No. 40732-2-III, Court of Appeals of Washington, Division Three, January 29, 2026 (unpublished)')
+s('2014-05-12', 'c:9', 'appeals', 'harm', 'public', 'Green v. City and County of San Francisco', 'Goes to a jury',
+  'A plate reader got one digit wrong, and a driver was held at gunpoint',
+  'The reader took a 3 for a 7 and reported a stolen car. Officers did not check the plate with their own eyes before the stop. The court said that a jury may decide whether trusting the machine was reasonable. An early warning about unchecked automated alerts.',
+  'Green v. City and County of San Francisco, No. 11-17892, 751 F.3d 1039, United States Court of Appeals for the Ninth Circuit, May 12, 2014')
+s('2023-12-04', 'MN', 'trial', 'justice', 'public', 'Perryman v. City of Bloomington', 'One claim goes on',
+  'A Minnesota county must answer for an arrest blamed on a face recognition error',
+  'Kylese Perryman was arrested for robberies after a wrong match. Hennepin County asked to be dropped from the case. The judge dismissed the constitutional claims against it but kept the claim of false arrest under state law.',
+  'Perryman v. City of Bloomington, Case No. 0:23-cv-01984, 704 F. Supp. 3d 961, United States District Court for the District of Minnesota, December 4, 2023')
+s('2025-08-06', 's:MD', 'sapp', 'justice', 'criminal', 'Johnson v. State', 'Conviction reversed',
+  'Maryland prosecutors told the defense about a face search one week before trial. That was too late',
+  'Face recognition had pointed police to the accused in the first place. The late notice did not even name the software. The court said that the defense had no fair chance to test it, and that the trial judge should have dismissed the case.',
+  'Johnson v. State, No. 413, September Term, 2024, Appellate Court of Maryland, August 6, 2025 (unreported)')
+s('2024-10-30', 'c:2', 'appeals', 'justice', 'criminal', 'United States v. Maher', 'Conviction stands',
+  'A computer match is not the same as a person looking, a New York appeals court says',
+  'Google’s software matched a file to a known illegal image and reported it. Police then opened it without a warrant. The court said that they needed one, because nobody at Google had looked at that file. The conviction stood, since police had acted in good faith.',
+  'United States v. Maher, No. 23-6181-cr, 120 F.4th 297, United States Court of Appeals for the Second Circuit, October 30, 2024')
+s('2026-07-09', 'c:11', 'appeals', 'justice', 'criminal', 'United States v. Brillhart', 'Match is enough',
+  'Another appeals court says that a computer match is as good as a look',
+  'Google’s software matched a file to an image that an employee had checked before. This court held that police could open the same file without a warrant, the opposite of the answer given in New York. The convictions stood, with a new sentence to be set.',
+  'United States v. Brillhart, Nos. 24-13226 and 24-13232, 181 F.4th 1181, United States Court of Appeals for the Eleventh Circuit, July 9, 2026')
+s('2026-12-07', 'NJ', 'trial', 'decide', 'immigration', 'Paredes v. Warden of Delaney Hall Detention Facility', 'Release ordered',
+  'Immigration officers could not explain what their risk software did',
+  'A computer form with a risk score was offered as proof that an officer had weighed the case of a detained person. The judge found no evidence of how the tool works or whether a human decided anything, and ordered release. Using software was not forbidden.',
+  'Paredes v. Warden of Delaney Hall Detention Facility, Case No. 1:26-cv-13925, 2026 WL 3769841, United States District Court for the District of New Jersey, December 7, 2026')
+s('2025-02-20', 's:DC', 'high', 'evidence', 'criminal', 'Ross v. United States', 'Conviction reversed',
+  'Three judges discuss what ChatGPT thinks about a dog in a hot car',
+  'The majority found too little evidence that a dog suffered in a parked car. The judge who disagreed had asked ChatGPT; the majority tested it too and warned against trusting its confidence. A third judge called both uses good examples: a tool, not the decision.',
+  'Ross v. United States, No. 23-CM-1067, 331 A.3d 220, District of Columbia Court of Appeals, February 20, 2025')
+s('2024-08-13', 's:MD', 'high', 'evidence', 'criminal', 'Mooney v. State', 'Video allowed',
+  'Maryland’s highest court looks ahead to fake video',
+  'The court said how to show that a video is genuine: enough proof that a reasonable juror could believe it. The chief justice added that AI fakes are a real concern and may need new rules, but that nothing in this case pointed to AI.',
+  'Mooney v. State, No. 32, September Term, 2023, 487 Md. 701, 321 A.3d 91, Supreme Court of Maryland, August 13, 2024')
+s('2024-08-27', 'c:3', 'appeals', 'feeds', 'injury', 'Anderson v. TikTok, Inc.', 'Case revived',
+  'When TikTok recommends a video, the recommendation is TikTok’s own speech',
+  'A 10-year-old girl died after the “For You” page showed her a dangerous challenge. A law protects sites from blame for what users post. The court said that the protection does not cover what TikTok’s own algorithm chose to promote, and let her mother’s case go on.',
+  'Anderson v. TikTok, Inc., No. 22-3061, 116 F.4th 180, United States Court of Appeals for the Third Circuit, August 27, 2024')
+s('2026-11-23', 's:NY', 'high', 'feeds', 'injury', 'Patterson v. Meta Platforms, Inc.', 'Cases dismissed',
+  'New York’s highest court: social media design did not cause a mass shooting in the eyes of the law',
+  'Families of the victims said that addictive feeds had radicalized the shooter. The court dismissed the cases because the crime was too extraordinary to trace back to the design. It did not decide whether the law that protects websites also covers algorithms. One judge partly disagreed.',
+  'Patterson v. Meta Platforms, Inc., Index No. 805896/2023, 2026 NY Slip Op 06927, New York Court of Appeals, November 23, 2026')
+s('2026-04-28', 'c:9', 'appeals', 'feeds', 'injury', 'Doe 1 v. Meta Platforms, Inc.', 'Dismissal stands',
+  'Facebook is not liable for violence that its algorithm is said to have fed',
+  'Rohingya refugees said that Facebook was designed to spread hate against them in Myanmar. The court upheld the dismissal: under its earlier decisions, the law that protects websites from blame for users’ posts covers such claims.',
+  'Doe 1 v. Meta Platforms, Inc., No. 24-1672, 174 F.4th 1159, United States Court of Appeals for the Ninth Circuit, April 28, 2026')
+s('2026-12-30', 'CA', 'trial', 'feeds', 'public', 'TikTok Inc. v. Bonta', 'Law not blocked',
+  'California’s ban on addictive feeds for children under 16 survives its first test',
+  'TikTok, Meta and YouTube asked the judge to stop a new state law against personalized feeds and autoplay for young users. They did not show that a feed run by an algorithm is likely protected speech. The ruling is not final on whether the law is valid.',
+  'TikTok Inc. v. Bonta, Case No. 5:26-cv-13201, with Nos. 5:26-cv-14588 and 5:26-cv-13204, United States District Court for the Northern District of California, December 30, 2026')
+s('2026-08-05', 'CA', 'trial', 'feeds', 'public', 'Meta Platforms, Inc. v. Bonta', 'Law not blocked',
+  'A judge lets California enforce its rules on algorithmic feeds for now',
+  'The companies said that their feeds are speech, like the front page of a newspaper. On the evidence so far, the judge was not convinced that feeds built from each user’s behavior express anything. More evidence could change the answer.',
+  'Meta Platforms, Inc. v. Bonta, Case No. 5:25-cv-09792, with Nos. 5:25-cv-09789 and 5:25-cv-09795, 2026 WL 2260373, United States District Court for the Northern District of California, August 5, 2026')
+s('2026-12-31', 's:DE', 'trial', 'feeds', 'injury', 'Kenevan v. TikTok LLC', 'Case dismissed',
+  'A Delaware judge protects TikTok where a federal appeals court did not',
+  'Parents said that TikTok’s algorithm put a deadly challenge in their children’s feeds. The judge dismissed the case under the law that protects websites from blame for users’ videos. In 2024 a federal appeals court had allowed a similar case to go on.',
+  'Kenevan v. TikTok LLC, C.A. No. N25C-02-073 PAW, Superior Court of Delaware, December 31, 2026')
+s('2023-11-14', 'CA', 'trial', 'feeds', 'injury', 'In re Social Media Adolescent Addiction', 'Partly goes ahead',
+  'In the large social media addiction case, claims about the recommendation algorithm fell away first',
+  'Hundreds of families and schools say that the platforms are built to hook children. The judge let part of the case go on. Claims that the algorithm itself is a defective product were barred, because fixing it would change what the sites publish.',
+  'In re Social Media Adolescent Addiction/Personal Injury Products Liability Litigation, Case No. 4:22-md-03047, 702 F. Supp. 3d 809, United States District Court for the Northern District of California, November 14, 2023')
+s('2019-07-31', 'c:2', 'appeals', 'feeds', 'injury', 'Force v. Facebook, Inc.', 'Dismissal stands',
+  'The early ruling that protected a recommendation algorithm',
+  'Victims of attacks said that Facebook’s algorithm helped a terrorist group find an audience. The court said that matching posts with people who may like them does not make Facebook the author. Other courts have argued about this answer ever since.',
+  'Force v. Facebook, Inc., No. 18-397, 934 F.3d 53, United States Court of Appeals for the Second Circuit, July 31, 2019')
+s('2025-09-09', 'c:9', 'appeals', 'feeds', 'public', 'NetChoice, LLC v. Bonta', 'Most of the law stands',
+  'Some feeds may be speech and some may not. It depends on the algorithm',
+  'A trade group of internet companies challenged California’s limits on personalized feeds for minors. The court said that each algorithm must be looked at by itself, and that the group had not brought enough facts. It blocked only the rule about showing “like” counts.',
+  'NetChoice, LLC v. Bonta, No. 25-146, 152 F.4th 1002, United States Court of Appeals for the Ninth Circuit, September 9, 2025')
+s('2025-02-04', 'c:4', 'appeals', 'feeds', 'injury', 'M.P. v. Meta Platforms Inc.', 'Dismissal stands',
+  'Calling an algorithm a defective product does not get around the law that protects websites',
+  'The daughter of a man killed in a church shooting said that Facebook’s algorithm had pushed the killer toward extremist groups. The court held that sorting and recommending posts is part of publishing them, so the protection applies.',
+  'M.P. v. Meta Platforms Inc., No. 23-1880, 127 F.4th 516, United States Court of Appeals for the Fourth Circuit, February 4, 2025')
+s('2024-07-01', 'us', 'us', 'feeds', 'public', 'Moody v. NetChoice, LLC', 'Sent back',
+  'The Supreme Court leaves open whether a feed run only by an algorithm is speech',
+  'Florida and Texas limited how large sites may sort and remove posts. The court sent both cases back for a fuller look. It did not decide about feeds that only follow a user’s behavior, and one justice asked what happens when AI makes the choice.',
+  'Moody v. NetChoice, LLC, Nos. 22-277 and 22-555, 603 U.S. 707, Supreme Court of the United States, July 1, 2024')
+s('2023-05-18', 'us', 'us', 'feeds', 'injury', 'Twitter, Inc. v. Taamneh', 'Claim rejected',
+  'A neutral recommendation algorithm is not help for a crime, the Supreme Court says',
+  'The family of an attack victim said that Twitter, Google and Facebook had helped terrorists through recommendations. The court said that an algorithm that treats all content alike is only part of the machinery, and that this alone is not active help.',
+  'Twitter, Inc. v. Taamneh, No. 21-1496, 598 U.S. 471, Supreme Court of the United States, May 18, 2023')
+s('2019-02-08', 'c:7', 'appeals', 'claims', 'business', 'Patel v. Zillow, Inc.', 'Zillow wins',
+  'A computer’s guess at a home price is an opinion, not a false statement',
+  'Illinois homeowners said that Zillow’s automated “Zestimate” was wrong and made their homes hard to sell. The court said that a number labeled as an estimate does not mislead anyone. Whether such software needs an appraiser’s license was not decided.',
+  'Patel v. Zillow, Inc., No. 18-2130, 915 F.3d 446, United States Court of Appeals for the Seventh Circuit, February 8, 2019')
+s('2015-10-16', 'c:2', 'appeals', 'owner', 'copyright', 'Authors Guild v. Google, Inc.', 'Google wins',
+  'The book-scanning case that AI companies rely on today',
+  'Google scanned millions of books without permission so that people could search them and see short pieces. The court called this fair use, because search is a new purpose and the short pieces do not replace the book. Courts now ask whether AI training is similar.',
+  'Authors Guild v. Google, Inc., No. 13-4829-cv, 804 F.3d 202, United States Court of Appeals for the Second Circuit, October 16, 2015')
+s('2014-06-10', 'c:2', 'appeals', 'owner', 'copyright', 'Authors Guild, Inc. v. HathiTrust', 'Libraries win',
+  'Copying whole books to make them searchable was fair use',
+  'University libraries kept digital copies of books so that anyone could find which pages hold a word, without showing the text. The court allowed it. Judges still look back to this ruling when a computer, not a person, reads a work.',
+  'Authors Guild, Inc. v. HathiTrust, No. 12-4547-cv, 755 F.3d 87, United States Court of Appeals for the Second Circuit, June 10, 2014')
+s('2018-04-23', 'c:9', 'appeals', 'owner', 'copyright', 'Naruto v. Slater', 'Case dismissed',
+  'A monkey that took its own picture cannot sue over copyright',
+  'The ruling in the “monkey selfie” case says that the copyright law does not let animals go to court. It comes up whenever people ask whether something other than a human, such as AI, can hold a copyright.',
+  'Naruto v. Slater, No. 16-15469, 888 F.3d 418, United States Court of Appeals for the Ninth Circuit, April 23, 2018')
+s('2021-04-05', 'us', 'us', 'owner', 'copyright', 'Google LLC v. Oracle America, Inc.', 'Google wins',
+  'The Supreme Court allows copying of code to build something new',
+  'Google copied about 11,500 lines from Java so that programmers could write for Android. The court called it fair use, because Google took what it needed to let people use their skills in a new system. The ruling is often cited in AI copyright cases.',
+  'Google LLC v. Oracle America, Inc., No. 18-956, 593 U.S. 1, Supreme Court of the United States, April 5, 2021')
+s('2025-07-23', 'AL', 'trial', 'filing', 'public', 'Johnson v. Dunn', 'Lawyers removed',
+  'An Alabama judge says that fines are not enough, and takes three lawyers off the case',
+  'One lawyer used ChatGPT to find cases and did not check them. They did not exist. The judge publicly reprimanded three lawyers, removed them from the case and told them to show the order to every client and judge they have. The law firm itself was not punished.',
+  'Johnson v. Dunn, Case No. 2:21-cv-01701-AMM, 792 F. Supp. 3d 1241, United States District Court for the Northern District of Alabama, July 23, 2025')
+s('2021-09-21', 'c:9', 'appeals', 'justice', 'criminal', 'United States v. Wilson', 'Conviction undone',
+  'A computer match does not replace a human look, the western appeals court says',
+  'Google’s software reported four files in an email. Nobody at Google had opened them, but police did, without a warrant. The court said that this went further than Google had gone, and undid the conviction.',
+  'United States v. Wilson, No. 18-50440, 13 F.4th 961, United States Court of Appeals for the Ninth Circuit, September 21, 2021')
+s('2020-12-03', 'c:6', 'appeals', 'justice', 'criminal', 'United States v. Miller (Google file matching)', 'Conviction stands',
+  'Google may scan email with software, because the Constitution limits the government, not companies',
+  'Software matched two files to known illegal images, and police opened them without a warrant. The court allowed it: the match was almost certain to be right, and nobody had challenged how reliable it is.',
+  'United States v. Miller, No. 18-5578, 982 F.3d 412, United States Court of Appeals for the Sixth Circuit, December 3, 2020')
+s('2018-08-17', 'c:5', 'appeals', 'justice', 'criminal', 'United States v. Reddick', 'Evidence allowed',
+  'An automated match by Microsoft was enough for police to open the file',
+  'Microsoft’s PhotoDNA software compared uploaded files with known illegal images and reported the matches. A detective opened only those files. The court said that this told police nothing that the match had not already told them.',
+  'United States v. Reddick, No. 17-41116, 900 F.3d 636, United States Court of Appeals for the Fifth Circuit, August 17, 2018')
+s('2016-08-05', 'c:10', 'appeals', 'justice', 'criminal', 'United States v. Ackerman', 'Sent back',
+  'A match on one picture does not open the whole email',
+  'AOL’s filter caught one image, and a national child protection center then opened the entire email. The court said that the center acts for the government and that opening the email was a search. Other questions went back to the trial judge.',
+  'United States v. Ackerman, No. 14-3265, 831 F.3d 1292, United States Court of Appeals for the Tenth Circuit, August 5, 2016')
+s('2015-06-18', 'c:9', 'appeals', 'evidence', 'criminal', 'United States v. Lizarraga-Tirado', 'Evidence allowed',
+  'What a machine says by itself is not hearsay',
+  'Google Earth placed a marker on a map from location numbers, with no person deciding where. The court said that the rule against secondhand statements covers people, not programs. Whether the machine is right is a separate question. Lawyers now cite this for AI output.',
+  'United States v. Lizarraga-Tirado, No. 13-10530, 789 F.3d 1107, United States Court of Appeals for the Ninth Circuit, June 18, 2015')
+s('2020-04-16', 's:MA', 'high', 'justice', 'criminal', 'Commonwealth v. McCarthy', 'Evidence allowed',
+  'Four cameras on two bridges are not too many. A larger network might be',
+  'Plate readers recorded each trip of a suspect over the Cape Cod bridges. The Massachusetts court said that so few cameras show too little to need a warrant, but warned that enough of them could reveal a whole life.',
+  'Commonwealth v. McCarthy, No. SJC-12750, 484 Mass. 493, 142 N.E.3d 1090, Supreme Judicial Court of Massachusetts, April 16, 2020')
+s('2020-10-22', 's:VA', 'high', 'justice', 'privacy', 'Neal v. Fairfax County Police Department', 'Police won',
+  'Virginia police may keep license plate records of drivers who did nothing',
+  'A driver asked the court to stop police from storing every plate their cameras read. A judge had agreed. The state’s highest court reversed: the state’s data law covers records about a person, and the plate system alone does not name anyone.',
+  'Neal v. Fairfax County Police Department, Record Nos. 191127 and 191129, 299 Va. 253, 849 S.E.2d 123, Supreme Court of Virginia, October 22, 2020')
+s('2021-06-24', 'c:4', 'appeals', 'justice', 'privacy', 'Leaders of a Beautiful Struggle v. Baltimore Police Department', 'Program unlawful',
+  'Filming a whole city from the air needs a warrant',
+  'Planes recorded the movements of people across Baltimore so that police could trace anyone back in time. The full court ruled for community activists: looking into such records is a search, and doing it without a warrant breaks the Constitution.',
+  'Leaders of a Beautiful Struggle v. Baltimore Police Department, No. 20-1495, 2 F.4th 330, United States Court of Appeals for the Fourth Circuit (full court), June 24, 2021')
+s('2016-03-31', 'NY', 'trial', 'price', 'business', 'Meyer v. Kalanick', 'Goes ahead',
+  'An early test: can a pricing algorithm be a price-fixing deal?',
+  'A rider said that Uber’s drivers all agreed to one price because the same algorithm set it. Uber’s founder asked the judge to end the case. The judge refused and let it go on, without deciding whether the claim was true.',
+  'Meyer v. Kalanick, Case No. 1:15-cv-09796, 174 F. Supp. 3d 817, United States District Court for the Southern District of New York, March 31, 2016')
+s('2024-02-16', 'MA', 'trial', 'decide', 'work', 'Baker v. CVS Health Corp.', 'Goes ahead',
+  'A job applicant says that an AI video interview was a hidden lie detector test',
+  'Software studied the face, eyes and voice of job applicants and gave CVS a score, which also touched on honesty. Massachusetts requires a notice about lie detectors on every job application. The judge let the claim over the missing notice go forward and did not decide what the interview was.',
+  'Baker v. CVS Health Corp., Case No. 1:23-cv-11483, 717 F. Supp. 3d 188, United States District Court for the District of Massachusetts, February 16, 2024')
+s('2016-05-10', 's:NY', 'trial', 'decide', 'work', 'Matter of Lederman v. King', 'Score thrown out',
+  'A teacher beat the formula that called her “ineffective”',
+  'A computer model gave a New York teacher 14 points one year and 1 point the next, although her students did about as well. Nobody could explain the fall. The judge called the score arbitrary and threw it out.',
+  'Matter of Lederman v. King, 54 Misc. 3d 886, 2016 NY Slip Op 26416, Supreme Court of New York, Albany County, May 10, 2016')
+s('2022-07-26', 's:MI', 'high', 'decide', 'public', 'Bauserman v. Unemployment Insurance Agency', 'Claim may go on',
+  'People accused of fraud by a computer may ask the state of Michigan for money',
+  'An automated system called MiDAS accused people of cheating on unemployment benefits and took their money, they say without warning. The state’s highest court held that they may claim damages under the state constitution.',
+  'Bauserman v. Unemployment Insurance Agency, No. 160813, 509 Mich. 673, 983 N.W.2d 855, Supreme Court of Michigan, July 26, 2022')
+s('2015-07-07', 'c:11', 'appeals', 'decide', 'work', 'Cook v. Bennett', 'State won',
+  'Florida could grade teachers on students they never taught',
+  'A formula used test scores in English and math to rate teachers, even those of other subjects. The court did not call the method good. It said that the Constitution asks only for a reasonable link to better teaching, and that there was one.',
+  'Cook v. Bennett, No. 14-12506, 792 F.3d 1294, United States Court of Appeals for the Eleventh Circuit, July 7, 2015')
+s('2024-06-17', 'c:9', 'appeals', 'evidence', 'privacy', 'Zellmer v. Meta Platforms, Inc.', 'Meta won',
+  'Numbers made from a face are not biometric data if they cannot identify anyone',
+  'Facebook’s software briefly turned the faces of people without an account into numbers, then deleted them. The court said that Illinois’s biometric law does not cover numbers that nobody can trace back to a person.',
+  'Zellmer v. Meta Platforms, Inc., No. 22-16925, 104 F.4th 1117, United States Court of Appeals for the Ninth Circuit, June 17, 2024')
+s('2017-02-27', 'IL', 'trial', 'evidence', 'privacy', 'Rivera v. Google Inc.', 'Goes ahead',
+  'A face map made from a photo is covered by Illinois’s biometric law, a judge says',
+  'Google Photos scanned pictures and built a template of each face. Google said that the law covers only scans of a live person. The judge disagreed and refused to dismiss the case. It was an early step toward many later cases about face data.',
+  'Rivera v. Google Inc., Case No. 1:16-cv-02714, 238 F. Supp. 3d 1088, United States District Court for the Northern District of Illinois, February 27, 2017')
+s('2020-05-06', 'CA', 'trial', 'listen', 'privacy', 'In re Google Assistant Privacy Litigation', 'Partly goes ahead',
+  'When a voice assistant wakes up by mistake, is that recording?',
+  'Users said that Google’s assistant heard a wake word that nobody had said and recorded private talk. The judge let the claim about passing on recordings go forward and sent most others back to be written better.',
+  'In re Google Assistant Privacy Litigation, Case No. 5:19-cv-04286, 457 F. Supp. 3d 797, United States District Court for the Northern District of California, May 6, 2020')
+s('2016-09-13', 'WV', 'trial', 'decide', 'public', 'Michael T. v. Bowling', 'Budgets restored',
+  'A secret formula cut care budgets in West Virginia, and a judge stopped it',
+  'A contractor’s algorithm set yearly care budgets for people with disabilities. Nobody outside the company knew how it worked. The judge said that this made wrong results hard to catch, and ordered the state to restore earlier budgets while the case went on. The state later replaced the system.',
+  'Michael T. v. Bowling, Case No. 2:15-cv-09655, United States District Court for the Southern District of West Virginia, September 13, 2016')
+s('2017-11-09', 's:AR', 'high', 'decide', 'public', 'Arkansas Department of Human Services v. Ledgerwood', 'Algorithm paused',
+  'Arkansas’s highest court keeps a care algorithm on hold',
+  'The state stopped letting nurses decide how many hours of home care a disabled person gets and let a computer sort people into 23 groups. Seven people objected. The court upheld an order that paused the system, without yet deciding whether the new rule was valid.',
+  'Arkansas Department of Human Services v. Ledgerwood, No. CV-17-183, 530 S.W.3d 336, Supreme Court of Arkansas, November 9, 2017')
+s('2022-12-09', 'c:8', 'appeals', 'decide', 'public', 'Elder v. Gillespie', 'Goes ahead',
+  'People who lost home care to a new algorithm may sue the officials in charge',
+  'Arkansas replaced one care algorithm with another, and some people lost their care. They said that nobody explained why. The appeals court refused to end the case at the start. It did not decide whether the state had done wrong.',
+  'Elder v. Gillespie, No. 21-1826, 54 F.4th 1055, United States Court of Appeals for the Eighth Circuit, December 9, 2022')
+s('2022-10-17', 'WA', 'trial', 'evidence', 'privacy', 'Vance v. Microsoft Corp.', 'Microsoft won',
+  'Microsoft wins over a million faces collected to make face software fairer',
+  'IBM built a set of a million online photos so that face recognition would work equally well for everyone. Illinois residents in the photos sued Microsoft for downloading it. The judge said that Illinois’s law did not reach what Microsoft did outside Illinois.',
+  'Vance v. Microsoft Corp., Case No. 2:20-cv-01082, 2022 WL 9983979, United States District Court for the Western District of Washington, October 17, 2022')
+s('2024-12-05', 'CA', 'trial', 'evidence', 'privacy', 'Vance v. Google LLC', 'Partly goes ahead',
+  'The same face photos, a different result for Google',
+  'Google also obtained the set of a million faces to improve its products. The judge ended the claim that Google had profited from face data, but let the claim go on that it had collected such data without consent.',
+  'Vance v. Google LLC, Case No. 5:20-cv-04696-BLF, United States District Court for the Northern District of California, December 5, 2024')
+s('2015-01-09', 's:CA', 'sapp', 'justice', 'criminal', 'People v. Superior Court (Chubbs)', 'Code stays secret',
+  'The maker of DNA software did not have to show its code to the defense',
+  'A man accused in a 1977 killing wanted to see how TrueAllele reaches its numbers. A trial judge had agreed. The appeals court reversed: the code is a trade secret, and the defense had not shown why it needed it. A New Jersey court later ruled the other way.',
+  'People v. Superior Court (Chubbs), No. B258569, 2015 WL 139069, Court of Appeal of California, Second Appellate District, Division Four, January 9, 2015 (unpublished)')
+s('2019-06-11', 'NJ', 'trial', 'justice', 'injury', 'Rodgers v. Laura and John Arnold Foundation', 'Case dismissed',
+  'A risk score is advice, not a product, so its maker was not liable for a killing',
+  'A man released after a low risk score was accused of murder three days later. The victim’s mother sued the foundation that designed the score. The judge said that product law covers things, not information that a judge may use or ignore.',
+  'Rodgers v. Laura and John Arnold Foundation, Case No. 1:17-cv-05556, United States District Court for the District of New Jersey, June 11, 2019')
+s('2024-08-30', 'DC', 'trial', 'filing', 'criminal', 'United States v. Michel', 'No new trial',
+  'A lawyer used AI for a closing argument, and that did not win a new trial',
+  'The musician Pras Michel, convicted in 2023, said that his lawyer let an AI program write part of the closing. The program even credited him with another artist’s song. The judge found that part of the speech did come from AI, but that it had not changed the verdict.',
+  'United States v. Michel, Case No. 1:19-cr-00148, United States District Court for the District of Columbia, August 30, 2024')
+s('2019-01-25', 's:IL', 'high', 'evidence', 'privacy', 'Rosenbach v. Six Flags Entertainment Corp.', 'Family won',
+  'Taking a fingerprint without consent is enough to sue in Illinois, with no other harm',
+  'A theme park scanned a 14-year-old’s thumb for a season pass and did not get written consent. The court said that breaking the biometric law is the harm. Many later cases over face recognition rest on this ruling.',
+  'Rosenbach v. Six Flags Entertainment Corp., No. 123186, 2019 IL 123186, Supreme Court of Illinois, January 25, 2019')
+s('2023-02-17', 's:IL', 'high', 'evidence', 'privacy', 'Cothron v. White Castle System, Inc.', 'Worker won',
+  'Each scan counts: why biometric cases in Illinois became so expensive',
+  'White Castle workers scanned a finger to open their pay stubs and computers. The court said that every scan without consent is a new violation, not only the first one. It asked lawmakers to look again at how large the damages can become.',
+  'Cothron v. White Castle System, Inc., No. 128004, 2023 IL 128004, Supreme Court of Illinois, February 17, 2023')
+s('2016-02-17', 'TN', 'trial', 'decide', 'work', 'Trout v. Knox County Board of Education', 'Case dismissed',
+  'A statistical score cost Tennessee teachers a bonus, and the judge let it stand',
+  'Two teachers said that a formula built on test scores was too unreliable to decide their pay. The judge said that their criticism was not unfounded, but that the Constitution allows an imperfect method with a reasonable purpose.',
+  'Trout v. Knox County Board of Education, Case No. 3:14-cv-49, 163 F. Supp. 3d 492, United States District Court for the Eastern District of Tennessee, February 17, 2016')
+s('2016-03-10', 's:NY', 'trial', 'justice', 'criminal', 'People v. Bullard-Daniel', 'Software accepted',
+  'One of the early New York rulings that let a jury hear DNA software',
+  'STRmix takes a mix of DNA from several people apart and says how likely it is that one of them is the accused. A county judge near Niagara Falls found that scientists generally accept it and allowed the result.',
+  'People v. Bullard-Daniel, 54 Misc. 3d 177, 42 N.Y.S.3d 714, County Court of New York, Niagara County, March 10, 2016')
+s('2024-10-22', 's:PA', 'sapp', 'justice', 'criminal', 'Commonwealth v. Skundrich', 'Sent back for a hearing',
+  'Did a lawyer do enough to question DNA software? Pennsylvania judges want an answer',
+  'A man convicted with the help of TrueAllele said that his lawyer should have challenged it better. The appeals court ordered a hearing on why the lawyer acted as he did. It did not say that the software was wrong, and the conviction stands for now.',
+  'Commonwealth v. Skundrich, No. 1246 WDA 2023, Superior Court of Pennsylvania, October 22, 2024 (non-precedential)')
+s('2020-01-06', 'MN', 'trial', 'justice', 'criminal', 'United States v. Lewis', 'Half allowed',
+  'DNA software could point to the accused, but not clear the police',
+  'STRmix tied the accused to a gun and also said that no officer had touched it. The judge’s advice: the first result is reliable enough for a jury, the second is not. A tool can be good for one question and not for another.',
+  'United States v. Lewis, Case No. 0:18-cr-00194, 442 F. Supp. 3d 1122, 1128, United States District Court for the District of Minnesota, January 6, 2020 (magistrate judge’s recommendation)')
+s('2024-10-15', 'c:2', 'appeals', 'justice', 'criminal', 'United States v. Green', 'Conviction stands',
+  'No special hearing was needed before a jury heard DNA software',
+  'The accused wanted a hearing on whether STRmix is reliable. The trial judge said no and let the jury hear the result. The appeals court saw no mistake in this case. Another appeals court had just asked for more care with the same software.',
+  'United States v. Green, No. 22-3217, 2024 WL 4488577, United States Court of Appeals for the Second Circuit, October 15, 2024 (unpublished)')
+s('2020-06-16', 'NE', 'trial', 'justice', 'criminal', 'United States v. Washington', 'Software accepted',
+  'In Nebraska, doubts about DNA software are for the jury to weigh',
+  'The FBI used STRmix to compare DNA with the accused. The judge let the evidence in. Worries about how the samples were handled could be raised by questioning the witness at trial.',
+  'United States v. Washington, Case No. 8:19-cr-00299, 2020 WL 3265142, United States District Court for the District of Nebraska, June 16, 2020')
+s('2023-06-07', 's:IL', 'sapp', 'justice', 'criminal', 'People v. Jones', 'Records must be shown',
+  'The maker of a gunshot detector must open its records to the defense in Illinois',
+  'ShotSpotter’s software decides whether a bang is a gunshot, and then people check. The defense asked for records on how this works, and the company refused. The appeals court upheld the order to hand them over but canceled the $50 fine.',
+  'People v. Jones, No. 1-22-1311, 2023 IL App (1st) 221311, 220 N.E.3d 475, Appellate Court of Illinois, First District, June 7, 2023')
+s('2026-07-01', 's:SC', 'sapp', 'justice', 'criminal', 'State v. Faile', 'Conviction stands',
+  'Two camera pictures of a car are like a look at vehicle records, South Carolina judges say',
+  'Police searched the Flock camera database without a warrant and found two pictures taken one day apart. The court said that this is far from following someone for months by phone, and upheld the conviction on these facts.',
+  'State v. Faile, Opinion No. 2026-UP-323, Appellate Case No. 2023-001055, Court of Appeals of South Carolina, July 1, 2026 (unpublished)')
+s('2020-03-25', 's:TX', 'sapp', 'justice', 'criminal', 'Uhunmwangho v. State', 'Conviction stands',
+  'In Texas, one picture from a plate reader needed no warrant',
+  'After a traffic stop, police looked up the car in a license plate database and found a single picture from a highway. The court said that one picture on a public road is very different from months of phone location records.',
+  'Uhunmwangho v. State, No. 09-19-00119-CR, Court of Appeals of Texas, Ninth District (Beaumont), March 25, 2020 (unpublished)')
+s('2024-02-05', 'NC', 'trial', 'justice', 'criminal', 'United States v. Lowers', 'Evidence allowed',
+  'A North Carolina judge accepts Google’s automated file matching',
+  'Google’s system gives each known illegal image a digital fingerprint and flags any new file with the same one. An officer opened the flagged files without a warrant. The judge found several separate reasons to allow it.',
+  'United States v. Lowers, Case No. 5:22-cr-00178, 715 F. Supp. 3d 741, United States District Court for the Eastern District of North Carolina, February 5, 2024')
+s('2026-01-20', 'NV', 'trial', 'filing', 'immigration', 'Lu v. U.S. Citizenship and Immigration Services', 'Request denied',
+  'Questions and answers pasted from a chatbot are not a legal argument',
+  'Two people without a lawyer asked a Nevada judge to change a decision. Their paper was a copy of a talk with an AI tool. The judge refused: whoever signs a paper must stand behind it, and they had only repeated what the tool said.',
+  'Lu v. United States Citizenship and Immigration Services, Case No. 2:25-cv-01581-CDS-BNW, United States District Court for the District of Nevada, January 20, 2026')
 FULL = ['State v. Loomis', 'United States v. Anderson', 'Patel v. Facebook, Inc.', 'United States v. RealPage, Inc.', 'Matter of Newby v. Adelphi University', 'United States v. Google LLC (remedies)', 'VHS Liquidating Trust v. MultiPlan Corp.']
 CITES = {e[5]: e[9] for e in S}
 S = [e for e in S if e[5] not in FULL]  # these have their own page in rulings.py

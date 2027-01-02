@@ -51,6 +51,7 @@ TOPICS = {
     'company': ('Contracts and competition', 'Who owes what in deals, insurance and markets built around AI?'),
     'calls': ('Robocalls', 'May a machine voice call you?'),
     'center': ('Data centers', 'Who decides where the buildings that run AI may go?'),
+    'feeds': ('Algorithms that recommend', 'Is a site responsible for what its algorithm chooses to show?'),
     'evidence': ('Images, faces and phone data', 'How do courts treat AI pictures, AI video, face matching and phone data?'),
 }
 AREAS = {  # area of law: what kind of case it was. Checked against each opinion or docket, January 2, 2027
@@ -1281,12 +1282,15 @@ assert {x for v in AREAS.values() for x in v[2].split()} <= {e['slug'] for e in 
 SHORT = []  # short entries: shown in the list, no page of their own
 for day_, where, ct, topic, ar, case, result, head, text, cite in S:
     kind_, _, code = where.partition(':')
-    e = dict(short=True, kind='ruling', date=day_, ct=ct, topic=topic, areas=[ar], case=case, result=result, head=head, text=text, cite=cite, level='state' if kind_ == 's' else 'federal', states=[code] if kind_ == 's' else [] if where == 'x' or kind_ == 'c' else [where])
+    e = dict(short=True, kind='ruling', date=day_, ct=ct, topic=topic, areas=[ar], case=case, result=result, head=head, text=text, cite=cite, level='state' if kind_ == 's' else 'federal', states=[code] if kind_ == 's' else [] if where in ('x', 'us') or kind_ == 'c' else [where])
     if kind_ == 'c':
         e.update(circ=code, states=CIRC[code], appeals=True)
+    if where == 'us':  # U.S. Supreme Court
+        e['circ'] = 'US'
+    assert (ct == 'us') == (where == 'us'), case
     assert topic in TOPICS and ar in AREAS and ct in LEVELS and all(x in NAMES for x in e['states']), case
     # what binds: a reported federal appeals decision, or a state's highest court. State appeals decisions are left without a label.
-    if ct == 'high' or ct == 'appeals' and re.search(r'F\.(3|4)(d|th)', cite):
+    if ct in ('high', 'us') or ct == 'appeals' and re.search(r'F\.(3|4)(d|th)', cite):
         e['weight'] = 'binds'
     elif ct in ('trial', 'appeals') or 'unpublished' in cite or 'nonprecedential' in cite:
         e['weight'] = 'notable'
