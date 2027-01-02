@@ -578,6 +578,7 @@ WEIGHT = {'binds': 'Binds other courts', 'notable': 'Notable, not binding'}
 ENTRIES.sort(key=lambda e: e['date'] + ('-00' if len(e['date']) == 7 else ''), reverse=True)
 assert len({e['slug'] for e in ENTRIES}) == len(ENTRIES)
 assert all(e['slug'] in CITE for e in ENTRIES if e['kind'] == 'ruling')
+DCBIG = 'M901.4,434.9L925.7,410.0L938.5,422.1L968.6,452.0L926.9,494.0L925.7,474.1L926.9,460.9L901.4,434.9Z'  # Washington, D.C., enlarged, drawn in a circle at (935, 452)
 SMALL = ['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC']
 OFF = {'FL': (14, 2), 'LA': (-8, 2), 'MI': (10, 18), 'ID': (0, 18), 'CA': (-6, 0), 'KY': (6, 3), 'VA': (8, 4), 'WV': (-4, 6), 'NY': (6, -2), 'OK': (14, 0), 'MN': (-6, 0), 'IL': (0, -6), 'AK': (8, -8)}
 PILL = {'1': (1005, 105), '2': (938, 222), '3': (915, 266), '4': (908, 345), '5': (436, 520), '6': (712, 298), '7': (640, 322), '8': (500, 205), '9': (150, 204), '10': (322, 352), '11': (703, 476)}
@@ -608,9 +609,9 @@ def about(c):
     if c == 'US':
         return 'The highest court in the country. Its decisions bind every federal court, and every state court on questions of federal law.'
     if c == 'DC':
-        return 'A place: Washington, D.C. Its federal appeals court covers only the capital, but it hears many cases against federal agencies, so its decisions often matter to the whole country.'
+        return 'The federal appeals court for one city, Washington, D.C. It is lit up in the circle on the map. Government agencies sit there, so this court decides many cases against them, such as a case against the Copyright Office.'
     if c == 'FC':
-        return 'Not a place. One court in Washington that hears certain kinds of cases from the whole country, mainly patents. That is why the whole map lights up.'
+        return 'It is about the subject, not the place. This one court hears patent appeals from every state, and a few other kinds of cases. If a company in Texas loses a patent case, its appeal goes here, not to the Fifth Circuit. That is why the whole map lights up.'
     return 'Covers ' + area(c) + '.'
 
 
@@ -637,6 +638,8 @@ def svg():
         o += f'<g {at(a)}><title></title><rect class="st" x="988" y="{y}" width="56" height="29" rx="5"/><text x="1016" y="{y + 20}">{a}</text></g>'
     for c, (x, y) in PILL.items():
         o += f'<g class="pill" data-c="{c}"><title></title><rect x="{x - 29}" y="{y - 17}" width="58" height="34" rx="17"/><text x="{x}" y="{y + 7}">{order(c)}</text></g>'
+    o += f'<g {at("DC").replace("class=\"p", "id=\"dc\" class=\"p")}><title></title><path class="lead" d="M829,269L890,400"/><circle class="dot" cx="828" cy="267" r="5"/><g transform="translate(-18 0)"><circle class="lens" cx="935" cy="452" r="60"/><path class="st" d="{DCBIG}"/><text class="tn" x="935" y="541">Washington, D.C.</text><text class="sm" x="935" y="562">enlarged</text></g></g>'
+    o += '<g id="banner"><rect x="110" y="200" width="800" height="150" rx="16"/><text x="510" y="262"></text><text x="510" y="316"></text></g>'
     return o + '</svg>'
 
 
@@ -720,7 +723,7 @@ def index():
     topics = ''.join(f'<option value="{k}">{v[0]}</option>' for k, v in TOPICS.items())
     opts = ''.join(f'<option value="{a}">{n}</option>' for a, n in sorted(NAMES.items(), key=lambda x: x[1]))
     lv = ''.join(f'<option value="{k}" data-level="{"federal" if k in ("us", "appeals") else "state" if k in ("high", "sapp") else ""}">{v}</option>' for k, v in LEVELS.items())
-    btns = ''.join(f'<button type="button" class="t-{TINT.get(c, "n")}" data-c="{c}" data-name="{cname(c)}" data-about="{about(c)}" aria-pressed="false">{order(c) if c.isdigit() else cname(c)} <span></span></button>' for c in ['US'] + [c for c in CNAME if c != 'US'])
+    btns = ''.join(f'<button type="button" class="t-{TINT.get(c, "n")}" data-c="{c}" data-name="{cname(c)}" data-about="{about(c)}" aria-pressed="false">{order(c) if c.isdigit() else 'Washington, D.C.' if c == 'DC' else 'Patents (Federal Circuit)' if c == 'FC' else cname(c)} <span></span></button>' for c in ['US'] + [c for c in CNAME if c != 'US'])
     return f'''<section class="band maphead"><div class="wrap"><h1>AI in U.S. courts: where the rulings stand</h1>
 <p class="lede">Choose your state to see what its courts, and the federal courts above it, have said about AI. In plain English, for people who run companies.</p>
 <p class="hint">{len(ENTRIES)} entries, last updated {UPDATED}.</p></div></section>
@@ -728,7 +731,7 @@ def index():
 <div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="federal" aria-pressed="true">Federal courts, by circuit</button><button type="button" data-level="state" aria-pressed="false">State courts, by state</button></div>
 <label class="pick">Find your state <select id="state"><option value="">Choose a state or territory</option>{opts}</select></label></div>
 <div class="circs" id="circs" role="group" aria-label="Federal courts, with the number of entries">{btns}</div>
-<p class="hint circhint" id="circhint">Numbers and “D.C.” are regions. The D.C. Circuit is Washington, D.C. The Federal Circuit is not a region: it hears patents and a few other subjects from the whole country.</p>
+<p class="hint circhint" id="circhint">The numbers and Washington, D.C. are places. The Federal Circuit is a subject: patent appeals from the whole country go to this one court.</p>
 <div class="maprow"><div class="sel" id="sel" role="status"><p class="seltitle" id="seltitle"></p><p id="seltext"></p><p class="selgo"><button type="button" class="linkish" id="other" hidden></button><button type="button" class="linkish" id="clear" hidden>Clear selection</button><a class="linkish godown" href="#list" id="godown" hidden></a></p></div>
 <div class="mapbox v-federal" id="mapbox">{svg()}<p class="hint" id="maphint"></p></div>
 <div class="listbox" id="list"><div class="filters"><label>Topic <select id="topic"><option value="">All topics</option>{topics}</select></label><label>Court level <select id="court"><option value="">All levels</option>{lv}</select></label></div><p id="count" class="count" role="status"></p><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>

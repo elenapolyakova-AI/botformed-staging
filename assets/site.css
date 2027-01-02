@@ -112,3 +112,7 @@ footer nav{display:grid;grid-template-columns:1fr 1fr;gap:24px}footer ul{list-st
 .ladder{width:100%;min-width:0!important;display:table;border-collapse:collapse;margin:18px 0 30px;font-size:17px}.ladder th,.ladder td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid var(--line)}.ladder thead th{border:0}
 @media (max-width:1060px){.big{grid-template-columns:1fr}}@media (max-width:640px){.ladder{font-size:15px}.ladder th,.ladder td{padding-right:8px}}
 .big h3,.ladder+h3{margin-bottom:10px}
+#map .lens{fill:#fff;stroke:#2A211C;stroke-width:2}#map .lead{fill:none;stroke:#2A211C;stroke-width:1.5}#map .dot{fill:#2A211C}#map .sm{font:400 15px Inter,sans-serif}
+#map #dc.on .lens{fill:#FDE3D2;stroke:#C84434;stroke-width:7}#map #dc.on .lead{stroke:#C84434;stroke-width:4}#map #dc.on .dot{fill:#C84434;r:9px}#map #dc.on text{fill:#C84434;font-weight:700}
+#banner{display:none;pointer-events:none}#map.whole #banner{display:block}#banner rect{fill:#2A211C}#map #banner text{fill:#fff;font:600 46px Oxanium,sans-serif}#map #banner text+text{font-size:36px}#map.whole .pill,#map.whole .ab{display:none}
+@media (max-width:640px){#map .sm{display:none}#map #dc .tn{font-size:24px}}

@@ -31,6 +31,9 @@
       e.hidden = !(e.dataset.level === f.level && fits(e) && (!place || has(e, f.level, place)));
       if (!e.hidden) shown++;
     });
+    var say = { US: ['The whole country', 'The highest court of all'], FC: ['Patent cases from every state', 'A subject, not a place'] }[fed ? place : ''];
+    map.classList.toggle('whole', !!say);
+    [].forEach.call(document.querySelectorAll('#banner text'), function (t, i) { t.textContent = say ? say[i] : ''; });
     map.classList.toggle('picked', !!place && place !== 'FC' && place !== 'US');
     shapes.forEach(function (s) {
       var c = s.dataset.c || s.dataset.o, st = s.dataset.st, t = s.querySelector('title');
@@ -54,7 +57,7 @@
       title = fed ? 'Choose a circuit' : 'Choose a state';
       text = fed ? 'Federal courts are grouped into regions called circuits. Click any state or territory to light up its circuit.' : 'Click any state or territory to light it up and see what its own courts have said about AI.';
     } else if (fed) {
-      title = (f.st ? name[f.st] + ': ' : '') + circ[place].dataset.name;
+      title = place === 'DC' ? 'Washington, D.C. Circuit' : (f.st ? name[f.st] + ': ' : '') + circ[place].dataset.name + (place === 'FC' ? ': patents' : '');
       text = circ[place].dataset.about;
       if (f.st) other = 'See ' + name[f.st] + '’s own courts (' + count('state', f.st) + ')';
     } else {
