@@ -9,7 +9,8 @@
   all('#circs button').forEach(function (b) { circ[b.dataset.c] = b; });
   var area = {}; all('#areas button').forEach(function (b) { area[b.dataset.a] = b; });
   all('#map .p').forEach(function (p) { of[p.dataset.st] = p.dataset.c; });
-  var f = { level: 'federal', c: '', st: '', topic: '', court: '', area: '' };
+  var f = { level: 'federal', c: '', st: '', topic: '', court: '', area: '', find: '' };
+  items.forEach(function (e) { e.words = e.textContent.toLowerCase(); });
 
   function fromHash() {
     var a = /^#area-([a-z]+)$/.exec(location.hash);
@@ -23,7 +24,7 @@
   function has(e, level, place) { return e.dataset.level === level && (level === 'federal' ? e.dataset.circuit === place : e.dataset.states.split(' ').indexOf(place) >= 0); }
   function inArea(e, a) { return !a || e.dataset.areas.split(' ').indexOf(a) >= 0; }
   function total(level) { return items.filter(function (e) { return e.dataset.level === level && fits(e); }).length; }
-  function fits(e, a) { return inArea(e, a === undefined ? f.area : a) && (!f.topic || e.dataset.topic === f.topic) && (!f.court || e.dataset.court === f.court); }
+  function fits(e, a) { return inArea(e, a === undefined ? f.area : a) && (!f.topic || e.dataset.topic === f.topic) && (!f.court || e.dataset.court === f.court) && (!f.find || e.words.indexOf(f.find) >= 0); }
   function count(level, place, filtered) { return items.filter(function (e) { return has(e, level, place) && (!filtered || fits(e)); }).length; }
 
   function draw() {
@@ -104,6 +105,7 @@
   pick.addEventListener('change', function () { f.st = pick.value; f.c = of[f.st] || ''; draw(); show(); });
   Object.keys(area).forEach(function (a) { area[a].addEventListener('click', function () { f.area = f.area === a ? '' : a; draw(); }); });
   ['topic', 'court'].forEach(function (k) { $(k).addEventListener('change', function () { f[k] = $(k).value; draw(); }); });
+  $('find').addEventListener('input', function () { f.find = this.value.trim().toLowerCase(); draw(); });
   function level(l) { f.level = l; if (l === 'state' && !f.st) f.c = ''; draw(); }
   all('.seg button').forEach(function (b) { b.addEventListener('click', function () { level(b.dataset.level); }); });
   $('other').addEventListener('click', function () { level(f.level === 'federal' ? 'state' : 'federal'); });

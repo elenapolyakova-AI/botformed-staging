@@ -3,6 +3,7 @@
 slug, date (YYYY-MM-DD or YYYY-MM), level ('federal'/'state'), kind ('ruling'/'rule'), states (map), topic, court, case,
 head (the finding in one sentence), result (short label), what, decided, open, ask (a question for a company), src [(label, url)]
 """
+import re
 import json
 from datetime import date
 from pathlib import Path
@@ -42,25 +43,33 @@ TOPICS = {
     'experts': ('Experts', 'Does an expert witness have to show how AI was used?'),
     'filing': ('Court filings', 'May AI be used to write what is filed in court, and must anyone be told?'),
     'owner': ('Copyright and voices', 'Who owns what the AI made, and what may it learn from?'),
+    'justice': ('Software in criminal cases', 'May the police and judges rely on risk scores, DNA software and license plate cameras?'),
+    'school': ('Schools and universities', 'What can a school do when it thinks that a student used AI?'),
+    'work': ('AI at work', 'May an employer watch, record or score people with AI?'),
+    'secrets': ('Trade secrets', 'Who may take, copy or upload a company’s secret AI know-how?'),
+    'names': ('Names and brands', 'Who may use “AI” words and look-alike names?'),
+    'company': ('Contracts and competition', 'Who owes what in deals, insurance and markets built around AI?'),
+    'calls': ('Robocalls', 'May a machine voice call you?'),
+    'center': ('Data centers', 'Who decides where the buildings that run AI may go?'),
     'evidence': ('Images, faces and phone data', 'How do courts treat AI pictures, AI video, face matching and phone data?'),
 }
 AREAS = {  # area of law: what kind of case it was. Checked against each opinion or docket, January 2, 2027
     'copyright': ('Copyright', 'What AI may learn from, and who owns what it makes.',
-        'ai-art-copyright second-circuit-raw-story third-circuit-ross ninth-circuit-github supreme-court-cox dc-circuit-thaler california-anthropic-books california-meta-books california-image-generators new-york-chatgpt-logs new-york-cloned-voices new-york-cohere-summaries massachusetts-suno new-york-reddit-perplexity california-notebooklm-voice'),
+        'ai-art-copyright second-circuit-raw-story third-circuit-ross ninth-circuit-github supreme-court-cox dc-circuit-thaler california-anthropic-books california-meta-books california-image-generators new-york-chatgpt-logs new-york-cloned-voices new-york-cohere-summaries massachusetts-suno new-york-reddit-perplexity california-notebooklm-voice california-getty-watermarks california-minimax-studios'),
     'criminal': ('Criminal law', 'Police work, charges, trials and sentencing.',
-        'supreme-court-chatrie new-jersey-facial-recognition colorado-ai-images arizona-ai-victim-video georgia-prosecutor-ai new-mexico-fake-witnesses new-york-heppner rule-oklahoma kentucky-face-match-arrest missouri-face-match-gatlin sixth-circuit-woodruff seventh-circuit-anderegg iowa-deepfake-claim ohio-coleman'),
+        'supreme-court-chatrie new-jersey-facial-recognition colorado-ai-images arizona-ai-victim-video georgia-prosecutor-ai new-mexico-fake-witnesses new-york-heppner rule-oklahoma kentucky-face-match-arrest missouri-face-match-gatlin sixth-circuit-woodruff seventh-circuit-anderegg iowa-deepfake-claim ohio-coleman wisconsin-loomis third-circuit-dna-software'),
     'work': ('Work and employment', 'Employees against employers: discrimination, pay and dismissal.',
         'eleventh-circuit-akerlund fourth-circuit-nwaubani michigan-chatgpt-deposition colorado-name-the-tool michigan-tool-not-person california-noland california-workday-hiring mississippi-invented-testimony texas-goodyear-brief michigan-sirius-hiring illinois-scott'),
     'business': ('Business, money and property', 'Contracts, loans, investors, bankruptcy, trademarks and rent.',
-        'florida-claude-chats florida-expert-ai-outputs maryland-ai-chats ohio-ai-ban-case kansas-ai-agent-folder texas-business-court-chat-log new-york-openai-subpoena massachusetts-chatgpt-partner new-york-letennier dc-court-of-appeals-brief connecticut-chatgpt-editing fifth-circuit-fletcher colorado-ai-terms new-york-telus-ai-claims new-york-cvs-ai-denials california-dejesse dc-chegg-ai-overviews new-jersey-innodata missouri-ideas-chatgpt tennessee-realpage puerto-rico-soccer south-carolina-copilot utah-name-your-helpers delaware-leiske third-circuit-hotel-prices ninth-circuit-hotel-prices indiana-wilcox tennessee-harding-place pennsylvania-saber utah-garner virginia-lpc washington-peter-pan kansas-lingle'),
+        'florida-claude-chats florida-expert-ai-outputs maryland-ai-chats ohio-ai-ban-case kansas-ai-agent-folder texas-business-court-chat-log new-york-openai-subpoena massachusetts-chatgpt-partner new-york-letennier dc-court-of-appeals-brief connecticut-chatgpt-editing fifth-circuit-fletcher colorado-ai-terms new-york-telus-ai-claims new-york-cvs-ai-denials california-dejesse dc-chegg-ai-overviews new-jersey-innodata missouri-ideas-chatgpt tennessee-realpage puerto-rico-soccer south-carolina-copilot utah-name-your-helpers delaware-leiske third-circuit-hotel-prices ninth-circuit-hotel-prices indiana-wilcox tennessee-harding-place pennsylvania-saber utah-garner virginia-lpc washington-peter-pan kansas-lingle north-carolina-realpage dc-google-remedies california-multiplan'),
     'public': ('Government, safety and environment', 'Cases about agencies, cities, police conduct, state laws and pollution.',
-        'fifth-circuit-judge-ai-errors eighth-circuit-american-tripoli third-circuit-mccarthy sixth-circuit-whiting nevada-expert-prompts connecticut-expert-prompts kansas-open-closed-ai oregon-doiban minnesota-xai-nudify louisiana-mandeville north-carolina-ai-certificate south-dakota-43-pages'),
+        'fifth-circuit-judge-ai-errors eighth-circuit-american-tripoli third-circuit-mccarthy sixth-circuit-whiting nevada-expert-prompts connecticut-expert-prompts kansas-open-closed-ai oregon-doiban minnesota-xai-nudify louisiana-mandeville north-carolina-ai-certificate south-dakota-43-pages new-york-adelphi-student'),
     'family': ('Family and inheritance', 'Divorce, children, separating couples and family trusts.',
         'nebraska-no-lawyer-ai pennsylvania-claude-sealing california-fake-cases-in-order alabama-appeal-dismissed new-york-video-proof nebraska-prososki arkansas-ward-prompts west-virginia-parents hawaii-bryan missouri-schnell'),
     'immigration': ('Immigration', 'People asking to stay in the United States.',
         'first-circuit-molina-diaz ninth-circuit-suspension seventh-circuit-perez-castillo'),
     'privacy': ('Privacy and computer access', 'Recording, listening in, and entering someone else’s website.',
-        ' california-otter-notetaker california-google-call-center ninth-circuit-amazon-perplexity california-conversenow-pizza seventh-circuit-clearview'),
+        ' california-otter-notetaker california-google-call-center ninth-circuit-amazon-perplexity california-conversenow-pizza seventh-circuit-clearview ninth-circuit-facebook-faces'),
     'injury': ('Injury, health and insurance', 'Accidents, medical care and denied health claims.',
         ' california-cigna-algorithm texas-epic-ai-limits new-york-landberg florida-character-ai washington-gemini-not-product california-lyons-openai florida-tesla-autopilot minnesota-unitedhealth-ai kentucky-humana-ai wyoming-walmart-inhouse-ai maine-hyde-school michigan-barber'),
     'reputation': ('Reputation', 'Defamation: someone says that false statements harmed their name.',
@@ -1184,6 +1193,70 @@ H('kansas-lingle', '2026-11-20', 'KS', 'sapp', 'Kansas Court of Appeals', 'filin
   'Lingle v. Subaru of Wichita, No. 129,581, Kansas Court of Appeals, November 20, 2026',
   [], weight='notable'),
 ]
+from short_rulings import S, CITES
+ENTRIES += [
+H('wisconsin-loomis', '2016-07-13', 'WI', 'high', 'Supreme Court of Wisconsin', 'justice', 'State v. Loomis', 'Allowed, with limits',
+  'A judge may look at a secret risk score, but may not rest a sentence on it',
+  'Eric Loomis pleaded guilty to two lesser charges connected with a drive-by shooting and was sentenced to six years in prison and five under supervision. The judge had seen his score from COMPAS, a program that predicts who will commit new crimes. Its method is a trade secret, so he could not check it. He asked for a new sentence.',
+  'He lost. The court allowed the score, but with limits. It may not decide whether someone goes to prison or for how long, and the judge must give other reasons. Every report with a score must carry a written warning: the method is secret, the score describes a group and not a person, and some studies question whether it is fair to minorities.',
+  'All Wisconsin state courts.',
+  'This decision is from 2016, before tools such as ChatGPT. The sentence stood because the judge had other reasons for it.',
+  'When software scores a person, can someone in your company give a reason that does not depend on the score?',
+  CITES['State v. Loomis'], []),
+A('3', 'third-circuit-dna-software', '2026-03-26', 'justice', 'United States v. Anderson', 'Software accepted',
+  'A federal appeals court accepts DNA matching by software',
+  'A police laboratory could not say whether the DNA on a gun matched a suspect. A private company’s program, TrueAllele, then put the odds at 11.5 trillion to one. He said that the method was unreliable, and wanted to see the source code. When the judge allowed the evidence, he pleaded guilty and kept his right to appeal.',
+  'The appeals court agreed with the trial judge. The method can be tested, its errors can be measured, and scientists in the field accept it. “It is reliable enough.” The government did not have to hand over the source code to prove that.',
+  'Doubts about one particular result can still be raised before a jury. The court did not say how much weight a jury should give it.',
+  'If your product’s result is challenged in court, could you show how it was tested without opening the code?',
+  CITES['United States v. Anderson']),
+A('9', 'ninth-circuit-facebook-faces', '2019-08-08', 'evidence', 'Patel v. Facebook, Inc.', 'Class action allowed',
+  'Making a face print without consent is a real harm, a federal appeals court said',
+  'Facebook’s software measured faces in uploaded photos, compared them with stored face templates, and suggested names. Users in Illinois sued under their state’s law on body data, which asks for consent first.',
+  'The court said that the users described a real harm to their privacy. They could sue together as one group. Facebook had argued that its computers were outside Illinois and that the possible bill was too large. Neither argument stopped the case.',
+  'The court did not decide that Facebook broke the law. Where exactly the violation took place was left open. The law is from Illinois, but the lawsuit was in California.',
+  'Does any product you use measure faces or voices, and did people in Illinois agree to it?',
+  CITES['Patel v. Facebook, Inc.']),
+R('north-carolina-realpage', '2026-09-30', 'federal', 'NC', 'price', 'U.S. District Court, Middle District of North Carolina', 'United States v. RealPage, Inc.', 'Goes ahead',
+  'The government’s case against rent-setting software goes forward',
+  'The United States and several states say that landlords shared private data through RealPage and let its software bring their rents into line. RealPage settled with the United States, and then said that the states’ case against it was over too.',
+  'The judge refused to end the case. The settlement runs out after seven years, leaves some data sharing in place, and the states cannot enforce it. “The algorithm does the work,” the judge wrote about how rents were brought together.',
+  'This is a decision about whether the case may go on. Nobody has yet been found to have broken the law.',
+  'Does your pricing software use data from your competitors?', []),
+R('dc-google-remedies', '2025-09-02', 'federal', 'DC', 'company', 'U.S. District Court, District of Columbia', 'United States v. Google LLC (remedies)', 'Google keeps Chrome',
+  'ChatGPT changed the outcome of the Google search case',
+  'A judge had found that Google held an illegal monopoly in search. He then had to choose the remedy. By that time, people had begun to ask AI chatbots instead of a search engine.',
+  'Google keeps Chrome and Android. It may not sign exclusive deals for its search, Chrome, Assistant or its AI app, Gemini, and it must share some search data with rivals, including some AI companies. It may still pay to be placed on phones and browsers.',
+  'The judge may come back to the payments if competition does not return. We have not checked the appeals.',
+  'Do your contracts tie customers to one AI or search provider?', []),
+R('new-york-adelphi-student', '2026-01-28', 'state', 'NY', 'school', 'Supreme Court of the State of New York (a trial court)', 'Matter of Newby v. Adelphi University', 'Student won',
+  'A “100% AI” score was not enough to brand a student a cheat',
+  'A university used the Turnitin detector, which said that an essay was fully written by AI. The student denied it and sent in two other detectors that said 0%. The same person who had found him responsible also decided his appeal.',
+  'The judge cancelled the finding and ordered it removed from his record. The university had not looked at his evidence, had not let him have an advisor, and had not given him a real appeal.',
+  'The judge did not decide who wrote the essay, or whether AI detectors work.',
+  'If a detector says that an employee used AI, what else would you need before you act on it?', []),
+H('california-multiplan', '2026-09-21', 'CA', 'sapp', 'California Court of Appeal, First Appellate District', 'price', 'VHS Liquidating Trust v. MultiPlan Corp.', 'Case revived',
+  'In California, an algorithm that sets what insurers pay hospitals can be price fixing',
+  'MultiPlan’s algorithm uses claims from more than 700 insurers to suggest what each should pay a hospital outside its network. A trust for a bankrupt hospital group says that insurers followed it almost every time and that payments fell for everyone. A trial judge had ended the case, saying that there was no price to fix.',
+  'The appeals court disagreed. What an insurer pays a hospital can be a price, so the law on competition can apply. The case went back to the trial judge.',
+  'California trial courts.',
+  'Nobody has been found to have broken the law. MultiPlan’s other arguments have not been decided.',
+  'Does a shared tool tell you and your competitors what to pay suppliers?',
+  CITES['VHS Liquidating Trust v. MultiPlan Corp.'], []),
+R('california-getty-watermarks', '2026-04-23', 'federal', 'CA', 'owner', 'U.S. District Court, Northern District of California', 'Getty Images (US), Inc. v. Stability AI, Ltd.', 'Goes ahead in part',
+  'AI pictures with a broken Getty watermark may mislead buyers',
+  'Getty Images sells photographs. It says that Stability AI’s picture generator learned from images on the internet, and that some of its pictures come out with a distorted Getty watermark.',
+  'The judge kept the claims about Getty’s name and brand, because people who see the mark may think that Getty is behind the picture. One claim, about false copyright information, was dismissed for now. Getty had not shown that Stability AI meant to hide copying.',
+  'This is an early decision, and nobody has won. Getty was given two weeks to try again on the claim it lost. We have not checked what happened after that.',
+  'Do pictures your company makes with AI ever show something that looks like another company’s logo?', []),
+R('california-minimax-studios', '2026-05-22', 'federal', 'CA', 'owner', 'U.S. District Court, Central District of California', 'Disney Enterprises, Inc. v. MiniMax', 'Goes ahead',
+  'Hollywood studios may sue a Chinese AI video maker in California',
+  'Disney, Universal and Warner Bros. say that the video app Hailuo AI learned from their films and invites users to make clips with their characters. It was advertised as a “Hollywood studio in your pocket.” One company behind it is based in Shanghai, another in Singapore.',
+  'The judge refused to dismiss the case. The studios had described both direct copying and encouraging others to copy. The Shanghai company’s own trademark papers suggested that it did business in the United States.',
+  'The Shanghai company may still show that it had no part in the American business. The judge did not decide if training done abroad falls under U.S. copyright law.',
+  'If you buy an AI video tool from abroad, who answers for it in an American court?', []),
+]
+CITE.update({'california-getty-watermarks': 'Getty Images (US), Inc. v. Stability AI, Ltd., Case No. 3:25-cv-06891, Docket No. 53, United States District Court for the Northern District of California, April 23, 2026', 'california-minimax-studios': 'Disney Enterprises, Inc. v. MiniMax, Case No. 2:25-cv-08768, Docket No. 57, United States District Court for the Central District of California, May 22, 2026', 'north-carolina-realpage': CITES['United States v. RealPage, Inc.'], 'dc-google-remedies': CITES['United States v. Google LLC (remedies)'], 'new-york-adelphi-student': CITES['Matter of Newby v. Adelphi University']})
 LEVELS = {'us': 'U.S. Supreme Court', 'appeals': 'Federal appeals court', 'high': 'State’s highest court', 'sapp': 'State appeals court', 'trial': 'Trial-level court', 'rule': 'Court rule'}
 for e in ENTRIES:
     ct = e.setdefault('ct', 'rule' if e['kind'] == 'rule' else 'appeals' if e.get('appeals') else 'trial')
@@ -1205,6 +1278,21 @@ for e in ENTRIES:
     e['areas'] = [k for k, v in AREAS.items() if e['slug'] in v[2].split()] + (['rules'] if e['kind'] == 'rule' else [])
 assert all(e['areas'] for e in ENTRIES), [e['slug'] for e in ENTRIES if not e['areas']]
 assert {x for v in AREAS.values() for x in v[2].split()} <= {e['slug'] for e in ENTRIES}
+SHORT = []  # short entries: shown in the list, no page of their own
+for day_, where, ct, topic, ar, case, result, head, text, cite in S:
+    kind_, _, code = where.partition(':')
+    e = dict(short=True, kind='ruling', date=day_, ct=ct, topic=topic, areas=[ar], case=case, result=result, head=head, text=text, cite=cite, level='state' if kind_ == 's' else 'federal', states=[code] if kind_ == 's' else [] if where == 'x' or kind_ == 'c' else [where])
+    if kind_ == 'c':
+        e.update(circ=code, states=CIRC[code], appeals=True)
+    assert topic in TOPICS and ar in AREAS and ct in LEVELS and all(x in NAMES for x in e['states']), case
+    # what binds: a reported federal appeals decision, or a state's highest court. State appeals decisions are left without a label.
+    if ct == 'high' or ct == 'appeals' and re.search(r'F\.(3|4)(d|th)', cite):
+        e['weight'] = 'binds'
+    elif ct in ('trial', 'appeals') or 'unpublished' in cite or 'nonprecedential' in cite:
+        e['weight'] = 'notable'
+    SHORT.append(e)
+assert len({e['cite'] for e in SHORT}) == len(SHORT)
+ALL = sorted(ENTRIES + SHORT, key=lambda e: e['date'] + ('-00' if len(e['date']) == 7 else ''), reverse=True)
 DCBIG = 'M901.4,434.9L925.7,410.0L938.5,422.1L968.6,452.0L926.9,494.0L925.7,474.1L926.9,460.9L901.4,434.9Z'  # Washington, D.C., enlarged, drawn in a circle at (935, 452)
 SMALL = ['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC']
 OFF = {'FL': (14, 2), 'LA': (-8, 2), 'MI': (10, 18), 'ID': (0, 18), 'CA': (-6, 0), 'KY': (6, 3), 'VA': (8, 4), 'WV': (-4, 6), 'NY': (6, -2), 'OK': (14, 0), 'MN': (-6, 0), 'IL': (0, -6), 'AK': (8, -8)}
@@ -1215,7 +1303,7 @@ OF = {a: c for c, st in CIRC.items() for a in st}  # state or territory: its cir
 
 
 def circuit(e):
-    return e.get('circ') or (OF[e['states'][0]] if e['level'] == 'federal' else '')
+    return e.get('circ') or (OF[e['states'][0]] if e['level'] == 'federal' and e['states'] else '')
 
 
 def cname(c):
@@ -1327,6 +1415,11 @@ def kinds(e):
 
 
 def card(e):
+    if e.get('short'):
+        whole = '' if e['states'] else '<span>Whole country</span>'
+        return (f'<li class="entry short" data-level="{e["level"]}" data-topic="{e["topic"]}" data-areas="{" ".join(e["areas"])}" data-states="{" ".join(e["states"])}" data-circuit="{circuit(e)}" data-court="{e["ct"]}"><details><summary>'
+                f'<span class="meta">{tag(e)}{whole or place(e)}<span>{day(e)}</span></span><h3>{e["head"]}</h3>'
+                f'<span class="sub"><strong>{e["result"]}.</strong> {kinds(e)}.</span></summary><p>{e["text"]}</p><p class="cite">{e["cite"]}.</p>{f'<p class="wt">{weight(e)}</p>' if "weight" in e else ""}</details></li>')
     return (f'<li class="entry" data-level="{e["level"]}" data-topic="{e["topic"]}" data-areas="{" ".join(e["areas"])}" data-states="{" ".join(e["states"])}" data-circuit="{circuit(e)}" data-court="{e["ct"]}"><a href="ruling-{e["slug"]}.html">'
             f'<p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p><h3>{e["head"]}</h3>'
             f'<p class="sub"><strong>{e["result"]}.</strong> {kinds(e)}. {e["case"].rstrip(".")}.</p>{f'<p class="wt">{weight(e)}</p>' if "weight" in e else ""}</a></li>')
@@ -1344,6 +1437,8 @@ def biggest():
 {li('dc-circuit-thaler', 'Federal courts in Washington, D.C. The Copyright Office follows the same rule.')}
 {li('new-jersey-facial-recognition', 'All New Jersey state courts.')}
 {li('ninth-circuit-amazon-perplexity', 'Federal courts in nine western states, on AI assistants that visit other companies’ websites.')}
+{li('wisconsin-loomis', 'All Wisconsin state courts, on risk scores in sentencing.')}
+{li('ninth-circuit-facebook-faces', 'Federal courts in nine western states, on face data.')}
 {li('third-circuit-hotel-prices', 'Federal courts in Pennsylvania, New Jersey, Delaware and the U.S. Virgin Islands, on shared pricing software.')}
 {li('arizona-ai-victim-video', 'Arizona trial courts, unless the state’s supreme court changes it.')}</ul></div>
 <div><h3>The Supreme Court said no</h3><p>When the Court declines a case, the decision below stands. It does not mean that the Court agrees.</p><ul>
@@ -1373,7 +1468,7 @@ def index():
 <div class="crow wide" role="group" aria-labelledby="crow2"><p id="crow2">Above all circuits</p>{whole}</div></div>
 <div class="maprow"><div class="sel" id="sel" role="status"><p class="seltitle" id="seltitle"></p><p id="seltext"></p><p class="selgo"><button type="button" class="linkish" id="other" hidden></button><button type="button" class="linkish" id="clear" hidden>Clear selection</button><a class="linkish godown" href="#list" id="godown" hidden></a></p></div>
 <div class="mapbox v-federal" id="mapbox">{svg()}<p class="hint" id="maphint"></p></div>
-<div class="listbox" id="list"><div class="filters"><label>AI question <select id="topic"><option value="">All questions</option>{topics}</select></label><label>Court level <select id="court"><option value="">All levels</option>{lv}</select></label></div><p id="count" class="count" role="status"></p><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>
+<div class="listbox" id="list"><div class="filters"><label>AI question <select id="topic"><option value="">All questions</option>{topics}</select></label><label>Court level <select id="court"><option value="">All levels</option>{lv}</select></label><label>Search <input id="find" type="search" placeholder="A company or a word" autocomplete="off"></label></div><p id="count" class="count" role="status"></p><ul class="entries">{''.join(card(e) for e in ALL)}</ul></div></div></div></section>
 {biggest()}
 <section class="band"><div class="wrap split"><div><h2>Who is above whom?</h2></div><div><p>The United States has two court systems, federal and state. In each one, a higher court’s published decision must be followed by the courts below it.</p>
 <table class="ladder"><thead><tr><th>Level</th><th>Federal courts</th><th>State courts</th></tr></thead><tbody>
@@ -1382,7 +1477,7 @@ def index():
 <tr><th>Middle</th><td>None</td><td><strong>State appeals courts.</strong> They bind trial courts in the state, or in part of it. Some small states have none.</td></tr>
 <tr><th>First</th><td><strong>Trial-level courts.</strong> They decide one case. Nobody else has to follow.</td><td><strong>Trial courts.</strong> The same. In New York, confusingly, the trial court is called the “Supreme Court.”</td></tr></tbody></table>
 <h3>Why Washington, D.C. has its own circuit</h3><p><strong>The D.C. Circuit</strong> is the federal appeals court for one city, Washington, D.C. It hears many cases against federal agencies, such as the Copyright Office. Washington also has its own local courts, and the highest of them is called the D.C. Court of Appeals. You will find it under state courts.</p></div></div></section>
-<section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Patent cases are not included yet. Many individual judges have their own requirements that are not listed.</p><p>The area of law says what kind of case it was, for example a divorce or a criminal trial. The AI question says what the court decided about AI.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing or out of date? <a href="contact.html">Tell us</a>.</p></div></div></section>
+<section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. The rulings that matter most have their own page. Others open in the list with a short summary. Patent cases are not included yet. Many individual judges have their own requirements that are not listed.</p><p>The area of law says what kind of case it was, for example a divorce or a criminal trial. The AI question says what the court decided about AI.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing or out of date? <a href="contact.html">Tell us</a>.</p></div></div></section>
 <section class="cta"><div class="wrap"><h2>One new ruling at a time</h2><p>We post new rulings on LinkedIn and add them here.</p><a class="btn" href="https://www.linkedin.com/company/botformed/" rel="noopener">Follow Botformed on LinkedIn</a></div></section>'''
 
 
