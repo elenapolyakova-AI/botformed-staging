@@ -1410,6 +1410,34 @@ s('2026-08-07', 'PA', 'trial', 'company', 'public', 'Grossinger v. Anthropic, PB
   'Disability law for public places did not cover trouble with a Claude account',
   'A customer with disabilities said that Anthropic failed to help with access and billing for its AI, Claude. The judge dismissed the case: in that region the law covers services tied to a physical place, and nothing showed unequal treatment because of a disability. The customer has appealed.',
   'Grossinger v. Anthropic, PBC, Case No. 2:26-cv-04705, 2026 WL 2280727, United States District Court for the Eastern District of Pennsylvania, August 7, 2026')
+s('2026-11-30', 'IL', 'trial', 'filing', 'work', 'Huffman v. United States Steel Corporation', 'Warned, no penalty',
+  'A lawyer read AI answers to the judge during oral argument, and the judge noticed',
+  'Each time the judge asked something, the lawyer typed on a phone, waited and then read from a screen. Told to stop, the lawyer seemed to go on. There was no penalty, but AI is now banned in that courtroom while anyone argues. The order even ends with a note to AI tools that read it. The worker lost the case on other grounds.',
+  'Huffman v. United States Steel Corporation, Case No. 3:22-cv-02029-NJR, United States District Court for the Southern District of Illinois, November 30, 2026')
+s('2026-09-01', 'NV', 'trial', 'experts', 'injury', 'Martin v. United States', 'Request refused',
+  'Two months was too long to wait after an expert mentioned AI',
+  'An expert said under oath that AI had helped with grammar and sentence structure in a report. The other side suspected more, but asked for extra time only on the last day for gathering evidence. The judge refused, because it should have acted sooner.',
+  'Martin v. United States, Case No. 2:24-cv-02116-APG-NJK, United States District Court for the District of Nevada, September 1, 2026')
+s('2026-11-16', 'PA', 'trial', 'filing', 'business', 'Donovan Realty, LLC v. Campers Inn Holding Corporation', 'No cut for AI use',
+  'An AI summary of legal bills was fine, because people had checked the bills too',
+  'The winning side used AI to sum up hours from a law firm’s invoices. The loser asked for a lower award because of it. The judge refused: the summary came on top of a manual review and did not replace it. Other amounts were cut for other reasons.',
+  'Donovan Realty, LLC v. Campers Inn Holding Corporation, Case No. 2:20-cv-03954, United States District Court for the Eastern District of Pennsylvania, November 16, 2026')
+s('2026-12-29', 'CA', 'trial', 'files', 'work', 'Cortez v. U.S. Bancorp', 'Terms agreed',
+  'Confidential papers may go only into an AI tool that is private and does not learn from them',
+  'The confidentiality order in this case bans public AI tools for protected papers. A tool is allowed if it is secure, does not train on the papers, passes them to nobody and is open only to approved people. Anything else counts as an unauthorized disclosure. Both sides agreed to these terms.',
+  'Cortez v. U.S. Bancorp, Case No. 5:25-cv-10953-NW, United States District Court for the Northern District of California, December 29, 2026')
+s('2026-12-23', 'CA', 'trial', 'files', 'criminal', 'United States v. Sutherland', 'Terms agreed',
+  'Federal prosecutors want notice before the defense puts their files into an AI tool',
+  'Under this agreed order, the defense must first tell the government which AI tool it wants to use. It must confirm that the tool does not learn from the files or show them to others, and that the files will be deleted at the end. Public tools that train on what they receive are banned.',
+  'United States v. Sutherland, Case No. 2:26-cr-00108-DC, United States District Court for the Eastern District of California, December 23, 2026')
+s('2026-11-20', 'c:7', 'appeals', 'filing', 'immigration', 'Elizalde Castillo v. Blanche', 'Lawyer must explain',
+  'Judges noticed signs of AI that the other side had not mentioned',
+  'The court refused to reopen a family’s immigration case. It then listed problems in their lawyer’s papers, such as quotations that real cases do not contain, and ordered the lawyer to explain. The government had said nothing about them. What follows is not part of this ruling.',
+  'Elizalde Castillo v. Blanche, No. 25-3232, United States Court of Appeals for the Seventh Circuit, November 20, 2026')
+s('2026-12-23', 'CA', 'trial', 'company', 'copyright', 'Dow Jones & Company, Inc. v. New Enterprise Associates, Inc.', 'Partly ordered',
+  'An investor in an AI company must search its own files for a copyright case',
+  'Two newspaper publishers are suing Perplexity AI in New York. They asked one of its early investors, which has a seat on its board, for documents. The judge ordered a search of one partner’s files, with limits still to be agreed. The investor is not accused in this case.',
+  'Dow Jones & Company, Inc. v. New Enterprise Associates, Inc., Case No. 3:26-mc-80078-LJC, United States District Court for the Northern District of California, December 23, 2026')
 FULL = ['State v. Loomis', 'United States v. Anderson', 'Patel v. Facebook, Inc.', 'United States v. RealPage, Inc.', 'Matter of Newby v. Adelphi University', 'United States v. Google LLC (remedies)', 'VHS Liquidating Trust v. MultiPlan Corp.']
 CITES = {e[5]: e[9] for e in S}
 S = [e for e in S if e[5] not in FULL]  # these have their own page in rulings.py

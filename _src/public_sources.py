@@ -72,6 +72,8 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-ca11-14-12506/pdf/USCOURTS-ca11-14-12506-0.pdf',
     'Cornish-Adebiyi v. Caesars Entertainment, Inc., No. 24-3006, 184 F.4th 172, United States Court of Appeals for the Third Circuit, July 29, 2026':
         'https://www.govinfo.gov/content/pkg/USCOURTS-ca3-24-03006/pdf/USCOURTS-ca3-24-03006-0.pdf',
+    'Cortez v. U.S. Bancorp, Case No. 5:25-cv-10953-NW, United States District Court for the Northern District of California, December 29, 2026':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-cand-5_25-cv-10953/pdf/USCOURTS-cand-5_25-cv-10953-2.pdf',
     'Cothron v. White Castle System, Inc., No. 128004, 2023 IL 128004, Supreme Court of Illinois, February 17, 2023':
         'https://storage.courtlistener.com/pdf/2023/02/17/cothron_v._white_castle_system_inc..pdf',
     'Couvrette v. Wisnovsky, Case No. 1:21-cv-00157, 2026 WL 800566, United States District Court for the District of Oregon, March 23, 2026':
@@ -102,6 +104,10 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_26-cv-11781/pdf/USCOURTS-cand-3_26-cv-11781-0.pdf',
     'Dolly v. GitLab Inc., Case No. 5:24-cv-06244, United States District Court for the Northern District of California, August 14, 2025':
         'https://www.govinfo.gov/content/pkg/USCOURTS-cand-5_24-cv-06244/pdf/USCOURTS-cand-5_24-cv-06244-1.pdf',
+    'Donovan Realty, LLC v. Campers Inn Holding Corporation, Case No. 2:20-cv-03954, United States District Court for the Eastern District of Pennsylvania, November 16, 2026':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-paed-2_20-cv-03954/pdf/USCOURTS-paed-2_20-cv-03954-9.pdf',
+    'Dow Jones & Company, Inc. v. New Enterprise Associates, Inc., Case No. 3:26-mc-80078-LJC, United States District Court for the Northern District of California, December 23, 2026':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_26-mc-80078/pdf/USCOURTS-cand-3_26-mc-80078-0.pdf',
     'Dubinin v. Papazian, Case No. 1:25-cv-23877-RAR, 2025 WL 3248187, United States District Court for the Southern District of Florida, November 21, 2025':
         'https://www.govinfo.gov/content/pkg/USCOURTS-flsd-1_25-cv-23877/pdf/USCOURTS-flsd-1_25-cv-23877-0.pdf',
     'Dunn v. LexisNexis Risk Solutions, Inc., Case No. 1:26-cv-01249-GPG-MDB, United States District Court for the District of Colorado, August 31, 2026':
@@ -112,6 +118,8 @@ PUBLIC = {
         'https://ecf.ca8.uscourts.gov/opndir/22/12/211826P.pdf',
     'Electronic Privacy Information Center v. National Security Commission on Artificial Intelligence, Case No. 1:19-cv-02906 (TNM), 466 F. Supp. 3d 100, United States District Court for the District of Columbia, June 1, 2020':
         'https://www.govinfo.gov/content/pkg/USCOURTS-dcd-1_19-cv-02906/pdf/USCOURTS-dcd-1_19-cv-02906-1.pdf',
+    'Elizalde Castillo v. Blanche, No. 25-3232, United States Court of Appeals for the Seventh Circuit, November 20, 2026':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-ca7-25-03232/pdf/USCOURTS-ca7-25-03232-0.pdf',
     'Estate of Gene B. Lokken v. UnitedHealth Group, Inc., Case No. 0:23-cv-03514, 766 F. Supp. 3d 835, United States District Court for the District of Minnesota, February 13, 2025':
         'https://www.govinfo.gov/content/pkg/USCOURTS-mnd-0_23-cv-03514/pdf/USCOURTS-mnd-0_23-cv-03514-1.pdf',
     'Farhat v. Cutera, Inc., Case No. 3:26-cv-05674-TSH, United States District Court for the Northern District of California, October 22, 2026':
@@ -136,6 +144,8 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-cand-5_22-cv-06397/pdf/USCOURTS-cand-5_22-cv-06397-0.pdf',
     'Fuller v. Hyde School, Case No. 2:25-cv-00354, United States District Court for the District of Maine, May 5, 2026':
         'https://www.govinfo.gov/content/pkg/USCOURTS-med-2_25-cv-00354/pdf/USCOURTS-med-2_25-cv-00354-0.pdf',
+    'Garcia v. Character Technologies, Inc., Case No. 6:24-cv-01903, 785 F. Supp. 3d 1157, United States District Court for the Middle District of Florida, May 21, 2025':
+        'https://storage.courtlistener.com/recap/gov.uscourts.flmd.433581/gov.uscourts.flmd.433581.115.0.pdf',
     'Garner v. Kadince, Inc., No. 20250188-CA, 2025 UT App 80, 571 P.3d 812, Utah Court of Appeals, May 22, 2025':
         'https://storage.courtlistener.com/pdf/2025/05/22/garner_v._kadince.pdf',
     'Gatlin v. Welle, Case No. 4:25-cv-00043, United States District Court for the Eastern District of Missouri, October 15, 2025':
@@ -160,6 +170,10 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-txed-4_21-cv-00615/pdf/USCOURTS-txed-4_21-cv-00615-0.pdf',
     'Holmes v. NewRez, LLC, Case No. 1:25-cv-03238-BAH, 2026 WL 3782002, United States District Court for the District of Maryland, December 8, 2026':
         'https://www.govinfo.gov/content/pkg/USCOURTS-mdd-1_25-cv-03238/pdf/USCOURTS-mdd-1_25-cv-03238-1.pdf',
+    'Houston Federation of Teachers, Local 2415 v. Houston Independent School District, Civil Action No. H-14-1189, 251 F. Supp. 3d 1168, United States District Court for the Southern District of Texas, May 4, 2017':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-txsd-4_14-cv-01189/pdf/USCOURTS-txsd-4_14-cv-01189-0.pdf',
+    'Huffman v. United States Steel Corporation, Case No. 3:22-cv-02029-NJR, United States District Court for the Southern District of Illinois, November 30, 2026':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-ilsd-3_22-cv-02029/pdf/USCOURTS-ilsd-3_22-cv-02029-4.pdf',
     'Hunt v. Morissette, Case No. 2:24-cv-12947, United States District Court for the Eastern District of Michigan, June 11, 2025':
         'https://www.govinfo.gov/content/pkg/USCOURTS-mied-2_24-cv-12947/pdf/USCOURTS-mied-2_24-cv-12947-1.pdf',
     'Huskey v. State Farm Fire & Casualty Co., Case No. 1:22-cv-07014, 2023 WL 5848164, United States District Court for the Northern District of Illinois, September 11, 2023':
@@ -180,6 +194,10 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-cand-5_23-cv-03440/pdf/USCOURTS-cand-5_23-cv-03440-2.pdf',
     'In re MKZ Distribution LLC, Case No. 26-19255, United States Bankruptcy Court for the Southern District of Florida, December 14, 2026':
         'https://www.govinfo.gov/content/pkg/USCOURTS-flsb-0_26-bk-19255/pdf/USCOURTS-flsb-0_26-bk-19255-0.pdf',
+    'In re Martin, Case No. 24-13368, 670 B.R. 636, United States Bankruptcy Court for the Northern District of Illinois, July 18, 2025':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-ilnb-1_24-bk-13368/pdf/USCOURTS-ilnb-1_24-bk-13368-0.pdf',
+    'In re Meana Alvarez, Case No. 24-03568 (ESL), United States Bankruptcy Court for the District of Puerto Rico, October 16, 2026':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-prb-3_24-bk-03568/pdf/USCOURTS-prb-3_24-bk-03568-1.pdf',
     'In re Mosaic LLM Litigation, Case No. 3:24-cv-01451, 2025 WL 1755650, United States District Court for the Northern District of California, June 25, 2025':
         'https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_24-cv-01451/pdf/USCOURTS-cand-3_24-cv-01451-3.pdf',
     'In re Nwaubani, No. 25-9517, 2026 WL 687194, United States Court of Appeals for the Fourth Circuit, March 11, 2026 (unpublished)':
@@ -196,6 +214,10 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-ohsd-2_22-cv-02935/pdf/USCOURTS-ohsd-2_22-cv-02935-9.pdf',
     'In re Vicor Securities Litigation, Case No. 3:24-cv-04196, United States District Court for the Northern District of California, June 6, 2025':
         'https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_24-cv-04196/pdf/USCOURTS-cand-3_24-cv-04196-1.pdf',
+    'In re Wise, Case No. 25-51132, United States Bankruptcy Court for the Western District of Louisiana, April 9, 2026':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-lawb-4_25-bk-51132/pdf/USCOURTS-lawb-4_25-bk-51132-0.pdf',
+    'In re X.AI/Grok Artificial Intelligence Minor Sexual Exploitation Litigation, MDL No. 3205, United States Judicial Panel on Multidistrict Litigation, December 14, 2026':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-cand-5_26-cv-02246/pdf/USCOURTS-cand-5_26-cv-02246-0.pdf',
     'In re iPhone 4S Consumer Litigation, Case No. 4:12-cv-01127-CW, 2013 WL 3829653, United States District Court for the Northern District of California, July 23, 2013':
         'https://www.govinfo.gov/content/pkg/USCOURTS-cand-4_12-cv-01127/pdf/USCOURTS-cand-4_12-cv-01127-5.pdf',
     'Jackson Federation of Teachers v. Fitch, No. 25-60496, United States Court of Appeals for the Fifth Circuit, October 22, 2026':
@@ -228,10 +250,14 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_23-cv-01477/pdf/USCOURTS-caed-2_23-cv-01477-8.pdf',
     'Knight-Bell v. Assurant, Inc., Case No. 5:26-cv-00670, United States District Court for the Northern District of Alabama, October 1, 2026':
         'https://www.govinfo.gov/content/pkg/USCOURTS-alnd-5_26-cv-00670/pdf/USCOURTS-alnd-5_26-cv-00670-0.pdf',
+    'LPC Commercial Services, LLC v. Ar-Razzaaq Properties, LLC, Record No. 1407-25-4, 933 S.E.2d 894, Court of Appeals of Virginia, August 25, 2026':
+        'https://www.vacourts.gov/opinions/opncavwp/1407254.pdf',
     'Lamontagne v. Tesla, Inc., Case No. 3:23-cv-00869, 2024 WL 4353010, United States District Court for the Northern District of California, September 30, 2024':
         'https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_23-cv-00869/pdf/USCOURTS-cand-3_23-cv-00869-1.pdf',
     'Leaders of a Beautiful Struggle v. Baltimore Police Department, No. 20-1495, 2 F.4th 330, United States Court of Appeals for the Fourth Circuit (full court), June 24, 2021':
         'https://www.govinfo.gov/content/pkg/USCOURTS-ca4-20-01495/pdf/USCOURTS-ca4-20-01495-3.pdf',
+    'League of Women Voters of New Hampshire v. Kramer, Case No. 24-cv-73-SM-TSM, 2025 DNH 042, United States District Court for the District of New Hampshire, March 26, 2025':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-nhd-1_24-cv-00073/pdf/USCOURTS-nhd-1_24-cv-00073-3.pdf',
     'Legarza v. Northern Star (Alaska), Inc., Case No. 3:24-cv-00007, United States District Court for the District of Alaska, February 12, 2026':
         'https://www.govinfo.gov/content/pkg/USCOURTS-akd-3_24-cv-00007/pdf/USCOURTS-akd-3_24-cv-00007-0.pdf',
     'Lichfield v. Kubler, No. 25-4135, 183 F.4th 1248, United States Court of Appeals for the Tenth Circuit, July 27, 2026':
@@ -254,6 +280,10 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-ca4-23-01880/pdf/USCOURTS-ca4-23-01880-0.pdf',
     'MOSenecaManufacturer, LLC v. Federal Mine Safety and Health Review Commission, No. 25-1349, 186 F.4th 515, United States Court of Appeals for the Eighth Circuit, August 7, 2026':
         'https://ecf.ca8.uscourts.gov/opndir/26/08/251349P.pdf',
+    'Martin v. United States, Case No. 2:24-cv-02116-APG-NJK, United States District Court for the District of Nevada, September 1, 2026':
+        'https://storage.courtlistener.com/recap/gov.uscourts.nvd.171623/gov.uscourts.nvd.171623.81.0.pdf',
+    'Mata v. Avianca, Inc., Case No. 1:22-cv-01461, 678 F. Supp. 3d 443, United States District Court for the Southern District of New York, June 22, 2023':
+        'https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0.pdf',
     'McGoveran v. Amazon Web Services, Inc., No. 24-3215, 175 F.4th 439, United States Court of Appeals for the Third Circuit, May 12, 2026':
         'https://www.govinfo.gov/content/pkg/USCOURTS-ca3-24-03215/pdf/USCOURTS-ca3-24-03215-0.pdf',
     'Mendoza v. Tesla, Inc., Case No. 3:24-cv-08738, United States District Court for the Northern District of California, May 16, 2025':
@@ -276,6 +306,8 @@ PUBLIC = {
         'https://storage.courtlistener.com/pdf/2024/08/13/mooney_v._state.pdf',
     'Morgan v. V2X, Inc., Case No. 1:25-cv-01991-SKC-MDB, 2026 WL 864223, United States District Court for the District of Colorado, March 30, 2026':
         'https://www.govinfo.gov/content/pkg/USCOURTS-cod-1_25-cv-01991/pdf/USCOURTS-cod-1_25-cv-01991-0.pdf',
+    'Musk v. OpenAI, Inc., Case No. 4:24-cv-04722, 769 F. Supp. 3d 1017, United States District Court for the Northern District of California, March 4, 2025':
+        'https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.121.0.pdf',
     'Naruto v. Slater, No. 16-15469, 888 F.3d 418, United States Court of Appeals for the Ninth Circuit, April 23, 2018':
         'https://www.govinfo.gov/content/pkg/USCOURTS-ca9-16-15469/pdf/USCOURTS-ca9-16-15469-0.pdf',
     'Nazario v. ByteDance Ltd., Index No. 151540/2024, 2025 NY Slip Op 32266(U), Supreme Court of the State of New York, New York County, June 27, 2025':
@@ -284,6 +316,8 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-cand-4_24-cv-01454/pdf/USCOURTS-cand-4_24-cv-01454-9.pdf',
     'NetChoice, LLC v. Bonta, No. 25-146, 152 F.4th 1002, United States Court of Appeals for the Ninth Circuit, September 9, 2025':
         'https://storage.courtlistener.com/pdf/2025/09/09/netchoice_llc_v._bonta.pdf',
+    'New York Times Co. v. Microsoft Corp., Case No. 1:23-cv-11195 and related cases, 777 F. Supp. 3d 283, United States District Court for the Southern District of New York, April 4, 2025':
+        'https://storage.courtlistener.com/recap/gov.uscourts.nysd.612697/gov.uscourts.nysd.612697.514.0.pdf',
     'Noland v. Land of the Free, L.P., No. B331918, 114 Cal. App. 5th 426, 430–31, 445–48, California Court of Appeal, Second District, Division Three, September 12, 2025':
         'https://storage.courtlistener.com/pdf/2025/09/12/noland_v._land_of_the_free_l.p..pdf',
     'Ogletree v. Cleveland State University, Case No. 1:21-cv-00500, United States District Court for the Northern District of Ohio, August 22, 2022':
@@ -328,6 +362,8 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-ohnd-1_25-cv-02071/pdf/USCOURTS-ohnd-1_25-cv-02071-4.pdf',
     'Retail Energy Advancement League v. State Corporation Commission, Record No. 260277, Supreme Court of Virginia, December 23, 2026':
         'https://storage.courtlistener.com/pdf/2026/12/23/retail_energy_advancement_league_v._state_corporation_commission.pdf',
+    'Richburg v. Glyndon Square LLC, Adversary No. 25-80037-EG, Bankruptcy Case No. 25-01297-EG, 671 B.R. 918, United States Bankruptcy Court for the District of South Carolina, August 27, 2025':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-scb-3_25-ap-80037/pdf/USCOURTS-scb-3_25-ap-80037-0.pdf',
     'Rignol v. Yale University, Case No. 3:25-cv-00159-SFR, United States District Court for the District of Connecticut, May 5, 2025':
         'https://www.govinfo.gov/content/pkg/USCOURTS-ctd-3_25-cv-00159/pdf/USCOURTS-ctd-3_25-cv-00159-0.pdf',
     'Rivera v. Google Inc., Case No. 1:16-cv-02714, 238 F. Supp. 3d 1088, United States District Court for the Northern District of Illinois, February 27, 2017':
@@ -398,6 +434,8 @@ PUBLIC = {
         'https://jlellis.net/wp-content/uploads/2026/07/Tate_Group_v._LEgacy_USA_3_June_2026.pdf',
     'Tate v. VITAS Healthcare Corp., Case No. 2:24-cv-01327, 762 F. Supp. 3d 949, United States District Court for the Eastern District of California, January 8, 2025':
         'https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_24-cv-01327/pdf/USCOURTS-caed-2_24-cv-01327-3.pdf',
+    'Tavares v. Pazinatto, Adversary No. 26-01114-CAP, Bankruptcy Case No. 25-22823-CAP, Docket No. 76, United States Bankruptcy Court for the Southern District of Florida, signed December 29, 2026, entered December 30, 2026':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-flsb-0_26-ap-01114/pdf/USCOURTS-flsb-0_26-ap-01114-0.pdf',
     'Tax Analysts v. Internal Revenue Service, Case No. 1:25-cv-01409, United States District Court for the District of Columbia, October 14, 2026':
         'https://www.govinfo.gov/content/pkg/USCOURTS-dcd-1_25-cv-01409/pdf/USCOURTS-dcd-1_25-cv-01409-0.pdf',
     'Taylor v. ConverseNow Technologies, Inc., Case No. 3:25-cv-00990, United States District Court for the Northern District of California, August 11, 2025':
@@ -446,6 +484,8 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-ca11-24-13226/pdf/USCOURTS-ca11-24-13226-0.pdf',
     'United States v. Gissantaner, No. 19-2305, 990 F.3d 457, United States Court of Appeals for the Sixth Circuit, March 5, 2021':
         'https://www.govinfo.gov/content/pkg/USCOURTS-ca6-19-02305/pdf/USCOURTS-ca6-19-02305-0.pdf',
+    'United States v. Google LLC, Civil Action No. 20-3010, 803 F. Supp. 3d 18, United States District Court for the District of Columbia, September 2, 2025':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-dcd-1_20-cv-03010/pdf/USCOURTS-dcd-1_20-cv-03010-3.pdf',
     'United States v. Green, No. 22-3217, 2024 WL 4488577, United States Court of Appeals for the Second Circuit, October 15, 2024 (unpublished)':
         'https://storage.courtlistener.com/pdf/2024/10/15/united_states_v._green.pdf',
     'United States v. Guzman, Case No. 5:26-cr-50034, United States District Court for the Western District of Arkansas, December 7, 2026':
@@ -486,6 +526,8 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-med-1_21-cr-00175/pdf/USCOURTS-med-1_21-cr-00175-12.pdf',
     'United States v. Sturdivant, Case No. 1:22-cr-00615, 786 F. Supp. 3d 1098, United States District Court for the Northern District of Ohio, June 9, 2025':
         'https://www.govinfo.gov/content/pkg/USCOURTS-ohnd-1_22-cr-00615/pdf/USCOURTS-ohnd-1_22-cr-00615-0.pdf',
+    'United States v. Sutherland, Case No. 2:26-cr-00108-DC, United States District Court for the Eastern District of California, December 23, 2026':
+        'https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_26-cr-00108/pdf/USCOURTS-caed-2_26-cr-00108-5.pdf',
     'United States v. Vallo, Case No. 1:20-cr-02059, 608 F. Supp. 3d 1071, United States District Court for the District of New Mexico, June 14, 2022':
         'https://www.govinfo.gov/content/pkg/USCOURTS-nmd-1_20-cr-02059/pdf/USCOURTS-nmd-1_20-cr-02059-0.pdf',
     'United States v. Washington, Case No. 8:19-cr-00299, 2020 WL 3265142, United States District Court for the District of Nebraska, June 16, 2020':
@@ -504,6 +546,8 @@ PUBLIC = {
         'https://www.govinfo.gov/content/pkg/USCOURTS-kyed-2_26-cv-00004/pdf/USCOURTS-kyed-2_26-cv-00004-0.pdf',
     'Vo v. VSP Retail Development Holding, Inc., Case No. 1:19-cv-07187, 2020 WL 1445605, United States District Court for the Northern District of Illinois, March 25, 2020':
         'https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_19-cv-07187/pdf/USCOURTS-ilnd-1_19-cv-07187-0.pdf',
+    'Wadsworth v. Walmart Inc., Case No. 2:23-cv-00118, 348 F.R.D. 489, United States District Court for the District of Wyoming, February 24, 2025':
+        'https://storage.courtlistener.com/recap/gov.uscourts.wyd.64014/gov.uscourts.wyd.64014.181.0.pdf',
     'Warmack-Stillwell v. Christian Dior, Inc., Case No. 1:22-cv-04633, 655 F. Supp. 3d 742, United States District Court for the Northern District of Illinois, February 10, 2023':
         'https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_22-cv-04633/pdf/USCOURTS-ilnd-1_22-cv-04633-0.pdf',
     'Wells Fargo Bank, National Association v. Northwest Fish Company, LLC, No. 87292-3-I, Washington Court of Appeals, Division One, December 21, 2026 (unpublished)':
