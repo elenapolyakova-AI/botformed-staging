@@ -84,10 +84,10 @@ CHECK_FORM = form('check-form', 'AI check request',
     + choice('check-form', 'dispute', 'Is a legal dispute under way or expected?', ['No', 'Yes', 'I would rather discuss it'], hint='Please do not describe it here. If there is one, we would want your lawyer to be involved from the start.', req=True)
     + field('check-form', 'message', 'What would you most like to find out?', 'area'), 'Request the AI check')
 
+NEWS_LINE = 'Keep up to date with the most recent court filings and rulings on AI.'
 NEWS_FORM = form('news-form', 'Newsletter sign-up',
-    field('news-form', 'email', 'Email', 'email', True, 'email')
-    + choice('news-form', 'reads_for', 'What do you read for?', [v[0] for v in rulings.VIEWS.values()], 'checkbox'), 'Sign up',
-    '<p class="note">We will send the newsletter and nothing else. Every issue has a link to stop it.</p>', 'You are on the list. The next issue will come to you by email.')
+    field('news-form', 'email', 'Email', 'email', True, 'email'), 'Sign up',
+    '<p class="hint">We use your address only to send the newsletter. To stop, write to <a href="mailto:info@botformed.com">info@botformed.com</a>.</p>', 'You are signed up for our newsletter.')
 
 QUESTIONS = [
     ('Do you have a list of the AI tools your people use, including personal accounts?', 'Ask each team which tools they use for work, and on whose account. Write the list down.'),
@@ -130,7 +130,7 @@ PAGES = {}
 PAGES['home'] = dict(title='Botformed | AI setup and records for technology companies',
     desc='Botformed sets up AI for companies with science, contracts and confidential data: what it may open, what record is kept, and who checks the result.',
     body=hero(STORY_H1, STORY_LEDE, pic('folders-on-the-table', 'Illustration: two colleagues study a table covered with folders, two of them red.', 1000, 1000, True),
-        '<p class="buttons"><a class="btn" href="contact.html#ai-check">Ask about the AI check</a><a class="btn quiet" href="checklist.html">Try the ten questions</a></p>')
+        '<p class="buttons"><a class="btn" href="contact.html#ai-check">Ask about the AI check</a><a class="btn quiet" href="#newsletter">Sign up for our newsletter</a></p>')
     + f'''<section class="band white"><div class="wrap split"><div><h2>Four questions someone will ask</h2><p>A judge, a customer, an investor or a board member may ask what your AI did with their information. Their questions come down to these four.</p></div>{FOUR}</div></section>
 <section class="band"><div class="wrap"><h2>Where the questions come from</h2><div class="areas four">
 <a href="business.html">{pic('reading-the-screen', 'Illustration: two colleagues look at a laptop screen together.')}<h3>Business</h3><p>Know what your pricing, hiring and meeting tools do in your company’s name.</p></a>
@@ -138,8 +138,9 @@ PAGES['home'] = dict(title='Botformed | AI setup and records for technology comp
 <a href="management.html">{pic('handing-over-the-memo', 'Illustration: a chief executive hands a thick memo to her general counsel.')}<h3>Corporate governance</h3><p>One page your board can read: which tools, which data, whose approval.</p></a>
 <a href="law.html">{pic('reading-at-dusk', 'Illustration: a lawyer reads a letter at his desk at sunset.')}<h3>Law and disputes</h3><p>Know which AI tools hold records before your lawyer has to ask.</p></a>
 </div></div></section>
-<!--hold--><section class="band white"><div class="wrap split"><div><h2>Courts have started to answer</h2><p>Judges across the United States are deciding what companies must explain about AI. Our map shows their rulings by state and by federal circuit, in plain English. Each of the longer entries ends with a question to ask in your own company.</p><p class="buttons"><a class="btn" href="ai-rulings.html">Open the map</a><a class="btn quiet" href="newsletter.html">See the newsletter</a></p></div><a class="maplink" href="ai-rulings.html" aria-label="Open the map of AI rulings">{rulings.smallmap()}</a></div></section><!--/hold-->
-<section class="band"><div class="wrap split"><div><h2>Start with the AI check</h2><p>In two weeks we find out which AI tools your company uses and what they can reach. You get a short report in plain English and a list of fixes in order of importance.</p><p><a class="btn quiet" href="services.html">See all services</a></p></div><ul class="receive">{''.join(f'<li>{x}</li>' for x in SERVICES[0][4])}</ul></div></section>'''
+<!--hold--><section class="band white"><div class="wrap split"><div><h2>Courts have started to answer</h2><p>Judges across the United States are deciding what companies must explain about AI. Our map shows their rulings by state and by federal circuit, in plain English. Each of the longer entries ends with a question to ask in your own company.</p><p class="buttons"><a class="btn" href="ai-rulings.html">Open the map</a></p></div><a class="maplink" href="ai-rulings.html" aria-label="Open the map of AI rulings">{rulings.smallmap()}</a></div></section><!--/hold-->
+<section class="band" id="newsletter"><div class="wrap split"><div><h2>Sign up for our newsletter</h2><p>{NEWS_LINE}</p></div>{NEWS_FORM}</div></section>
+<section class="band white"><div class="wrap split"><div><h2>Start with the AI check</h2><p>In two weeks we find out which AI tools your company uses and what they can reach. You get a short report in plain English and a list of fixes in order of importance.</p><p><a class="btn quiet" href="services.html">See all services</a></p></div><ul class="receive">{''.join(f'<li>{x}</li>' for x in SERVICES[0][4])}</ul></div></section>'''
     + cta('Do you know what your AI can open right now?', 'Tell us where you are. We aim to reply within two working days.', 'Contact us', 'contact.html'))
 
 PAGES['business'] = dict(title='Business', desc='AI in pricing, hiring, meetings and contracts: what to know about the tools your company buys, sells and talks about.',
@@ -192,8 +193,8 @@ PAGES['what-to-expect'] = dict(title='What to expect', desc='How work with Botfo
 PAGES['guides'] = dict(title='Guides', desc='Plain-English guides to using AI with confidential information.',
     body=f'''<section class="page-top"><div class="wrap"><h1>Guides</h1><p class="lede">Plain-English reading for people who are responsible for how their company uses AI.</p></div></section><section class="band white"><div class="wrap guides">
 <a href="checklist.html"><h2>Ten questions about your company’s AI</h2><p>Answer them in five minutes and get a list of what to fix first. Your answers stay on your own device.</p></a>
-<!--hold--><a href="newsletter.html"><h2>One ruling, four readers</h2><p>Our newsletter: one AI ruling at a time, and what it means for business, science, the board and the lawyer.</p></a>
-<a href="ai-rulings.html"><h2>AI in U.S. courts: the map</h2><p>Where federal and state rulings stand on AI chats, confidential files, experts, court filings and ownership.</p></a>
+<a href="newsletter.html"><h2>Sign up for our newsletter</h2><p>{NEWS_LINE}</p></a>
+<!--hold--><a href="ai-rulings.html"><h2>AI in U.S. courts: the map</h2><p>Where federal and state rulings stand on AI chats, confidential files, experts, court filings and ownership.</p></a>
 <a href="when-ai-opens-your-files.html"><h2>When AI opens your files</h2><p>What U.S. courts began to decide in 2026 about AI agents, AI chats and what you have to keep.</p></a>
 <a href="2026-court-rulings-on-ai.html"><h2>Four 2026 rulings on AI and company information</h2><p>Trade secrets, legal questions, a chief executive’s chats and a shared folder, with a question from each for your own company.</p></a><!--/hold-->
 <a href="https://www.linkedin.com/pulse/real-case-can-still-wrong-answer-grounding-ai-law-botformed-qgnoc/"><h2>A real case can still be the wrong answer</h2><p>How legal AI goes wrong, and what courts expect from anyone who uses it. Published on LinkedIn.</p></a>
@@ -235,13 +236,8 @@ PAGES['when-ai-opens-your-files'] = dict(hold=True, title='When AI opens your fi
 PAGES['2026-court-rulings-on-ai'] = dict(hold=True, title='Four 2026 rulings on AI and company information', desc='Four U.S. decisions from 2026 on AI and company information, and a question from each for your own company.',
     md='guide-2026-court-rulings-on-ai.md', after=SHARE)
 
-PAGES['newsletter'] = dict(hold=True, title='One ruling, four readers', desc='The Botformed newsletter: one AI ruling at a time, read for business, for science and IP, for the board and for the lawyer.',
-    body=f'''<section class="page-top"><div class="wrap"><h1>One ruling, four readers</h1><p class="lede">A court decides something about AI. A sales director, a research director, a board member and a lawyer each need something different from it. Our newsletter takes one ruling at a time and answers all four, in plain English.</p></div></section>
-<section class="band white"><div class="wrap forms"><div><h2>A sample issue</h2><p class="hint">Airbnb, Inc. v. Tillman. Federal trial-level court in Kansas, December 2, 2026.</p>
-<p>A man without a lawyer let an AI program read the other side’s confidential files. He argued that the files never left his computer, so nothing had been uploaded. The judge found that this broke the court’s confidentiality order, because he had not given the required notice first. The judge refused to ban all AI use in the case, and said it was not clear that any actual harm had resulted.</p>
-{rows([('Business', 'Your customers’ and suppliers’ papers may come with a promise about who can read them. Does that promise cover an AI program?'), ('Science and IP', 'A partner’s data often sits in the same folder as your own. Which of the two can your AI tools open?'), ('The board', 'Who approves the connection of an AI tool to company files, and where is that written down?'), ('The lawyer', 'The order asked for notice before confidential papers went to an AI tool. Do your own orders and agreements say anything about tools that read files where they are?')])}
-<p><a href="ruling-kansas-ai-agent-folder.html">Read our summary of the ruling</a></p><p class="hint">General information, not legal advice. <a href="disclaimer.html">Read the disclaimer</a>.</p></div>
-<div><h2>Get it by email</h2><p>It is free.</p>{NEWS_FORM}</div></div></section>''')
+PAGES['newsletter'] = dict(title='Sign up for our newsletter', desc=NEWS_LINE,
+    body=f'''<section class="page-top"><div class="wrap"><h1>Sign up for our newsletter</h1><p class="lede">{NEWS_LINE}</p>{NEWS_FORM}</div></section>''')
 
 PAGES['about'] = dict(title='About', desc='Botformed is a consultancy that sets up AI for companies with confidential information.',
     body='''<section class="page-top"><div class="wrap"><h1>About Botformed</h1><p class="lede">We are a small consultancy in Boston. We help companies use AI on serious work and stay able to explain what it did.</p></div></section>
