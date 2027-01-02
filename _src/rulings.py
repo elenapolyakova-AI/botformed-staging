@@ -754,16 +754,16 @@ def index():
     opts = ''.join(f'<option value="{a}">{n}</option>' for a, n in sorted(NAMES.items(), key=lambda x: x[1]))
     lv = ''.join(f'<option value="{k}" data-level="{"federal" if k in ("us", "appeals") else "state" if k in ("high", "sapp") else ""}">{v}</option>' for k, v in LEVELS.items())
     def btn(c, label):
-        return f'<button type="button" class="t-{TINT.get(c, "n")}" data-c="{c}" data-name="{cname(c)}" data-about="{about(c)}" aria-pressed="false">{label} <span class="n"></span></button>'
+        return f'<button type="button" class="t-{TINT.get(c, "n")}" data-c="{c}" data-name="{cname(c)}" data-about="{about(c)}" aria-pressed="false">{label}</button>'
     places = ''.join(btn(c, order(c) if c.isdigit() else 'D.C.') for c in CNAME if c in CIRC)
     whole = btn('US', 'U.S. Supreme Court')
-    areas = ''.join(f'<button type="button" data-a="{k}" data-about="{v[1]}" aria-pressed="false">{v[0]} <span class="n"></span></button>' for k, v in AREAS.items())
+    areas = ''.join(f'<button type="button" data-a="{k}" data-about="{v[1]}" aria-pressed="false">{v[0]}</button>' for k, v in AREAS.items())
     return f'''<section class="band maphead"><div class="wrap"><h1>AI in U.S. courts: where the rulings stand</h1>
 <p class="lede">Choose your state to see what its courts, and the federal courts above it, have said about AI. In plain English, for people who run companies.</p>
-<p class="hint">{len(ENTRIES)} entries, last updated {UPDATED}.</p></div></section>
+<p class="hint">Last updated {UPDATED}.</p></div></section>
 <section class="band white mapband" id="rulings"><div class="wrap">
-<div class="areas" id="areas" role="group" aria-labelledby="areahead" hidden><p id="areahead">Area of law</p><button type="button" data-a="" data-about="" aria-pressed="true">All areas <span class="n"></span></button>{areas}<p class="hint" id="areatext" role="status"></p></div>
-<div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="federal" aria-pressed="true">Federal courts, by circuit <span class="n"></span></button><button type="button" data-level="state" aria-pressed="false">State courts, by state <span class="n"></span></button></div>
+<div class="areas" id="areas" role="group" aria-labelledby="areahead" hidden><p id="areahead">Area of law</p><button type="button" data-a="" data-about="" aria-pressed="true">All areas</button>{areas}<p class="hint" id="areatext" role="status"></p></div>
+<div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="federal" aria-pressed="true">Federal courts, by circuit</button><button type="button" data-level="state" aria-pressed="false">State courts, by state</button></div>
 <label class="pick">Find your state <select id="state"><option value="">Choose a state or territory</option>{opts}</select></label></div>
 <div class="circs" id="circs"><div class="crow" role="group" aria-labelledby="crow1"><p id="crow1">12 circuits, each a region of the country</p>{places}</div>
 <div class="crow wide" role="group" aria-labelledby="crow2"><p id="crow2">Above all circuits</p>{whole}</div></div>

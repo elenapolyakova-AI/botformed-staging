@@ -19,7 +19,6 @@
     else if (m && m[1] === 'circuit' && circ[m[2]]) { f.level = 'federal'; f.c = m[2]; f.st = ''; }
     else if (m && m[1] === 'state' && name[m[2]]) { f.level = 'state'; f.st = m[2]; f.c = of[m[2]]; }
   }
-  function plural(n) { return n + (n === 1 ? ' entry' : ' entries'); }
   function the(c) { return 'the ' + circ[c].dataset.name; }
   function has(e, level, place) { return e.dataset.level === level && (level === 'federal' ? e.dataset.circuit === place : e.dataset.states.split(' ').indexOf(place) >= 0); }
   function inArea(e, a) { return !a || e.dataset.areas.split(' ').indexOf(a) >= 0; }
@@ -44,22 +43,18 @@
       var c = s.dataset.c || s.dataset.o, st = s.dataset.st, t = s.querySelector('title');
       s.classList.toggle('on', !!place && (fed ? c === place || place === 'US' : st === place));
       s.classList.toggle('mine', fed && !!st && st === f.st);
-      if (st) { var n = count('state', st, true); s.setAttribute('data-n', n > 1 ? 2 : n); }
-      if (t) t.textContent = !st ? circ[c].dataset.name : fed ? name[st] + ', ' + circ[c].dataset.name : name[st] + ': ' + plural(count('state', st, true));
+      if (st) { var n = count('state', st, true); s.setAttribute('data-n', n ? 2 : 0); }
+      if (t) t.textContent = !st ? circ[c].dataset.name : fed ? name[st] + ', ' + circ[c].dataset.name : name[st];
     });
     Object.keys(circ).forEach(function (c) {
       circ[c].setAttribute('aria-pressed', String(c === f.c));
-      circ[c].querySelector('.n').textContent = count('federal', c, true);
-      circ[c].title = circ[c].dataset.name + ': ' + plural(count('federal', c, true));
+      circ[c].title = circ[c].dataset.name;
     });
     Object.keys(area).forEach(function (a) {
-      var n = items.filter(function (e) { return e.dataset.level === f.level && fits(e, a) && (!place || has(e, f.level, place)); }).length;
       area[a].setAttribute('aria-pressed', String(a === f.area));
-      area[a].classList.toggle('none', !n);
-      area[a].querySelector('.n').textContent = n;
     });
     $('areatext').textContent = f.area ? area[f.area].dataset.about : 'What kind of case was it? Choose one to see only those cases on the map and in the list.';
-    all('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.level === f.level)); b.querySelector('.n').textContent = total(b.dataset.level); });
+    all('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.level === f.level)); });
     pick.value = f.st; $('topic').value = f.topic; $('court').value = f.court; $('circs').hidden = !fed;
     [].forEach.call($('court').options, function (o) { o.hidden = o.disabled = !!o.dataset.level && o.dataset.level !== f.level; });
 
@@ -71,19 +66,19 @@
     } else if (fed) {
       title = place === 'DC' ? 'Washington, D.C. Circuit' : (f.st ? name[f.st] + ': ' : '') + circ[place].dataset.name;
       text = circ[place].dataset.about;
-      if (f.st) other = 'See ' + name[f.st] + '’s own courts (' + count('state', f.st) + ')';
+      if (f.st) other = 'See ' + name[f.st] + '’s own courts';
     } else {
       title = name[place];
-      text = (shown ? plural(shown) + ' from its own courts.' : 'Nothing in our list from its own courts. That does not mean there is no rule.') + ' Its federal courts belong to ' + the(of[place]) + '.';
-      other = 'See ' + the(of[place]) + ' (' + count('federal', of[place]) + ')';
+      text = (shown ? 'Here is what its own courts have said.' : 'Nothing in our list from its own courts. That does not mean there is no rule.') + ' Its federal courts belong to ' + the(of[place]) + '.';
+      other = 'See ' + the(of[place]) + '';
     }
     $('seltitle').textContent = title; $('seltext').textContent = text;
     $('other').hidden = !other; $('other').textContent = other;
     $('clear').hidden = !place;
-    $('godown').hidden = !place || !shown; $('godown').textContent = 'Read ' + (shown === 1 ? 'the entry' : 'the ' + shown + ' entries') + ' below';
-    $('maphint').textContent = fed ? 'Each button shows how many entries we have. Islands and Alaska are not drawn to scale.' : 'Darker states have more entries here. A pale state has none in our list, which does not mean it has no rule.';
+    $('godown').hidden = !place || !shown; $('godown').textContent = 'Read ' + (shown === 1 ? 'the ruling or rule' : 'the rulings and rules') + ' below';
+    $('maphint').textContent = fed ? 'Islands and Alaska are not drawn to scale.' : 'Shaded states have a ruling or rule in our list. A pale state may still have one that we have not added.';
     var where = !place ? (fed ? ' from federal courts' : ' from the states') : ' for ' + (fed ? the(place) : name[place]);
-    $('count').textContent = shown ? plural(shown) + where + (f.area ? ' in ' + area[f.area].firstChild.textContent.trim().toLowerCase() : '') + ', newest first' : 'Nothing in our list' + where + ' with these choices. That does not mean there is no rule.';
+    $('count').textContent = shown ? 'Rulings and rules' + where + (f.area ? ' in ' + area[f.area].firstChild.textContent.trim().toLowerCase() : '') + ', newest first' : 'Nothing in our list' + where + ' with these choices. That does not mean there is no rule.';
     document.querySelector('.entries').scrollTop = 0;
     history.replaceState(null, '', place ? '#' + (fed ? 'circuit-' : 'state-') + place : f.area ? '#area-' + f.area : location.pathname + location.search + (fed ? '' : '#states'));
   }
