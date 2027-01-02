@@ -35,9 +35,29 @@ TOPICS = {
     'files': ('Confidential files', 'What happens when confidential papers go into an AI tool?'),
     'experts': ('Experts', 'Does an expert witness have to show how AI was used?'),
     'filing': ('Court filings', 'May AI be used to write what is filed in court, and must anyone be told?'),
-    'owner': ('Copyright and patents', 'Who owns what the AI made, and what may it learn from?'),
-    'evidence': ('Evidence and criminal cases', 'How do courts treat AI pictures, AI video, face matching and phone data?'),
+    'owner': ('Copyright', 'Who owns what the AI made, and what may it learn from?'),
+    'evidence': ('Images, faces and phone data', 'How do courts treat AI pictures, AI video, face matching and phone data?'),
 }
+AREAS = {  # area of law: what kind of case it was. Checked against each opinion or docket, January 2, 2027
+    'copyright': ('Copyright', 'What AI may learn from, and who owns what it makes.',
+        'ai-art-copyright second-circuit-raw-story third-circuit-ross ninth-circuit-github supreme-court-cox dc-circuit-thaler'),
+    'criminal': ('Criminal law', 'Police work, charges, trials and sentencing.',
+        'supreme-court-chatrie new-jersey-facial-recognition colorado-ai-images arizona-ai-victim-video georgia-prosecutor-ai new-mexico-fake-witnesses new-york-heppner rule-oklahoma'),
+    'work': ('Work and employment', 'Employees against employers: discrimination, pay and dismissal.',
+        'eleventh-circuit-akerlund fourth-circuit-nwaubani michigan-chatgpt-deposition colorado-name-the-tool michigan-tool-not-person california-noland'),
+    'business': ('Business, money and property', 'Contracts, loans, bankruptcy, trademarks, credit reports and rent.',
+        'florida-claude-chats florida-expert-ai-outputs maryland-ai-chats ohio-ai-ban-case kansas-ai-agent-folder texas-business-court-chat-log new-york-openai-subpoena massachusetts-chatgpt-partner new-york-letennier dc-court-of-appeals-brief connecticut-chatgpt-editing fifth-circuit-fletcher colorado-ai-terms'),
+    'public': ('Government, safety and environment', 'Cases about agencies, cities, police conduct, state laws and pollution.',
+        'fifth-circuit-judge-ai-errors eighth-circuit-american-tripoli third-circuit-mccarthy sixth-circuit-whiting nevada-expert-prompts connecticut-expert-prompts kansas-open-closed-ai'),
+    'family': ('Family and inheritance', 'Divorce, children, separating couples and family trusts.',
+        'nebraska-no-lawyer-ai pennsylvania-claude-sealing california-fake-cases-in-order alabama-appeal-dismissed'),
+    'immigration': ('Immigration', 'People asking to stay in the United States.',
+        'first-circuit-molina-diaz ninth-circuit-suspension seventh-circuit-perez-castillo'),
+    'reputation': ('Reputation', 'Defamation: someone says that false statements harmed their name.',
+        'florida-ai-subpoenas nevada-expert-must-say tenth-circuit-lichfield'),
+    'rules': ('Court rules', 'Not cases. Rules on using AI, for everyone who files papers in that court.', ''),
+}
+LATER = {'federal-circuit-machine-learning', 'federal-circuit-ai-inventor'}  # patents: kept here for a later version of the map
 NAMES = dict(AL='Alabama', AK='Alaska', AZ='Arizona', AR='Arkansas', CA='California', CO='Colorado', CT='Connecticut', DE='Delaware', DC='District of Columbia', FL='Florida', GA='Georgia', HI='Hawaii', ID='Idaho', IL='Illinois', IN='Indiana', IA='Iowa', KS='Kansas', KY='Kentucky', LA='Louisiana', ME='Maine', MD='Maryland', MA='Massachusetts', MI='Michigan', MN='Minnesota', MS='Mississippi', MO='Missouri', MT='Montana', NE='Nebraska', NV='Nevada', NH='New Hampshire', NJ='New Jersey', NM='New Mexico', NY='New York', NC='North Carolina', ND='North Dakota', OH='Ohio', OK='Oklahoma', OR='Oregon', PA='Pennsylvania', RI='Rhode Island', SC='South Carolina', SD='South Dakota', TN='Tennessee', TX='Texas', UT='Utah', VT='Vermont', VA='Virginia', WA='Washington', WV='West Virginia', WI='Wisconsin', WY='Wyoming', PR='Puerto Rico', VI='U.S. Virgin Islands', GU='Guam', MP='Northern Mariana Islands')
 
 
@@ -578,6 +598,11 @@ WEIGHT = {'binds': 'Binds other courts', 'notable': 'Notable, not binding'}
 ENTRIES.sort(key=lambda e: e['date'] + ('-00' if len(e['date']) == 7 else ''), reverse=True)
 assert len({e['slug'] for e in ENTRIES}) == len(ENTRIES)
 assert all(e['slug'] in CITE for e in ENTRIES if e['kind'] == 'ruling')
+ENTRIES = [e for e in ENTRIES if e['slug'] not in LATER]
+for e in ENTRIES:
+    e['areas'] = [k for k, v in AREAS.items() if e['slug'] in v[2].split()] + (['rules'] if e['kind'] == 'rule' else [])
+assert all(e['areas'] for e in ENTRIES), [e['slug'] for e in ENTRIES if not e['areas']]
+assert {x for v in AREAS.values() for x in v[2].split()} <= {e['slug'] for e in ENTRIES}
 DCBIG = 'M901.4,434.9L925.7,410.0L938.5,422.1L968.6,452.0L926.9,494.0L925.7,474.1L926.9,460.9L901.4,434.9Z'  # Washington, D.C., enlarged, drawn in a circle at (935, 452)
 SMALL = ['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC']
 OFF = {'FL': (14, 2), 'LA': (-8, 2), 'MI': (10, 18), 'ID': (0, 18), 'CA': (-6, 0), 'KY': (6, 3), 'VA': (8, 4), 'WV': (-4, 6), 'NY': (6, -2), 'OK': (14, 0), 'MN': (-6, 0), 'IL': (0, -6), 'AK': (8, -8)}
@@ -694,10 +719,15 @@ def weight(e):
     return f'<span class="w-{e["weight"]}">{WEIGHT[e["weight"]]}</span>' if 'weight' in e else ''
 
 
+def kinds(e):
+    """Area of law, then the AI question, without saying the same word twice."""
+    return '. '.join(dict.fromkeys([AREAS[a][0] for a in e['areas']] + [TOPICS[e['topic']][0]]))
+
+
 def card(e):
-    return (f'<li class="entry" data-level="{e["level"]}" data-topic="{e["topic"]}" data-states="{" ".join(e["states"])}" data-circuit="{circuit(e)}" data-court="{e["ct"]}"><a href="ruling-{e["slug"]}.html">'
+    return (f'<li class="entry" data-level="{e["level"]}" data-topic="{e["topic"]}" data-areas="{" ".join(e["areas"])}" data-states="{" ".join(e["states"])}" data-circuit="{circuit(e)}" data-court="{e["ct"]}"><a href="ruling-{e["slug"]}.html">'
             f'<p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p><h3>{e["head"]}</h3>'
-            f'<p class="sub"><strong>{e["result"]}.</strong> {TOPICS[e["topic"]][0]}. {e["case"].rstrip(".")}.</p>{f'<p class="wt">{weight(e)}</p>' if "weight" in e else ""}</a></li>')
+            f'<p class="sub"><strong>{e["result"]}.</strong> {kinds(e)}. {e["case"].rstrip(".")}.</p>{f'<p class="wt">{weight(e)}</p>' if "weight" in e else ""}</a></li>')
 
 
 def biggest():
@@ -710,12 +740,10 @@ def biggest():
 {li('supreme-court-cox', 'Not about AI, but it limits when a company answers for what its users copy. The whole country.')}
 {li('third-circuit-ross', 'Federal courts in Pennsylvania, New Jersey, Delaware and the U.S. Virgin Islands.')}
 {li('dc-circuit-thaler', 'Federal courts in Washington, D.C. The Copyright Office follows the same rule.')}
-{li('federal-circuit-machine-learning', 'Patent cases in the whole country.')}
 {li('new-jersey-facial-recognition', 'All New Jersey state courts.')}
 {li('arizona-ai-victim-video', 'Arizona trial courts, unless the state’s supreme court changes it.')}</ul></div>
 <div><h3>The Supreme Court said no</h3><p>When the Court declines a case, the decision below stands. It does not mean that the Court agrees.</p><ul>
-<li><a href="ruling-dc-circuit-thaler.html">Can a machine be the author of a picture?</a><span>Thaler v. Perlmutter, No. 25-449. Declined March 2, 2026.</span></li>
-<li><a href="ruling-federal-circuit-machine-learning.html">Can ordinary machine learning be patented for a new use?</a><span>Recentive Analytics v. Fox Corp., No. 25-505. Declined December 8, 2025.</span></li></ul></div>
+<li><a href="ruling-dc-circuit-thaler.html">Can a machine be the author of a picture?</a><span>Thaler v. Perlmutter, No. 25-449. Declined March 2, 2026.</span></li></ul></div>
 <div><h3>Watch these next</h3><ul>
 <li><a href="ruling-third-circuit-ross.html">May AI be trained on a competitor’s protected text?</a><span>ROSS has said that it will ask the U.S. Supreme Court. We found no request filed as of {UPDATED}.</span></li>
 <li><a href="ruling-arizona-ai-victim-video.html">May an AI version of a victim speak in court?</a><span>The state has asked the Arizona Supreme Court to take the case. We found no answer as of December 14, 2026.</span></li></ul></div></div></div></section>'''
@@ -728,27 +756,29 @@ def index():
     def btn(c, label):
         return f'<button type="button" class="t-{TINT.get(c, "n")}" data-c="{c}" data-name="{cname(c)}" data-about="{about(c)}" aria-pressed="false">{label} <span class="n"></span></button>'
     places = ''.join(btn(c, order(c) if c.isdigit() else 'D.C.') for c in CNAME if c in CIRC)
-    whole = btn('US', 'U.S. Supreme Court') + btn('FC', 'National patent appeals court <small>Federal Circuit</small>')
+    whole = btn('US', 'U.S. Supreme Court')
+    areas = ''.join(f'<button type="button" data-a="{k}" data-about="{v[1]}" aria-pressed="false">{v[0]} <span class="n"></span></button>' for k, v in AREAS.items())
     return f'''<section class="band maphead"><div class="wrap"><h1>AI in U.S. courts: where the rulings stand</h1>
 <p class="lede">Choose your state to see what its courts, and the federal courts above it, have said about AI. In plain English, for people who run companies.</p>
 <p class="hint">{len(ENTRIES)} entries, last updated {UPDATED}.</p></div></section>
 <section class="band white mapband" id="rulings"><div class="wrap">
-<div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="federal" aria-pressed="true">Federal courts, by circuit</button><button type="button" data-level="state" aria-pressed="false">State courts, by state</button></div>
+<div class="areas" id="areas" role="group" aria-labelledby="areahead" hidden><p id="areahead">Area of law</p><button type="button" data-a="" data-about="" aria-pressed="true">All areas <span class="n"></span></button>{areas}<p class="hint" id="areatext" role="status"></p></div>
+<div class="controls" hidden><div class="seg" role="group" aria-label="Courts"><button type="button" data-level="federal" aria-pressed="true">Federal courts, by circuit <span class="n"></span></button><button type="button" data-level="state" aria-pressed="false">State courts, by state <span class="n"></span></button></div>
 <label class="pick">Find your state <select id="state"><option value="">Choose a state or territory</option>{opts}</select></label></div>
 <div class="circs" id="circs"><div class="crow" role="group" aria-labelledby="crow1"><p id="crow1">12 circuits, each a region of the country</p>{places}</div>
-<div class="crow wide" role="group" aria-labelledby="crow2"><p id="crow2">Courts for the whole country</p>{whole}</div></div>
+<div class="crow wide" role="group" aria-labelledby="crow2"><p id="crow2">Above all circuits</p>{whole}</div></div>
 <div class="maprow"><div class="sel" id="sel" role="status"><p class="seltitle" id="seltitle"></p><p id="seltext"></p><p class="selgo"><button type="button" class="linkish" id="other" hidden></button><button type="button" class="linkish" id="clear" hidden>Clear selection</button><a class="linkish godown" href="#list" id="godown" hidden></a></p></div>
 <div class="mapbox v-federal" id="mapbox">{svg()}<p class="hint" id="maphint"></p></div>
-<div class="listbox" id="list"><div class="filters"><label>Topic <select id="topic"><option value="">All topics</option>{topics}</select></label><label>Court level <select id="court"><option value="">All levels</option>{lv}</select></label></div><p id="count" class="count" role="status"></p><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>
+<div class="listbox" id="list"><div class="filters"><label>AI question <select id="topic"><option value="">All questions</option>{topics}</select></label><label>Court level <select id="court"><option value="">All levels</option>{lv}</select></label></div><p id="count" class="count" role="status"></p><ul class="entries">{''.join(card(e) for e in ENTRIES)}</ul></div></div></div></section>
 {biggest()}
 <section class="band"><div class="wrap split"><div><h2>Who is above whom?</h2></div><div><p>The United States has two court systems, federal and state. In each one, a higher court’s published decision must be followed by the courts below it.</p>
 <table class="ladder"><thead><tr><th>Level</th><th>Federal courts</th><th>State courts</th></tr></thead><tbody>
 <tr><th>Top</th><td colspan="2"><strong>U.S. Supreme Court.</strong> Binds every court in the country on federal law.</td></tr>
-<tr><th>High</th><td><strong>Federal appeals courts.</strong> There are 12 regions, called circuits. Each court binds the federal trial courts in its region. One more court hears patent appeals from the whole country.</td><td><strong>The state’s highest court</strong>, usually called its supreme court. It binds all courts of that state.</td></tr>
+<tr><th>High</th><td><strong>Federal appeals courts.</strong> There are 12 regions, called circuits. Each court binds the federal trial courts in its region.</td><td><strong>The state’s highest court</strong>, usually called its supreme court. It binds all courts of that state.</td></tr>
 <tr><th>Middle</th><td>None</td><td><strong>State appeals courts.</strong> They bind trial courts in the state, or in part of it. Some small states have none.</td></tr>
 <tr><th>First</th><td><strong>Trial-level courts.</strong> They decide one case. Nobody else has to follow.</td><td><strong>Trial courts.</strong> The same. In New York, confusingly, the trial court is called the “Supreme Court.”</td></tr></tbody></table>
-<h3>Washington, D.C. and the patent court</h3><p><strong>The D.C. Circuit</strong> is the federal appeals court for one city, Washington, D.C. It hears many cases against federal agencies, such as the Copyright Office. Washington also has its own local courts, and the highest of them is called the D.C. Court of Appeals. You will find it under state courts.</p><p><strong>The national patent appeals court</strong> is not a region. It hears patent appeals, and a few other kinds of cases, from every state. Its official name is the U.S. Court of Appeals for the Federal Circuit.</p></div></div></section>
-<section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Many individual judges have their own requirements that are not listed.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing or out of date? <a href="contact.html">Tell us</a>.</p></div></div></section>
+<h3>Why Washington, D.C. has its own circuit</h3><p><strong>The D.C. Circuit</strong> is the federal appeals court for one city, Washington, D.C. It hears many cases against federal agencies, such as the Copyright Office. Washington also has its own local courts, and the highest of them is called the D.C. Court of Appeals. You will find it under state courts.</p></div></div></section>
+<section class="band white"><div class="wrap split"><div><h2>How we choose and check</h2></div><div><p>We list decisions and rules that matter to a company using AI. This is a selection, not a complete record. Patent cases are not included yet. Many individual judges have their own requirements that are not listed.</p><p>The area of law says what kind of case it was, for example a divorce or a criminal trial. The AI question says what the court decided about AI.</p><p>Each ruling carries its full citation, so that you or your lawyer can look it up. Each rule links to the court’s document or to a published summary. Always check the court’s current text, and ask your lawyer what it means for you.</p><p>Is something missing or out of date? <a href="contact.html">Tell us</a>.</p></div></div></section>
 <section class="cta"><div class="wrap"><h2>One new ruling at a time</h2><p>We post new rulings on LinkedIn and add them here.</p><a class="btn" href="https://www.linkedin.com/company/botformed/" rel="noopener">Follow Botformed on LinkedIn</a></div></section>'''
 
 
@@ -756,10 +786,10 @@ def detail(e, share):
     srcs = ' '.join(f'<a href="{u}" rel="noopener">{l}</a>' for l, u in e['src'])
     who = f'<h2>Who must follow it</h2><p>{weight(e)} {e["binds"]}</p>' if 'weight' in e else ''
     more = [x for x in ENTRIES if x is not e and x['topic'] == e['topic'] and x['kind'] == e['kind']][:3]
-    more_title = 'More on this topic' if more else 'Newest rulings'
+    more_title = 'More on this AI question' if more else 'Newest rulings'
     more = more or [x for x in ENTRIES if x is not e and x['kind'] == 'ruling'][:3]
     return f'''<article class="wrap prose page-top ruling"><p class="back"><a href="{spot(e)}">Back to the map</a></p><p class="meta">{tag(e)}{place(e)}<span>{day(e)}</span></p>
-<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Level</dt><dd>The highest court in the country</dd></div>' if e["ct"] == "us" else '<div><dt>Covers</dt><dd>Patents and a few other subjects, for the whole country</dd></div>' if circuit(e) == 'FC' else f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>{locator(e)}
+<h1>{e["head"]}</h1><dl class="facts"><div><dt>{"Case" if e["kind"] == "ruling" else "Rule"}</dt><dd>{e["case"]}</dd></div><div><dt>Court</dt><dd>{e["court"]}</dd></div>{f'<div><dt>Level</dt><dd>The highest court in the country</dd></div>' if e["ct"] == "us" else '<div><dt>Covers</dt><dd>Patents and a few other subjects, for the whole country</dd></div>' if circuit(e) == 'FC' else f'<div><dt>Circuit</dt><dd>{cname(circuit(e))} ({area(circuit(e))})</dd></div>' if e["level"] == "federal" else ""}<div><dt>Area of law</dt><dd>{", ".join(f'<a href="ai-rulings.html#area-{a}">{AREAS[a][0]}</a>' for a in e["areas"])}</dd></div><div><dt>Result</dt><dd>{e["result"]}</dd></div></dl>{locator(e)}
 <h2>{"What happened" if e["kind"] == "ruling" else "Background"}</h2><p>{e["what"]}</p><h2>{("What the judge decided" if e["ct"] == "trial" else "What the court decided") if e["kind"] == "ruling" else "What it says"}</h2><p>{e["decided"]}</p>{who}<h2>What to keep in mind</h2><p>{e["open"]}</p>
 <div class="askbox"><h2>A question for your company</h2><p>{e["ask"]}</p></div>
 <h2>Source</h2>{f'<p>{CITE[e["slug"]]}.</p>' if e["slug"] in CITE else ""}{f'<p class="srcs">{srcs}</p>' if srcs else ""}<p class="hint">Checked {UPDATED}. This page is general information, not legal advice. Courts change their rules and decisions can be reversed.</p>{share}
@@ -768,6 +798,6 @@ def detail(e, share):
 
 def add(pages, share):
     share = share.replace('this guide', 'this page')
-    pages['ai-rulings'] = dict(hold=True, title='AI in U.S. courts: map of rulings', desc='A plain-English map of federal and state rulings and rules on AI chats, confidential files, experts, court filings, copyright and patents.', body=index())
+    pages['ai-rulings'] = dict(hold=True, title='AI in U.S. courts: map of rulings', desc='A plain-English map of federal and state rulings and rules on AI chats, confidential files, experts, court filings and copyright, by circuit, state and area of law.', body=index())
     for e in ENTRIES:
         pages['ruling-' + e['slug']] = dict(hold=True, title=e['head'], desc=f'{e["court"]}, {day(e)}. {e["result"]}. Explained in plain English.', body=detail(e, share))
