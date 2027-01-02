@@ -779,7 +779,7 @@ H('oregon-doiban', '2026-03-18', 'OR', 'sapp', 'Oregon Court of Appeals', 'filin
   'A business was appealing a decision of the state’s liquor and cannabis agency. Its lawyer’s opening brief cited cases and quotations that do not exist. He said that AI had been used for an outline.',
   'The court fined the lawyer $10,000. It allowed a corrected brief, with the false parts removed and no new arguments.',
   'Trial courts in Oregon.',
-  'The court did not decide the dispute with the agency itself.',
+  'This ruling did not decide the dispute with the agency. In November 2026 the same court did, and upheld the agency’s decision.',
   'If AI makes only the outline, does someone still check every source that came with it?',
   'Doiban v. Oregon Liquor and Cannabis Commission, No. A181982, 347 Or. App. 742, 587 P.3d 435, Oregon Court of Appeals, March 18, 2026', []),
 ]

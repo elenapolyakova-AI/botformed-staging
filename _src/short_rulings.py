@@ -1438,6 +1438,42 @@ s('2026-12-23', 'CA', 'trial', 'company', 'copyright', 'Dow Jones & Company, Inc
   'An investor in an AI company must search its own files for a copyright case',
   'Two newspaper publishers are suing Perplexity AI in New York. They asked one of its early investors, which has a seat on its board, for documents. The judge ordered a search of one partner’s files, with limits still to be agreed. The investor is not accused in this case.',
   'Dow Jones & Company, Inc. v. New Enterprise Associates, Inc., Case No. 3:26-mc-80078-LJC, United States District Court for the Northern District of California, December 23, 2026')
+s('2026-10-28', 'CA', 'trial', 'files', 'public', 'Baqleh v. Altamirano', 'Request denied',
+  'A man without a lawyer may not give confidential police video to ChatGPT',
+  'He sued over his arrest and wanted ChatGPT to write out and time-stamp police body camera footage marked confidential. The judge said no. The video is only 30 minutes long, and giving it to an outside AI service would disclose it to someone the court’s secrecy order does not cover.',
+  'Baqleh v. Altamirano, Case No. 4:26-cv-01812-HSG, United States District Court for the Northern District of California, October 28, 2026')
+s('2026-09-24', 'c:5', 'appeals', 'filing', 'public', 'Bourrage v. Sollie', 'Appeal lost, warning',
+  'An appeals court: AI is fine, unchecked AI is not',
+  'A man without a lawyer sued over his arrest too late and lost again on appeal. At least three of his papers had invented or wrong citations. The judges wrote that nothing is inherently improper about using AI in court, but everyone must check what they file. The next time may bring a penalty.',
+  'Bourrage v. Sollie, No. 26-60275, United States Court of Appeals for the Fifth Circuit, September 24, 2026 (unpublished)')
+s('2026-07-30', 'CA', 'trial', 'harm', 'privacy', 'Doe v. X.AI Corp.', 'Names stay private',
+  'People who sue over sexual deepfakes made with Grok may keep their names private',
+  'They say that the chatbot was used to make sexual images of them. The company wanted one of them to use a real name. The judge refused: the images are deeply personal, and the risk of harassment is real. Whether the company is liable comes later.',
+  'Doe v. X.AI Corp., Case No. 5:26-cv-00772-PCP, United States District Court for the Northern District of California, July 30, 2026')
+s('2026-09-29', 'CO', 'trial', 'filing', 'public', 'Garcia v. City of Monte Vista', 'AI statement with every filing',
+  'One quotation that does not exist, and a law firm must report its AI use from now on',
+  'The lawyer used AI to find cases and said that the false quotation came from the lawyer’s own notes, not from AI. The judge accepted that and imposed no fine. But every future filing by the firm must say whether AI was used and that the content was checked.',
+  'Garcia v. City of Monte Vista, Case No. 1:25-cv-00769-WJM-KAS, United States District Court for the District of Colorado, September 29, 2026')
+s('2026-12-21', 'PA', 'trial', 'filing', 'public', 'Rollins v. Middle Smithfield Township', 'Must disclose AI help',
+  'A judge wants to know about the AI and about the ghostwriter',
+  'Papers from a person without a lawyer looked as if AI or an unnamed helper had written them. From now on, everyone in the case must name any AI tool or outside writer, say which parts they wrote, and confirm that those parts were checked.',
+  'Rollins v. Middle Smithfield Township, Case No. 3:23-cv-00864-JFS, United States District Court for the Middle District of Pennsylvania, December 21, 2026')
+s('2026-10-23', 'OH', 'trial', 'filing', 'public', 'Boyd v. Beachwood City School District Board of Education', 'AI ban refused',
+  'A school district asked the court to ban its opponents from using AI, and lost that request',
+  'The people suing have no lawyer and had cited a school policy that does not exist. The judge still refused a ban. AI can help people who cannot pay for a lawyer, but they must check everything, and the usual penalties apply if they do not.',
+  'Boyd v. Beachwood City School District Board of Education, Case No. 1:25-cv-02387-PAB, United States District Court for the Northern District of Ohio, October 23, 2026')
+s('2026-09-15', 'PA', 'trial', 'filing', 'work', 'Bell v. City of Clairton', 'Training, no fine',
+  'The file’s hidden title gave the AI away',
+  'Court staff opened the properties of a lawyer’s brief and found an AI assistant named in its original title. Many citations said only “Source”, with a link to a legal database’s home page. The judge ordered extra training on AI and ethics and on electronic filing, and no fine.',
+  'Bell v. City of Clairton, Case No. 2:25-cv-01161-NBF, United States District Court for the Western District of Pennsylvania, September 15, 2026')
+s('2026-06-11', 'CA', 'trial', 'owner', 'copyright', 'Strike 3 Holdings, LLC v. Meta Platforms, Inc.', 'Goes ahead',
+  'Meta must answer a claim that it downloaded pirated films for its AI',
+  'Two film companies say that Meta used file-sharing software to collect their films for AI training. Meta wanted the case dismissed. The judge let it continue. The downloading itself can be the copying, so the companies do not have to show which AI model used the films.',
+  'Strike 3 Holdings, LLC v. Meta Platforms, Inc., Case No. 5:25-cv-06213-EKL, United States District Court for the Northern District of California, June 11, 2026')
+s('2026-10-02', 'NY', 'trial', 'filing', 'reputation', 'Mercante v. Tarzia', 'Warning is enough',
+  'One side wanted AI penalties for the other, and a warning was enough',
+  'A lawyer’s papers cited real cases for things they do not say. The first judge gave a warning and refused to open penalty proceedings. A second judge left that in place, but wrote that it is no approval of what the lawyer did.',
+  'Mercante v. Tarzia, Case No. 1:24-cv-08471, United States District Court for the Eastern District of New York, October 2, 2026')
 FULL = ['State v. Loomis', 'United States v. Anderson', 'Patel v. Facebook, Inc.', 'United States v. RealPage, Inc.', 'Matter of Newby v. Adelphi University', 'United States v. Google LLC (remedies)', 'VHS Liquidating Trust v. MultiPlan Corp.']
 CITES = {e[5]: e[9] for e in S}
 S = [e for e in S if e[5] not in FULL]  # these have their own page in rulings.py
