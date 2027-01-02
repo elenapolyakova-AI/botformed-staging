@@ -978,14 +978,6 @@ s('2016-09-13', 'WV', 'trial', 'decide', 'public', 'Michael T. v. Bowling', 'Bud
   'A secret formula cut care budgets in West Virginia, and a judge stopped it',
   'A contractor’s algorithm set yearly care budgets for people with disabilities. Nobody outside the company knew how it worked. The judge said that this made wrong results hard to catch, and ordered the state to restore earlier budgets while the case went on. The state later replaced the system.',
   'Michael T. v. Bowling, Case No. 2:15-cv-09655, United States District Court for the Southern District of West Virginia, September 13, 2016')
-s('2017-11-09', 's:AR', 'high', 'decide', 'public', 'Arkansas Department of Human Services v. Ledgerwood', 'Algorithm paused',
-  'Arkansas’s highest court keeps a care algorithm on hold',
-  'The state stopped letting nurses decide how many hours of home care a disabled person gets and let a computer sort people into 23 groups. Seven people objected. The court upheld an order that paused the system, without yet deciding whether the new rule was valid.',
-  'Arkansas Department of Human Services v. Ledgerwood, No. CV-17-183, 530 S.W.3d 336, Supreme Court of Arkansas, November 9, 2017')
-s('2022-12-09', 'c:8', 'appeals', 'decide', 'public', 'Elder v. Gillespie', 'Goes ahead',
-  'People who lost home care to a new algorithm may sue the officials in charge',
-  'Arkansas replaced one care algorithm with another, and some people lost their care. They said that nobody explained why. The appeals court refused to end the case at the start. It did not decide whether the state had done wrong.',
-  'Elder v. Gillespie, No. 21-1826, 54 F.4th 1055, United States Court of Appeals for the Eighth Circuit, December 9, 2022')
 s('2022-10-17', 'WA', 'trial', 'evidence', 'privacy', 'Vance v. Microsoft Corp.', 'Microsoft won',
   'Microsoft wins over a million faces collected to make face software fairer',
   'IBM built a set of a million online photos so that face recognition would work equally well for everyone. Illinois residents in the photos sued Microsoft for downloading it. The judge said that Illinois’s law did not reach what Microsoft did outside Illinois.',
@@ -1029,7 +1021,7 @@ s('2024-10-22', 's:PA', 'sapp', 'justice', 'criminal', 'Commonwealth v. Skundric
 s('2020-01-06', 'MN', 'trial', 'justice', 'criminal', 'United States v. Lewis', 'Half allowed',
   'DNA software could point to the accused, but not clear the police',
   'STRmix tied the accused to a gun and also said that no officer had touched it. The judge’s advice: the first result is reliable enough for a jury, the second is not. A tool can be good for one question and not for another.',
-  'United States v. Lewis, Case No. 0:18-cr-00194, 442 F. Supp. 3d 1122, 1128, United States District Court for the District of Minnesota, January 6, 2020 (magistrate judge’s recommendation)')
+  'United States v. Lewis, Case No. 0:18-cr-00194, 442 F. Supp. 3d 1122, United States District Court for the District of Minnesota, January 6, 2020 (magistrate judge’s recommendation)')
 s('2024-10-15', 'c:2', 'appeals', 'justice', 'criminal', 'United States v. Green', 'Conviction stands',
   'No special hearing was needed before a jury heard DNA software',
   'The accused wanted a hearing on whether STRmix is reliable. The trial judge said no and let the jury hear the result. The appeals court saw no mistake in this case. Another appeals court had just asked for more care with the same software.',
@@ -1058,6 +1050,126 @@ s('2026-01-20', 'NV', 'trial', 'filing', 'immigration', 'Lu v. U.S. Citizenship 
   'Questions and answers pasted from a chatbot are not a legal argument',
   'Two people without a lawyer asked a Nevada judge to change a decision. Their paper was a copy of a talk with an AI tool. The judge refused: whoever signs a paper must stand behind it, and they had only repeated what the tool said.',
   'Lu v. United States Citizenship and Immigration Services, Case No. 2:25-cv-01581-CDS-BNW, United States District Court for the District of Nevada, January 20, 2026')
+s('2024-05-28', 'IL', 'trial', 'evidence', 'privacy', 'Davis v. e.l.f. Cosmetics, Inc.', 'Partly goes ahead',
+  'Trying on makeup with a phone camera can be a face scan',
+  'The e.l.f. website shows how makeup looks on a shopper’s own face. The judge said that placing it there means reading the shape of the face, and let the claim go on that the company needed written consent. Two other claims were dismissed.',
+  'Davis v. e.l.f. Cosmetics, Inc., Case No. 1:22-cv-05069, 2024 WL 2722663, United States District Court for the Northern District of Illinois, May 28, 2024')
+s('2023-02-10', 'IL', 'trial', 'evidence', 'privacy', 'Warmack-Stillwell v. Christian Dior, Inc.', 'Dior won',
+  'Trying on sunglasses online counts as health care, so the face scan law does not apply',
+  'Dior’s website scanned faces to show sunglasses on them. Illinois’s biometric law has an exception for patients in health care. The judge held that it covers eyewear, even designer sunglasses. With makeup, another judge later decided otherwise.',
+  'Warmack-Stillwell v. Christian Dior, Inc., Case No. 1:22-cv-04633, 655 F. Supp. 3d 742, United States District Court for the Northern District of Illinois, February 10, 2023')
+s('2020-03-25', 'IL', 'trial', 'evidence', 'privacy', 'Vo v. VSP Retail Development Holding, Inc.', 'Case dismissed',
+  'An early ruling let online eyeglass shops scan faces',
+  'A shopper objected that a virtual try-on tool had scanned her face without consent. The judge said that fitting glasses is part of eye care, which the Illinois biometric law leaves out, and that rewriting the claim would not help.',
+  'Vo v. VSP Retail Development Holding, Inc., Case No. 1:19-cv-07187, 2020 WL 1445605, United States District Court for the Northern District of Illinois, March 25, 2020')
+s('2023-02-03', 'CA', 'trial', 'listen', 'privacy', 'Balanzar v. Fidelity Brokerage Services, LLC', 'Dismissed, may try again',
+  'Checking a caller’s voice is a password, not a lie detector',
+  'Fidelity recognizes customers by their voice. A caller said that this broke a California law against secretly testing voices for lies. The judge disagreed: the software asks who is speaking, not whether they tell the truth.',
+  'Balanzar v. Fidelity Brokerage Services, LLC, Case No. 3:22-cv-01372-GPC, 654 F. Supp. 3d 1075, United States District Court for the Southern District of California, February 3, 2023')
+s('2023-09-05', 'IL', 'trial', 'work', 'privacy', 'Robinson v. Lake Ventures LLC', 'Goes ahead',
+  'Warehouse workers who talk to a computer may have given it a voiceprint',
+  'Workers at a grocery company read words aloud so that software could learn their voices and take spoken orders. The judge let the case go on: a template that recognizes one worker’s voice may need written consent in Illinois.',
+  'Robinson v. Lake Ventures LLC, Case No. 1:22-cv-06541, 2023 WL 5720873, United States District Court for the Northern District of Illinois, September 5, 2023')
+s('2026-09-15', 'CA', 'trial', 'listen', 'privacy', 'Robinson v. Meta Platforms, Inc.', 'Case dismissed',
+  'A user who agreed to Meta’s terms could not sue over voiceprints',
+  'A man said that Facebook and Messenger used voice recordings to recognize people and choose what to show them. The judge said that he had agreed to this use of his data, and ended the case without another try.',
+  'Robinson v. Meta Platforms, Inc., Case No. 3:26-cv-01616-CRB, United States District Court for the Northern District of California, September 15, 2026')
+s('2024-03-21', 'CA', 'trial', 'listen', 'privacy', 'Rodriguez v. Ford Motor Co.', 'Dismissed, may try again',
+  'Ford wins the first round over an outside company that reads its website chats',
+  'Messages to Ford’s chat went through the server of a software company that made live transcripts and studied them. A customer called this wiretapping. The judge said that Ford cannot spy on its own conversation and asked for more facts about the software company.',
+  'Rodriguez v. Ford Motor Co., Case No. 3:23-cv-00598-RBM-JLB, 722 F. Supp. 3d 1104, United States District Court for the Southern District of California, March 21, 2024')
+s('2026-05-06', 'WA', 'trial', 'claims', 'business', 'Waterford Township General Employees Retirement System v. Monolithic Power Systems, Inc.', 'Mostly goes ahead',
+  'Investors may sue a maker of power chips for AI over what it told them',
+  'Monolithic Power sells chips that feed power to AI computers. Investors say that it hid quality problems with the chips it sold to Nvidia. The judge dropped only the claims over general praise, such as “best solution,” and let the rest go on.',
+  'Waterford Township General Employees Retirement System v. Monolithic Power Systems, Inc., Case No. 2:25-cv-00220-JLR, United States District Court for the Western District of Washington, May 6, 2026')
+s('2022-08-12', 'TX', 'trial', 'claims', 'business', 'Highline Innovation Investments Partnership, LLC v. Biolert, Ltd.', 'Goes ahead',
+  'An investor says that the “AI” in a medical app was not there',
+  'Biolert told investors that its seizure alarm learned from its users with AI. An investor put in money and later said that this was untrue. The judge refused to end the case against three people behind the company. Nothing has been proved yet.',
+  'Highline Innovation Investments Partnership, LLC v. Biolert, Ltd., Case No. 4:21-cv-00615, 2022 WL 3354775, United States District Court for the Eastern District of Texas, August 12, 2022')
+s('2022-12-07', 'WA', 'trial', 'claims', 'business', 'Jaeger v. Zillow Group, Inc.', 'Mostly goes ahead',
+  'Zillow praised its home-buying algorithm while people changed its prices by hand, investors say',
+  'Zillow bought homes at prices that it said came from better and better software. Investors say that staff quietly raised the offers before the business failed. The judge let most of the case go on.',
+  'Jaeger v. Zillow Group, Inc., Case No. 2:21-cv-01551-TSZ, 644 F. Supp. 3d 857, United States District Court for the Western District of Washington, December 7, 2022')
+s('2026-12-14', 'x', 'trial', 'harm', 'injury', 'In re Grok Artificial Intelligence Sexual Exploitation Litigation', 'Cases joined',
+  'Lawsuits over sexual images made by Grok go to one judge in Arkansas',
+  'People across the country say that xAI’s Grok made sexual images of them. A panel of judges sent the cases to one court so that the early steps happen once, and left one case out. Nobody has decided whether the company is responsible.',
+  'In re X.AI/Grok Artificial Intelligence Minor Sexual Exploitation Litigation, MDL No. 3205, United States Judicial Panel on Multidistrict Litigation, December 14, 2026')
+s('2026-10-02', 'CA', 'trial', 'owner', 'copyright', 'Beaulier v. Roblox Corp.', 'Dismissed, may try again',
+  'Artists could not yet show that Roblox removed their names from AI training data',
+  'A 3D artist says that Roblox stripped the copyright information from works before it used them to train AI. The judge wanted more facts and gave the artist another chance to write the claim.',
+  'Beaulier v. Roblox Corp., Case No. 3:26-cv-02642-BLF, United States District Court for the Northern District of California, October 2, 2026')
+s('2025-10-08', 'NY', 'trial', 'price', 'public', 'National Retail Federation v. James', 'Law stands',
+  'New York stores must say when an algorithm used your data to set the price',
+  'The law requires this sentence next to the price: “This price was set by an algorithm using your personal data.” Retailers said that it forces them to speak. The judge called it a plain fact that shoppers may want to know, and dismissed the case.',
+  'National Retail Federation v. James, Case No. 1:25-cv-05500, 806 F. Supp. 3d 427, United States District Court for the Southern District of New York, October 8, 2025')
+s('2020-06-01', 'DC', 'trial', 'company', 'public', 'Electronic Privacy Information Center v. National Security Commission on Artificial Intelligence', 'Meetings opened',
+  'The national commission on AI had to open its meetings to the public',
+  'A federal commission advised the government on AI behind closed doors. A privacy group sued. The judge held that the law on open advisory groups applied, and ordered notice of meetings, open doors and access to records.',
+  'Electronic Privacy Information Center v. National Security Commission on Artificial Intelligence, Case No. 1:19-cv-02906 (TNM), 466 F. Supp. 3d 100, United States District Court for the District of Columbia, June 1, 2020')
+s('1992-02-24', 'DC', 'trial', 'decide', 'public', 'Don Ray Drive-A-Way Co. v. Skinner', 'Algorithm must be shown',
+  'Already in 1992, a judge told the government to show its algorithm',
+  'A computer gave trucking companies a safety rating from 75 answers, and the agency would not say how much each answer counted. A company that got a rating asked to see the formula. The judge ordered the agency to release it.',
+  'Don Ray Drive-A-Way Co. of California, Inc. v. Skinner, Civil Action No. 91-1720, 785 F. Supp. 198, United States District Court for the District of Columbia, February 24, 1992')
+s('2026-10-16', 'PR', 'trial', 'filing', 'business', 'In re Meana Alvarez', 'No penalty this time',
+  'A Puerto Rico judge asks a lawyer to check AI work, and lets the mistakes go once',
+  'A lawyer’s papers had incomplete citations and named cases for points that they do not support. The cases were real, and the lawyer fixed the papers quickly. The judge said that using AI is not the problem. Not checking it is.',
+  'In re Meana Alvarez, Case No. 24-03568 (ESL), United States Bankruptcy Court for the District of Puerto Rico, October 16, 2026')
+s('2026-10-01', 's:AR', 'high', 'filing', 'public', 'Simpson v. Porter', 'Must explain',
+  'Arkansas’s highest court could not find a case that was cited to it',
+  'The judges looked for a case named in a paper and found nothing. They suspected that AI had made it up, and ordered Simpson to produce the case or explain why there should be no penalty. What came next is not part of this ruling.',
+  'Simpson v. Porter, No. CV-26-356, 2026 Ark. 127, Supreme Court of Arkansas, October 1, 2026')
+s('2026-12-23', 'ID', 'trial', 'filing', 'public', 'Danner v. Nez Perce County', 'Case dismissed',
+  'AI added a terrible injury that never happened to a court complaint in Idaho',
+  'A complaint about care in a county jail said that a woman had gouged out her own eyes. The judge followed a link in the paper and saw that an AI tool had invented it. The judge warned the writer to check every fact. The case was dismissed for other reasons and may be filed again.',
+  'Danner v. Nez Perce County, Case No. 3:26-cv-00083-AKB, United States District Court for the District of Idaho, December 23, 2026')
+s('2025-11-17', 'SD', 'trial', 'filing', 'business', 'Mattson v. Rosebud Electric Cooperative', 'Case dismissed',
+  'In South Dakota, people who fixed their AI mistakes were not punished',
+  'Two people without a lawyer filed a paper with wrong citations, and its style looked like AI. They corrected it after the other side pointed this out. The judge did not punish them but reminded them of the rules. They lost the case on other grounds.',
+  'Mattson v. Rosebud Electric Cooperative, Case No. 3:25-cv-03008-RAL, United States District Court for the District of South Dakota, November 17, 2025')
+s('2019-03-22', 'CA', 'trial', 'secrets', 'business', 'WeRide Corp. v. Huang', 'Use forbidden',
+  'A self-driving car company stops its former chief executive from using its code',
+  'WeRide said that its former head left and helped a rival that soon showed suspiciously similar skills. The judge ordered him and the rival companies not to use or pass on WeRide’s source code while the case went on.',
+  'WeRide Corp. v. Kun Huang, Case No. 5:18-cv-07233-EJD, 379 F. Supp. 3d 834, United States District Court for the Northern District of California, March 22, 2019')
+s('2025-11-05', 'x', 'trial', 'names', 'business', 'In re Municipal Parking Services, Inc.', 'Name refused',
+  'PARKAI is refused because the owner would not fully say what the AI does',
+  'A parking company wanted to register the name PARKAI. The trademark office asked what part AI plays in the product and did not get good answers. The appeal board said that this alone is enough to refuse.',
+  'In re Municipal Parking Services, Inc., Serial No. 98187940, United States Patent and Trademark Office, Trademark Trial and Appeal Board, November 5, 2025 (not a precedent)')
+s('2025-11-24', 'NY', 'trial', 'chats', 'copyright', 'In re OpenAI (deleted book data)', 'Messages must be shown',
+  'OpenAI changed its explanation for deleting book data, and had to open its internal messages',
+  'OpenAI first said that it deleted two sets of books because it no longer used them. Later it called the reasons a legal secret. The judge said that it cannot have both, and ordered it to hand over messages and let its company lawyers be questioned.',
+  'In re OpenAI, Inc. Copyright Infringement Litigation, Case No. 1:25-md-03143, United States District Court for the Southern District of New York, November 24, 2025')
+s('2026-09-10', 'CA', 'trial', 'chats', 'copyright', 'Chicken Soup for the Soul, LLC v. Meta Platforms Inc.', 'Request denied',
+  'OpenAI and Anthropic need not give evidence in the publisher’s case against Meta',
+  'The owner of Chicken Soup for the Soul wanted to show that AI models can write books that compete with human ones. It asked two other AI companies for their records. The judge said no.',
+  'Chicken Soup for the Soul, LLC v. Meta Platforms Inc., Case No. 3:26-cv-02333-VC, United States District Court for the Northern District of California, September 10, 2026')
+s('2026-07-14', 's:CA', 'sapp', 'harm', 'injury', 'Wilkins v. Cruise, LLC', 'No jury trial',
+  'A passenger hurt in a robotaxi must go to private arbitration',
+  'The passenger had accepted terms in the ride app that send disputes to a private judge. A trial judge had let the case stay in court. The appeals court reversed. How the injury happened was not discussed.',
+  'Wilkins v. Cruise, LLC, No. A173832, Court of Appeal of California, First Appellate District, Division One, July 14, 2026')
+s('2013-07-23', 'CA', 'trial', 'claims', 'business', 'In re iPhone 4S Consumer Litigation', 'Dismissed, may try again',
+  'In 2013, buyers sued because Siri did not work as in the advertisements',
+  'Customers said that Apple’s first voice assistant could not do what television showed. The judge dismissed the case because they had not said clearly enough which statements were false. Courts ask the same question about AI claims today.',
+  'In re iPhone 4S Consumer Litigation, Case No. 4:12-cv-01127-CW, 2013 WL 3829653, United States District Court for the Northern District of California, July 23, 2013')
+s('2026-07-31', 'CA', 'trial', 'listen', 'privacy', 'Porter v. Apple, Inc.', 'Dismissed, may try again',
+  'A Siri user who left the big settlement has to start again',
+  'A woman stayed out of a group settlement with Apple and sued alone, saying that Siri had recorded private talk at home by mistake. The judge found too few facts and let her write the claim again.',
+  'Porter v. Apple, Inc., Case No. 4:25-cv-07836-JSW, United States District Court for the Northern District of California, July 31, 2026')
+s('2026-08-07', 's:OH', 'high', 'center', 'public', 'State ex rel. McNamara-Smith v. Grube', 'Residents won',
+  'Ohio residents may vote on a village’s data center plan',
+  'A village agreed to explore helping a data center and called it an emergency, which would block a public vote. The state’s highest court said that the village had not explained the emergency well enough, and ordered the official to pass the petition on.',
+  'State ex rel. McNamara-Smith v. Grube, No. 2026-0906, 2026-Ohio-3035, Supreme Court of Ohio, August 7, 2026')
+s('2026-12-23', 's:VA', 'high', 'center', 'public', 'Retail Energy Advancement League v. State Corporation Commission', 'Rates approved',
+  'Virginia may charge data centers and other heavy users a special power rate',
+  'Data centers need so much electricity that the power company must spend billions. Regulators approved a separate rate for the largest users. A group of energy sellers objected, and the state’s highest court upheld the rate.',
+  'Retail Energy Advancement League v. State Corporation Commission, Record No. 260277, Supreme Court of Virginia, December 23, 2026')
+s('2024-09-05', 'IL', 'trial', 'calls', 'privacy', 'Lewerentz v. 1411 State Parkway Condominium Association', 'Dismissed, may try again',
+  'An emergency button in an elevator is not a robocaller',
+  'A man kept getting calls in an artificial voice whenever someone pressed the help button in an elevator. He sued under the law against robocalls. The judge said that the claim does not fit that law and gave him a chance to rewrite it.',
+  'Lewerentz v. 1411 State Parkway Condominium Association, Case No. 1:23-cv-01635, 748 F. Supp. 3d 582, United States District Court for the Northern District of Illinois, September 5, 2024')
+s('2024-08-08', 'CA', 'trial', 'chats', 'copyright', 'Tremblay v. OpenAI, Inc.', 'Authors mostly won',
+  'Authors must show the ChatGPT prompts that they relied on, but not the tests that failed',
+  'Lawyers for book authors had tested ChatGPT before they sued. OpenAI wanted all the tests. The judge said that tests used in the complaint must be shown, with settings and answers. The rest is the lawyers’ private preparation.',
+  'Tremblay v. OpenAI, Inc., Case No. 3:23-cv-03223-AMO, 2024 WL 3748003, United States District Court for the Northern District of California, August 8, 2024')
 FULL = ['State v. Loomis', 'United States v. Anderson', 'Patel v. Facebook, Inc.', 'United States v. RealPage, Inc.', 'Matter of Newby v. Adelphi University', 'United States v. Google LLC (remedies)', 'VHS Liquidating Trust v. MultiPlan Corp.']
 CITES = {e[5]: e[9] for e in S}
 S = [e for e in S if e[5] not in FULL]  # these have their own page in rulings.py
